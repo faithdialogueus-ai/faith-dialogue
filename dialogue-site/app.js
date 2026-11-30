@@ -494,10 +494,19 @@
   }
 
   // ---------- one session ----------
+  function youtubeFrame(id, title, autoplay) {
+    return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?rel=0' + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+  }
+
   function playerHTML(s, v) {
     if (v && v.youtube) {
-      return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube) +
-        '?rel=0" title="' + esc(v.label) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      if (s.poster) {
+        // show the session cover first; the YouTube player loads when it is clicked
+        return '<div class="player__frame"><button type="button" class="player__cover" data-yt="' + esc(v.youtube) + '" data-title="' + esc(v.label) + '" aria-label="Play the video">' +
+          '<img src="' + esc(s.poster) + '" alt=""><span class="player__play">' + ICON_PLAY + "</span></button></div>";
+      }
+      return youtubeFrame(v.youtube, v.label, false);
     }
     if (v && v.file) {
       return '<div class="player__frame"><video controls preload="metadata" playsinline' + (s.poster ? ' poster="' + esc(s.poster) + '"' : "") +
@@ -532,6 +541,15 @@
         '<a class="button" href="' + esc(s.pdf) + '" download>Download</a></div></div></section>';
     }
     main.innerHTML = html + "</div>";
+
+    var slot = document.getElementById("player-slot");
+    slot.addEventListener("click", function (e) {
+      var cover = e.target.closest(".player__cover");
+      if (!cover) return;
+      slot.innerHTML = youtubeFrame(cover.getAttribute("data-yt"), cover.getAttribute("data-title"), true);
+      var frame = slot.querySelector("iframe");
+      if (frame) frame.focus();
+    });
 
     var thumb = document.getElementById("pdf-thumb");
     if (thumb) {

@@ -40,7 +40,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session1_Birth_and_Upbringing.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:27", youtube: "", file: "" }
+          { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "" }
         ]
       },
       {
@@ -56,7 +56,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session2_Flight_to_Midian.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:53", youtube: "", file: "" }
+          { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "" }
         ]
       },
       {
@@ -72,7 +72,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session3_Burning_Bush.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:26", youtube: "", file: "" }
+          { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "" }
         ]
       },
       {

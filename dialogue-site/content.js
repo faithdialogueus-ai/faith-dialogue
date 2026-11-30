@@ -28,6 +28,54 @@ window.SERIES = [
     sources: "Bible quotations: New International Version (NIV). Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
     sessions: [
       {
+        number: 1,
+        title: "Birth and Upbringing",
+        summary:
+          "Pharaoh oppresses Israel and orders the Hebrew boys killed. The midwives refuse, the mother hides her son in a basket on the Nile, " +
+          "and Pharaoh's daughter draws him out of the water. The Qur'an tells how God inspired the mother and returned the child to her.",
+        bible: ["Exodus 1:1 – 2:10"],
+        quran: ["Al-Qasas 28:3–13", "Ta-Ha 20:37–40"],
+        image: "../assets/moses/session1-card.jpg",
+        poster: "../assets/moses/session1-poster.jpg",
+        pdf: "../pdfs/moses/Moses_Session1_Birth_and_Upbringing.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "7:27", youtube: "", file: "" }
+        ]
+      },
+      {
+        number: 2,
+        title: "Flight to Midian",
+        summary:
+          "Moses grows up, kills an Egyptian, and flees to Midian after his own people reject him. At a well he helps the shepherd's daughters, " +
+          "marries, and names his son Gershom. The Qur'an adds his repentance, his prayers on the road, and his years of service.",
+        bible: ["Exodus 2:11–22", "Acts 7:23–29"],
+        quran: ["Al-Qasas 28:14–28", "Ash-Shu’ara 26:18–21"],
+        image: "../assets/moses/session2-card.jpg",
+        poster: "../assets/moses/session2-poster.jpg",
+        pdf: "../pdfs/moses/Moses_Session2_Flight_to_Midian.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "7:53", youtube: "", file: "" }
+        ]
+      },
+      {
+        number: 3,
+        title: "The Burning Bush and the Call",
+        summary:
+          "At Horeb, God calls Moses from a bush that burns but is not consumed, reveals his name, and gives him signs: the staff, the hand, " +
+          "and water turned to blood. Moses hesitates, and Aaron is given as his helper. The Qur'an tells the same call in Ta-Ha, An-Naml and Al-Qasas.",
+        bible: ["Exodus 3–4"],
+        quran: ["Ta-Ha 20:9–48", "An-Naml 27:7–12", "Al-Qasas 28:29–35"],
+        image: "../assets/moses/session3-card.jpg",
+        poster: "../assets/moses/session3-poster.jpg",
+        pdf: "../pdfs/moses/Moses_Session3_Burning_Bush.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "10:26", youtube: "", file: "" }
+        ]
+      },
+      {
         number: 4,
         title: "Pharaoh, the Signs, and the Magicians",
         summary:

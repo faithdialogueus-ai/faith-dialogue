@@ -113,16 +113,31 @@ window.SERIES = [
           { label: "Side by side & questions", length: "2:42", file: "../assets/moses/session4-compare.mp3" }
         ]
       }
-      /* Next session — remove the comment marks and fill in:
       ,{
         number: 5,
+        title: "Crossing the Sea",
+        summary:
+          "Pharaoh pursues Israel to the sea. God parts the waters, Israel crosses on dry ground, and Pharaoh's army drowns; " +
+          "Moses and Miriam sing God's praise. The Qur'an tells the same crossing, Moses' prayer before it, and Pharaoh's " +
+          "belief at the moment of drowning, too late, with his body kept as a sign.",
+        bible: ["Exodus 13:17 – 15:27", "Psalms 106:7–12; 136:13–15", "Hebrews 11:29"],
+        quran: ["Ash-Shu’ara 26:52–68", "Ad-Dukhan 44:23–31", "Ta-Ha 20:77–79", "Yunus 10:88–92", "Al-A’raf 7:136–137", "Al-Baqarah 2:49–50", "Az-Zukhruf 43:55–56"],
+        image: "../assets/moses/session5-card.jpg",
+        poster: "../assets/moses/session5-poster.jpg",
+        pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: []
+      }
+      /* Next session — remove the comment marks and fill in:
+      ,{
+        number: 6,
         title: "",
         summary: "",
         bible: [""],
         quran: [""],
-        image: "assets/moses/session5-card.jpg",
-        poster: "assets/moses/session5-poster.jpg",
-        pdf: "pdfs/moses/Moses_Session5.pdf",
+        image: "assets/moses/session6-card.jpg",
+        poster: "assets/moses/session6-poster.jpg",
+        pdf: "pdfs/moses/Moses_Session6.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [ { label: "Narrated story", length: "", youtube: "", file: "" } ]
       }

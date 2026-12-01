@@ -13,6 +13,7 @@
     pdf      — PDF file in the pdfs/ folder
     videos   — one or more videos. Use a YouTube ID (the part after "youtu.be/")
                or a file in the videos/ folder. If both are filled, YouTube is used.
+    audio    — the PDF read aloud: one entry per track (label, length, file).
 */
 window.SITE = {
   name: "Dialogue",
@@ -41,6 +42,11 @@ window.SERIES = [
         pdfNote: "English and Turkish, side by side",
         videos: [
           { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "" }
+        ],
+        audio: [
+          { label: "Bible", length: "4:14", file: "../assets/moses/session1-bible.mp3" },
+          { label: "Qur’an", length: "4:37", file: "../assets/moses/session1-quran.mp3" },
+          { label: "Side by side & questions", length: "2:14", file: "../assets/moses/session1-compare.mp3" }
         ]
       },
       {
@@ -57,6 +63,11 @@ window.SERIES = [
         pdfNote: "English and Turkish, side by side",
         videos: [
           { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "" }
+        ],
+        audio: [
+          { label: "Bible", length: "3:04", file: "../assets/moses/session2-bible.mp3" },
+          { label: "Qur’an", length: "5:33", file: "../assets/moses/session2-quran.mp3" },
+          { label: "Side by side & questions", length: "3:01", file: "../assets/moses/session2-compare.mp3" }
         ]
       },
       {
@@ -73,6 +84,11 @@ window.SERIES = [
         pdfNote: "English and Turkish, side by side",
         videos: [
           { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "" }
+        ],
+        audio: [
+          { label: "Bible", length: "8:46", file: "../assets/moses/session3-bible.mp3" },
+          { label: "Qur’an", length: "9:00", file: "../assets/moses/session3-quran.mp3" },
+          { label: "Side by side & questions", length: "2:07", file: "../assets/moses/session3-compare.mp3" }
         ]
       },
       {
@@ -90,6 +106,11 @@ window.SERIES = [
         pdfNote: "English and Turkish, side by side",
         videos: [
           { label: "Narrated story", length: "13:13", youtube: "GrHtM6oQraE", file: "" }
+        ],
+        audio: [
+          { label: "Bible", length: "35:17", file: "../assets/moses/session4-bible.mp3" },
+          { label: "Qur’an", length: "15:19", file: "../assets/moses/session4-quran.mp3" },
+          { label: "Side by side & questions", length: "2:42", file: "../assets/moses/session4-compare.mp3" }
         ]
       }
       /* Next session — remove the comment marks and fill in:

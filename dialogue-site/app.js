@@ -516,6 +516,74 @@
       "><p>The video for this session is not ready yet.</p></div>";
   }
 
+  // ---------- listening: the PDF read aloud ----------
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  var audioRate = (function () { try { var r = parseFloat(localStorage.getItem("audioRate")); return SPEEDS.indexOf(r) >= 0 ? r : 1; } catch (e) { return 1; } })();
+
+  function audioTracks(s) {
+    return (s.audio || []).filter(function (a) { return a.file; });
+  }
+
+  function listenHTML(s) {
+    var tracks = audioTracks(s);
+    if (!tracks.length) return "";
+    var h = '<section class="listen" aria-labelledby="listen-title">' +
+      '<div class="listen__head"><h2 id="listen-title">Listen to the readings</h2>' +
+      "<p>" + esc(s.audioNote || "The PDF read aloud in English.") + "</p></div>" +
+      '<div class="versions listen__tracks" role="group" aria-label="Choose a reading">';
+    tracks.forEach(function (a, i) {
+      h += '<button type="button" data-a="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(a.label) +
+        (a.length ? '<span class="len">' + esc(a.length) + "</span>" : "") + "</button>";
+    });
+    h += "</div>" +
+      '<audio class="listen__audio" id="listen-audio" controls preload="metadata" src="' + esc(tracks[0].file) + '">' +
+        'Your browser cannot play this audio. <a href="' + esc(tracks[0].file) + '">Download it</a> instead.</audio>' +
+      '<div class="listen__speed"><span id="speed-label">Speed</span><div class="modes" role="group" aria-labelledby="speed-label">';
+    SPEEDS.forEach(function (r) {
+      h += '<button type="button" data-rate="' + r + '" aria-pressed="' + (r === audioRate) + '">' + r + "×</button>";
+    });
+    return h + "</div></div></section>";
+  }
+
+  function wireListen(sr, s) {
+    var audio = document.getElementById("listen-audio");
+    if (!audio) return;
+    var tracks = audioTracks(s);
+    var current = 0;
+    function applyRate() { audio.defaultPlaybackRate = audioRate; audio.playbackRate = audioRate; }
+    function describe() {
+      if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: tracks[current].label + " — Session " + s.number + ": " + s.title,
+          artist: SITE.name, album: sr.title,
+          artwork: s.poster ? [{ src: new URL(s.poster, location.href).href, sizes: "1280x720", type: "image/jpeg" }] : []
+        });
+      } catch (e) {}
+    }
+    applyRate();
+    audio.addEventListener("loadedmetadata", applyRate);   // some browsers reset the speed when the file changes
+    audio.addEventListener("play", describe);
+    Array.prototype.forEach.call(main.querySelectorAll(".listen__tracks button"), function (b, i, all) {
+      b.addEventListener("click", function () {
+        current = +b.getAttribute("data-a");
+        Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        audio.src = tracks[current].file;
+        applyRate();
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+    Array.prototype.forEach.call(main.querySelectorAll(".listen__speed button"), function (b, i, all) {
+      b.addEventListener("click", function () {
+        audioRate = +b.getAttribute("data-rate");
+        try { localStorage.setItem("audioRate", String(audioRate)); } catch (e) {}
+        applyRate();
+        Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      });
+    });
+  }
+
   function renderSession(sr, s) {
     document.title = "Session " + s.number + ": " + s.title + " — " + SITE.name;
     var videos = (s.videos || []).filter(function (v) { return v.youtube || v.file; });
@@ -530,7 +598,7 @@
       });
       html += "</div>";
     }
-    html += "</section>" +
+    html += "</section>" + listenHTML(s) +
       '<div class="details"><section><h2>About this session</h2><p>' + esc(s.summary) + "</p>" + readings(s) +
       (sr.sources ? '<p class="sources">' + esc(sr.sources) + "</p>" : "") + "</section>";
     if (s.pdf) {
@@ -541,6 +609,8 @@
         '<a class="button" href="' + esc(s.pdf) + '" download>Download</a></div></div></section>';
     }
     main.innerHTML = html + "</div>";
+
+    wireListen(sr, s);
 
     var slot = document.getElementById("player-slot");
     slot.addEventListener("click", function (e) {

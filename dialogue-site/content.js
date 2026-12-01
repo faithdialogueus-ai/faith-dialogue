@@ -126,7 +126,12 @@ window.SERIES = [
         poster: "../assets/moses/session5-poster.jpg",
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
-        videos: []
+        videos: [],
+        audio: [
+          { label: "Bible", length: "11:37", file: "../assets/moses/session5-bible.mp3" },
+          { label: "Qur’an", length: "7:56", file: "../assets/moses/session5-quran.mp3" },
+          { label: "Side by side & questions", length: "3:00", file: "../assets/moses/session5-compare.mp3" }
+        ]
       }
       /* Next session — remove the comment marks and fill in:
       ,{

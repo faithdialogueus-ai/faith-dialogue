@@ -216,6 +216,17 @@ main:focus { outline: none; }
 .versions button:hover { color: var(--papyrus); }
 .versions .len { color: var(--sand); margin-left: .35rem; }
 
+.listen { margin-top: 1.5rem; padding: 1.25rem 1.25rem 1.1rem; border: 1px solid var(--line); background: var(--night-2); }
+.listen__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: .75rem; }
+.listen__head h2 { font-size: var(--step-1); font-weight: 500; margin: 0; }
+.listen__head p { margin: 0; color: var(--sand); font-family: var(--sans); font-size: 1rem; }
+.listen .versions { padding: 0; margin: 0 0 .9rem; background: none; border: 0; }
+.listen .versions button { border-color: var(--line); }
+.listen .versions button[aria-pressed="true"] { border-color: var(--gilt); background: rgba(214, 174, 91, .12); }
+.listen__audio { display: block; width: 100%; color-scheme: dark; }
+.listen__speed { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .9rem; font-family: var(--sans); color: var(--sand); }
+.listen__speed .modes button { padding: .3rem .75rem; }
+
 .details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; margin-top: 2.5rem; }
 .details h2 { font-size: var(--step-1); font-weight: 500; margin: 0 0 .75rem; }
 .details p { margin: 0 0 1rem; max-width: var(--measure); }

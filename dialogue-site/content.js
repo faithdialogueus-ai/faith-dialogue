@@ -126,7 +126,9 @@ window.SERIES = [
         poster: "../assets/moses/session5-poster.jpg",
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
-        videos: [],
+        videos: [
+          { label: "Narrated story", length: "10:36", youtube: "x503ZP5SmtA", file: "" }
+        ],
         audio: [
           { label: "Bible", length: "11:37", file: "../assets/moses/session5-bible.mp3" },
           { label: "Qur’an", length: "7:56", file: "../assets/moses/session5-quran.mp3" },

@@ -63,7 +63,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session1_Birth_and_Upbringing.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:14", file: "../assets/moses/session1-bible.mp3" },
@@ -91,7 +91,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session2_Flight_to_Midian.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:04", file: "../assets/moses/session2-bible.mp3" },
@@ -109,7 +109,7 @@ window.SERIES = [
         quran: ["Ta-Ha 20:9–48", "An-Naml 27:7–12", "Al-Qasas 28:29–35"],
         tr: {
           title: "Yanan Ağaç ve Peygamberlik",
-          summary: "Horeb’de Allah, yanıp da tükenmeyen bir ağaçtan Musa’ya seslenir, adını bildirir ve ona işaretler verir: asâ, el ve kana dönen su. Musa tereddüt eder; Harun ona yardımcı olarak verilir. Kur’an aynı çağrıyı Tâ-Hâ, Neml ve Kasas surelerinde anlatır.",
+          summary: "Horev’de Allah, yanıp da tükenmeyen bir ağaçtan Musa’ya seslenir, adını bildirir ve ona işaretler verir: asâ, el ve kana dönen su. Musa tereddüt eder; Harun ona yardımcı olarak verilir. Kur’an aynı çağrıyı Tâ-Hâ, Neml ve Kasas surelerinde anlatır.",
           bible: ["Çıkış 3–4"],
           quran: ["Tâ-Hâ 20:9–48", "Neml 27:7–12", "Kasas 28:29–35"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
@@ -119,7 +119,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session3_Burning_Bush.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:46", file: "../assets/moses/session3-bible.mp3" },
@@ -148,7 +148,7 @@ window.SERIES = [
         pdf: "pdfs/moses/Moses_Session4_Pharaoh_and_the_Signs.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "13:13", youtube: "GrHtM6oQraE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "13:13", youtube: "GrHtM6oQraE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "35:17", file: "../assets/moses/session4-bible.mp3" },
@@ -177,7 +177,7 @@ window.SERIES = [
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:36", youtube: "x503ZP5SmtA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "10:36", youtube: "x503ZP5SmtA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "11:37", file: "../assets/moses/session5-bible.mp3" },
@@ -197,7 +197,7 @@ window.SERIES = [
         pdf: "pdfs/moses/Moses_Session6.pdf",
         pdfNote: "English and Turkish, side by side",
         tr: { title: "", summary: "", bible: [""], quran: [""], pdfNote: "İngilizce ve Türkçe, yan yana" },
-        videos: [ { label: "Narrated story", length: "", youtube: "", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } } ]
+        videos: [ { label: "Narrated story", length: "", youtube: "", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } } ]
       }
       */
     ]

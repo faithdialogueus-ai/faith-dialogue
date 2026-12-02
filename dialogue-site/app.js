@@ -563,7 +563,7 @@
   // ---------- one session ----------
   function youtubeFrame(id, title, autoplay) {
     return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-      '?rel=0' + (lang !== "en" ? "&hl=" + lang : "") + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      '?rel=0' + (lang !== "en" ? "&hl=" + lang + "&cc_load_policy=1&cc_lang_pref=" + lang : "") + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   }
 
   function playerHTML(s, v) {

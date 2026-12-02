@@ -90,10 +90,15 @@ a { color: inherit; }
   .mark__lens { animation: none; opacity: 1; }
 }
 
+/* English / Türkçe */
+.lang-switch { margin-top: 1.25rem; }
+.lang-switch button { font-size: .95rem; padding: .3rem .85rem; }
+
 /* inner pages: a compact masthead so the content comes first */
 body.inner .masthead__inner { padding: 1rem 1.5rem; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; }
 body.inner .site-name { font-size: var(--step-2); }
 body.inner .site-tagline { display: none; }
+body.inner .lang-switch { margin-top: .6rem; }
 body.inner .mark { max-width: 84px; }
 
 /* ---------- Page ---------- */

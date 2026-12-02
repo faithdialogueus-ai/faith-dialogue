@@ -31,10 +31,17 @@ A GitHub Pages site can be at most 1 GB, so YouTube is the better home for many 
 2. Copy the ID from the link: in `https://youtu.be/AbC123xyz` the ID is `AbC123xyz`.
 3. In `content.js`, write it in that video's line: `youtube: "AbC123xyz"`. The site then plays the YouTube version, and you can delete the file from `videos/`.
 
+## English and Turkish
+
+The site has an **English / Türkçe** switch at the top. It remembers the choice, and a visitor whose browser is set to Turkish sees Turkish first.
+
+- To send someone the Turkish version, add `?lang=tr` to the link: `https://faithdialogueus-ai.github.io/faith-dialogue/?lang=tr` (or `?lang=en` for English).
+- In `content.js`, each item can have a `tr` block with the Turkish version of its fields (`title`, `summary`, `bible`, `quran`, `pdfNote`, video and audio `label`). A field without a Turkish version is shown in English.
+
 ## Add a new session
 
 1. Put the PDF in `pdfs/<series>/` and its picture in `assets/<series>/`.
-2. In `content.js`, inside the series, copy the "Next session" example and fill it in.
+2. In `content.js`, inside the series, copy the "Next session" example and fill it in, including its `tr` (Turkish) block.
 3. Upload the changed and new files. The newest session also appears at the top of the home page.
 
 ## Add a new series

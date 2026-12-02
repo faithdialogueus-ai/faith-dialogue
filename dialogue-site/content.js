@@ -14,10 +14,19 @@
     videos   — one or more videos. Use a YouTube ID (the part after "youtu.be/")
                or a file in the videos/ folder. If both are filled, YouTube is used.
     audio    — the PDF read aloud: one entry per track (label, length, file).
+
+  Turkish: the site has an English / Türkçe switch. Put the Turkish version of
+  a field in a "tr" block next to it, for example
+    title: "Crossing the Sea",
+    tr: { title: "Denizin Yarılması", summary: "…" }
+  Anything without a Turkish version is shown in English.
 */
 window.SITE = {
   name: "Dialogue",
-  tagline: "Christians and Muslims reading the Bible and the Qur’an side by side. Each session has a video and a PDF of the readings."
+  tagline: "Christians and Muslims reading the Bible and the Qur’an side by side. Each session has a video and a PDF of the readings.",
+  tr: {
+    tagline: "Hristiyanlar ve Müslümanlar, Kitab-ı Mukaddes’i ve Kur’an’ı yan yana okuyor. Her oturumun bir videosu ve okumaların bir PDF’i var."
+  }
 };
 
 window.SERIES = [
@@ -27,6 +36,12 @@ window.SERIES = [
     summary: "The life of Moses, read session by session in Exodus and in the Qur’an.",
     image: "assets/moses/series.jpg",
     sources: "Bible quotations: New International Version (NIV). Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Musa",
+      summary: "Hz. Musa’nın hayatı, oturum oturum Çıkış kitabında ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi NIV’den çalışma çevirisidir, Claude (yapay zekâ) ile hazırlanmıştır. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
     sessions: [
       {
         number: 1,
@@ -36,17 +51,24 @@ window.SERIES = [
           "and Pharaoh's daughter draws him out of the water. The Qur'an tells how God inspired the mother and returned the child to her.",
         bible: ["Exodus 1:1 – 2:10"],
         quran: ["Al-Qasas 28:3–13", "Ta-Ha 20:37–40"],
+        tr: {
+          title: "Doğum ve Sarayda Büyümesi",
+          summary: "Firavun İsrailoğullarına zulmeder ve İbrani erkek bebeklerin öldürülmesini emreder. Ebeler buna uymaz; anne oğlunu bir sepete koyup Nil’e bırakır, Firavun’un kızı da onu sudan çıkarır. Kur’an, Allah’ın anneye nasıl ilham ettiğini ve çocuğu ona nasıl geri verdiğini anlatır.",
+          bible: ["Çıkış 1:1 – 2:10"],
+          quran: ["Kasas 28:3–13", "Tâ-Hâ 20:37–40"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
         image: "../assets/moses/session1-card.jpg",
         poster: "../assets/moses/session1-poster.jpg",
         pdf: "../pdfs/moses/Moses_Session1_Birth_and_Upbringing.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "" }
+          { label: "Narrated story", length: "7:27", youtube: "ova378OBr-A", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
         ],
         audio: [
-          { label: "Bible", length: "4:14", file: "../assets/moses/session1-bible.mp3" },
-          { label: "Qur’an", length: "4:37", file: "../assets/moses/session1-quran.mp3" },
-          { label: "Side by side & questions", length: "2:14", file: "../assets/moses/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:14", file: "../assets/moses/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:37", file: "../assets/moses/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "2:14", file: "../assets/moses/session1-compare.mp3" }
         ]
       },
       {
@@ -57,17 +79,24 @@ window.SERIES = [
           "marries, and names his son Gershom. The Qur'an adds his repentance, his prayers on the road, and his years of service.",
         bible: ["Exodus 2:11–22", "Acts 7:23–29"],
         quran: ["Al-Qasas 28:14–28", "Ash-Shu’ara 26:18–21"],
+        tr: {
+          title: "Medyen’e Kaçış",
+          summary: "Musa büyür, bir Mısırlıyı öldürür ve kendi halkı onu reddedince Medyen’e kaçar. Bir kuyunun başında çobanın kızlarına yardım eder, evlenir ve oğluna Gerşom adını verir. Kur’an buna Musa’nın tövbesini, yoldaki dualarını ve yıllarca süren hizmetini ekler.",
+          bible: ["Çıkış 2:11–22", "Elçilerin İşleri 7:23–29"],
+          quran: ["Kasas 28:14–28", "Şuarâ 26:18–21"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
         image: "../assets/moses/session2-card.jpg",
         poster: "../assets/moses/session2-poster.jpg",
         pdf: "../pdfs/moses/Moses_Session2_Flight_to_Midian.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "" }
+          { label: "Narrated story", length: "7:54", youtube: "PnkeDSW6vjg", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
         ],
         audio: [
-          { label: "Bible", length: "3:04", file: "../assets/moses/session2-bible.mp3" },
-          { label: "Qur’an", length: "5:33", file: "../assets/moses/session2-quran.mp3" },
-          { label: "Side by side & questions", length: "3:01", file: "../assets/moses/session2-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:04", file: "../assets/moses/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:33", file: "../assets/moses/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:01", file: "../assets/moses/session2-compare.mp3" }
         ]
       },
       {
@@ -78,17 +107,24 @@ window.SERIES = [
           "and water turned to blood. Moses hesitates, and Aaron is given as his helper. The Qur'an tells the same call in Ta-Ha, An-Naml and Al-Qasas.",
         bible: ["Exodus 3–4"],
         quran: ["Ta-Ha 20:9–48", "An-Naml 27:7–12", "Al-Qasas 28:29–35"],
+        tr: {
+          title: "Yanan Ağaç ve Peygamberlik",
+          summary: "Horeb’de Allah, yanıp da tükenmeyen bir ağaçtan Musa’ya seslenir, adını bildirir ve ona işaretler verir: asâ, el ve kana dönen su. Musa tereddüt eder; Harun ona yardımcı olarak verilir. Kur’an aynı çağrıyı Tâ-Hâ, Neml ve Kasas surelerinde anlatır.",
+          bible: ["Çıkış 3–4"],
+          quran: ["Tâ-Hâ 20:9–48", "Neml 27:7–12", "Kasas 28:29–35"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
         image: "../assets/moses/session3-card.jpg",
         poster: "../assets/moses/session3-poster.jpg",
         pdf: "../pdfs/moses/Moses_Session3_Burning_Bush.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "" }
+          { label: "Narrated story", length: "10:27", youtube: "8uPDARHZUw4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
         ],
         audio: [
-          { label: "Bible", length: "8:46", file: "../assets/moses/session3-bible.mp3" },
-          { label: "Qur’an", length: "9:00", file: "../assets/moses/session3-quran.mp3" },
-          { label: "Side by side & questions", length: "2:07", file: "../assets/moses/session3-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:46", file: "../assets/moses/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "9:00", file: "../assets/moses/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "2:07", file: "../assets/moses/session3-compare.mp3" }
         ]
       },
       {
@@ -100,17 +136,24 @@ window.SERIES = [
           "with the shining hand and the magicians who come to faith.",
         bible: ["Exodus 5–12"],
         quran: ["Al-A’raf 7:103–135", "Ash-Shu’ara 26:10–51", "Ta-Ha 20:56–76"],
+        tr: {
+          title: "Firavun’la Yüzleşme, Mucizeler ve Sihirbazlar",
+          summary: "Musa ile Harun, Firavun’dan İsrailoğullarını salıvermesini ister. Harun’un asâsı yılana döner, Mısır’a belalar iner, sihirbazlar yenilir ve İsrailoğulları Fısıh’tan sonra Mısır’dan çıkar. Kur’an aynı yüzleşmeyi, parlayan el mucizesi ve iman eden sihirbazlarla birlikte anlatır.",
+          bible: ["Çıkış 5–12"],
+          quran: ["A’râf 7:103–135", "Şuarâ 26:10–51", "Tâ-Hâ 20:56–76"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
         image: "assets/moses/session4-card.jpg",
         poster: "assets/moses/session4-poster.jpg",
         pdf: "pdfs/moses/Moses_Session4_Pharaoh_and_the_Signs.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "13:13", youtube: "GrHtM6oQraE", file: "" }
+          { label: "Narrated story", length: "13:13", youtube: "GrHtM6oQraE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
         ],
         audio: [
-          { label: "Bible", length: "35:17", file: "../assets/moses/session4-bible.mp3" },
-          { label: "Qur’an", length: "15:19", file: "../assets/moses/session4-quran.mp3" },
-          { label: "Side by side & questions", length: "2:42", file: "../assets/moses/session4-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "35:17", file: "../assets/moses/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "15:19", file: "../assets/moses/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "2:42", file: "../assets/moses/session4-compare.mp3" }
         ]
       }
       ,{
@@ -122,17 +165,24 @@ window.SERIES = [
           "belief at the moment of drowning, too late, with his body kept as a sign.",
         bible: ["Exodus 13:17 – 15:27", "Psalms 106:7–12; 136:13–15", "Hebrews 11:29"],
         quran: ["Ash-Shu’ara 26:52–68", "Ad-Dukhan 44:23–31", "Ta-Ha 20:77–79", "Yunus 10:88–92", "Al-A’raf 7:136–137", "Al-Baqarah 2:49–50", "Az-Zukhruf 43:55–56"],
+        tr: {
+          title: "Denizin Yarılması",
+          summary: "Firavun İsrailoğullarını denize kadar kovalar. Allah suları yarar, İsrailoğulları kuru yerden geçer ve Firavun’un ordusu boğulur; Musa ile Miryam Allah’a övgüler söyler. Kur’an da aynı geçişi anlatır; ayrıca Musa’nın geçişten önceki duasını, Firavun’un boğulurken artık geç kalmış imanını ve bedeninin bir ibret olarak korunduğunu bildirir.",
+          bible: ["Çıkış 13:17 – 15:27", "Mezmurlar 106:7–12; 136:13–15", "İbraniler 11:29"],
+          quran: ["Şuarâ 26:52–68", "Duhân 44:23–31", "Tâ-Hâ 20:77–79", "Yunus 10:88–92", "A’râf 7:136–137", "Bakara 2:49–50", "Zuhruf 43:55–56"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
         image: "../assets/moses/session5-card.jpg",
         poster: "../assets/moses/session5-poster.jpg",
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:36", youtube: "x503ZP5SmtA", file: "" }
+          { label: "Narrated story", length: "10:36", youtube: "x503ZP5SmtA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
         ],
         audio: [
-          { label: "Bible", length: "11:37", file: "../assets/moses/session5-bible.mp3" },
-          { label: "Qur’an", length: "7:56", file: "../assets/moses/session5-quran.mp3" },
-          { label: "Side by side & questions", length: "3:00", file: "../assets/moses/session5-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "11:37", file: "../assets/moses/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "7:56", file: "../assets/moses/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:00", file: "../assets/moses/session5-compare.mp3" }
         ]
       }
       /* Next session — remove the comment marks and fill in:
@@ -146,7 +196,8 @@ window.SERIES = [
         poster: "assets/moses/session6-poster.jpg",
         pdf: "pdfs/moses/Moses_Session6.pdf",
         pdfNote: "English and Turkish, side by side",
-        videos: [ { label: "Narrated story", length: "", youtube: "", file: "" } ]
+        tr: { title: "", summary: "", bible: [""], quran: [""], pdfNote: "İngilizce ve Türkçe, yan yana" },
+        videos: [ { label: "Narrated story", length: "", youtube: "", file: "", tr: { label: "Anlatımlı hikâye (İngilizce)" } } ]
       }
       */
     ]

@@ -9,6 +9,73 @@
   });
   var main = document.getElementById("main");
 
+  // ---------- language: English or Turkish ----------
+  var LANGS = ["en", "tr"];
+  var lang = (function () {
+    var q = (location.search.match(/[?&]lang=(en|tr)\b/) || [])[1];
+    try {
+      if (q) { localStorage.setItem("lang", q); return q; }
+      var saved = localStorage.getItem("lang");
+      if (LANGS.indexOf(saved) >= 0) return saved;
+    } catch (e) { if (q) return q; }
+    return /^tr\b/i.test(navigator.language || "") ? "tr" : "en";
+  })();
+
+  var TEXT = {
+    en: {
+      skip: "Skip to content", langGroup: "Language",
+      footer: " — videos and readings from our study sessions.",
+      breadcrumb: "Breadcrumb", session: "Session", sessionN: "Session {n}", seriesSession: "{t}, session {n}",
+      sessions: function (n) { return n + (n === 1 ? " session" : " sessions"); },
+      watch: "Watch the video", readPdf: "Read the PDF", download: "Download",
+      bible: "Bible", quran: "Qur’an",
+      pdfFailed: 'The PDF could not be shown here. <a href="{u}" target="_blank" rel="noopener">Open the PDF</a> in a new tab instead.',
+      howPages: "How to show the pages", book: "Book", allPages: "All pages", loadingPdf: "Loading the PDF…",
+      nPages: "{n} pages.", pageOf: "Page {p} of {n}", pagesOf: "Pages {a}–{b} of {n}",
+      bookLabel: "PDF pages. Use the arrow keys to turn pages.", prevPage: "Previous page", nextPage: "Next page",
+      goToPage: "Go to page", fullScreen: "Full screen", close: "Close",
+      noSeries: "No series yet. Add the first one in content.js.", newest: "Newest session", seriesTitle: "Series",
+      noSessions: "No sessions in this series yet.",
+      play: "Play the video", noVideoPlay: 'Your browser cannot play this video. <a href="{u}">Download it</a> instead.',
+      videoNotReady: "The video for this session is not ready yet.",
+      listenTitle: "Listen to the readings", listenNote: "The PDF read aloud in English.", chooseReading: "Choose a reading",
+      noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
+      video: "Video", chooseVideo: "Choose a video", about: "About this session",
+      notFound: "This page does not exist. Choose a series from the home page."
+    },
+    tr: {
+      skip: "İçeriğe geç", langGroup: "Dil",
+      footer: " — çalışma oturumlarımızın videoları ve okumaları.",
+      breadcrumb: "Konum", session: "Oturum", sessionN: "{n}. Oturum", seriesSession: "{t}, {n}. oturum",
+      sessions: function (n) { return n + " oturum"; },
+      watch: "Videoyu izle", readPdf: "PDF’i oku", download: "İndir",
+      bible: "Kitab-ı Mukaddes", quran: "Kur’an",
+      pdfFailed: 'PDF burada gösterilemedi. Bunun yerine <a href="{u}" target="_blank" rel="noopener">PDF’i yeni sekmede açın</a>.',
+      howPages: "Sayfalar nasıl gösterilsin", book: "Kitap", allPages: "Tüm sayfalar", loadingPdf: "PDF yükleniyor…",
+      nPages: "{n} sayfa.", pageOf: "Sayfa {p} / {n}", pagesOf: "Sayfa {a}–{b} / {n}",
+      bookLabel: "PDF sayfaları. Sayfa çevirmek için ok tuşlarını kullanın.", prevPage: "Önceki sayfa", nextPage: "Sonraki sayfa",
+      goToPage: "Sayfaya git", fullScreen: "Tam ekran", close: "Kapat",
+      noSeries: "Henüz seri yok.", newest: "En yeni oturum", seriesTitle: "Seriler",
+      noSessions: "Bu seride henüz oturum yok.",
+      play: "Videoyu oynat", noVideoPlay: 'Tarayıcınız bu videoyu oynatamıyor. Bunun yerine <a href="{u}">indirin</a>.',
+      videoNotReady: "Bu oturumun videosu henüz hazır değil.",
+      listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", chooseReading: "Bir okuma seçin",
+      noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
+      video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
+      notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin."
+    }
+  };
+  // a piece of site text, with {name} filled in
+  function t(key, vars) {
+    var v = (TEXT[lang] && TEXT[lang][key] != null) ? TEXT[lang][key] : TEXT.en[key];
+    return String(v).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+  }
+  // a field of the content, in Turkish when the item has a Turkish version of it
+  function L(o, k) {
+    return lang !== "en" && o && o[lang] && o[lang][k] != null && o[lang][k] !== "" ? o[lang][k] : o[k];
+  }
+  function sessionName(s) { return t("sessionN", { n: s.number }); }
+
   var ICON_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>';
   var ICON_PAGE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z M12 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 
@@ -23,18 +90,19 @@
   function hasVideo(s) {
     return (s.videos || []).some(function (v) { return v.youtube || v.file; });
   }
-  function count(n) { return n + (n === 1 ? " session" : " sessions"); }
+  function count(n) { return TEXT[lang].sessions(n); }
 
   function readings(s) {
     var html = '<dl class="readings">';
-    if (s.bible && s.bible.filter(Boolean).length) html += '<div class="bible"><dt>Bible</dt><dd>' + s.bible.map(esc).join("<br>") + "</dd></div>";
-    if (s.quran && s.quran.filter(Boolean).length) html += '<div class="quran"><dt>Qur’an</dt><dd>' + s.quran.map(esc).join("<br>") + "</dd></div>";
+    var bible = L(s, "bible"), quran = L(s, "quran");
+    if (bible && bible.filter(Boolean).length) html += '<div class="bible"><dt>' + t("bible") + "</dt><dd>" + bible.map(esc).join("<br>") + "</dd></div>";
+    if (quran && quran.filter(Boolean).length) html += '<div class="quran"><dt>' + t("quran") + "</dt><dd>" + quran.map(esc).join("<br>") + "</dd></div>";
     return html + "</dl>";
   }
   function actions(series, s) {
     return '<div class="actions">' +
-      (hasVideo(s) ? '<a class="button button--solid" href="' + link(series, s) + '">' + ICON_PLAY + "Watch the video</a>" : "") +
-      (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + "Read the PDF</a>" : "") +
+      (hasVideo(s) ? '<a class="button button--solid" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
+      (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "") +
       "</div>";
   }
 
@@ -79,28 +147,28 @@
   }
 
   function pdfFailed(target, s) {
-    target.innerHTML = '<p class="notice">The PDF could not be shown here. <a href="' + esc(s.pdf) + '" target="_blank" rel="noopener">Open the PDF</a> in a new tab instead.</p>';
+    target.innerHTML = '<p class="notice">' + t("pdfFailed", { u: esc(s.pdf) }) + "</p>";
   }
 
   var readerMode = (function () { try { return localStorage.getItem("readerMode") || "book"; } catch (e) { return "book"; } })();
   var readerCleanup = null;
 
   function renderReader(sr, s, startPage) {
-    document.title = "PDF — Session " + s.number + ": " + s.title + " — " + SITE.name;
-    main.innerHTML = crumbs([{ text: SITE.name, href: "#/" }, { text: sr.title, href: link(sr) },
-        { text: "Session " + s.number, href: link(sr, s) }, { text: "PDF" }]) +
+    document.title = "PDF — " + sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
+    main.innerHTML = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title"), href: link(sr) },
+        { text: sessionName(s), href: link(sr, s) }, { text: "PDF" }]) +
       '<header class="reader-head">' +
-        '<div><h1>' + esc(s.title) + "</h1>" +
-        '<p class="reader-head__note" id="reader-note">' + esc(s.pdfNote || "") + "</p></div>" +
+        '<div><h1>' + esc(L(s, "title")) + "</h1>" +
+        '<p class="reader-head__note" id="reader-note">' + esc(L(s, "pdfNote") || "") + "</p></div>" +
         '<div class="actions">' +
-          '<div class="modes" role="group" aria-label="How to show the pages">' +
-            '<button type="button" data-mode="book" aria-pressed="' + (readerMode === "book") + '">Book</button>' +
-            '<button type="button" data-mode="scroll" aria-pressed="' + (readerMode === "scroll") + '">All pages</button>' +
+          '<div class="modes" role="group" aria-label="' + esc(t("howPages")) + '">' +
+            '<button type="button" data-mode="book" aria-pressed="' + (readerMode === "book") + '">' + esc(t("book")) + "</button>" +
+            '<button type="button" data-mode="scroll" aria-pressed="' + (readerMode === "scroll") + '">' + esc(t("allPages")) + "</button>" +
           "</div>" +
-          '<a class="button" href="' + esc(s.pdf) + '" download>Download</a>' +
+          '<a class="button" href="' + esc(s.pdf) + '" download>' + esc(t("download")) + "</a>" +
         "</div>" +
       "</header>" +
-      '<div id="reader"><p class="notice">Loading the PDF…</p></div>';
+      '<div id="reader"><p class="notice">' + esc(t("loadingPdf")) + "</p></div>";
 
     var reader = document.getElementById("reader");
     var current = Math.max(1, parseInt(startPage, 10) || 1);
@@ -120,7 +188,7 @@
     loadPdf(s.pdf).then(function (doc) {
       if (!document.body.contains(reader)) return;
       var note = document.getElementById("reader-note");
-      if (note) note.textContent = (s.pdfNote ? s.pdfNote + ". " : "") + doc.numPages + " pages.";
+      if (note) note.textContent = (L(s, "pdfNote") ? L(s, "pdfNote") + ". " : "") + t("nPages", { n: doc.numPages });
       start(doc);
       Array.prototype.forEach.call(main.querySelectorAll(".modes button"), function (b) {
         b.addEventListener("click", function () {
@@ -140,7 +208,7 @@
     for (var n = 1; n <= doc.numPages; n++) {
       html += '<figure class="sheet" id="page-' + n + '">' +
         '<div class="sheet__paper" data-page="' + n + '"></div>' +
-        "<figcaption>Page " + n + " of " + doc.numPages + "</figcaption></figure>";
+        "<figcaption>" + esc(t("pageOf", { p: n, n: doc.numPages })) + "</figcaption></figure>";
     }
     reader.innerHTML = html + "</div>";
     var observer;
@@ -175,22 +243,22 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     reader.innerHTML =
       '<div class="book-wrap" id="book-wrap">' +
-        '<div class="book" id="book" tabindex="0" aria-label="PDF pages. Use the arrow keys to turn pages.">' +
+        '<div class="book" id="book" tabindex="0" aria-label="' + esc(t("bookLabel")) + '">' +
           '<div class="book__stage" id="book-stage">' +
             '<div class="book__slot book__slot--left" id="slot-left"></div>' +
             '<div class="book__slot book__slot--right" id="slot-right"></div>' +
           "</div>" +
         "</div>" +
         '<div class="book-controls">' +
-          '<button type="button" class="turn" id="turn-prev" aria-label="Previous page">' +
+          '<button type="button" class="turn" id="turn-prev" aria-label="' + esc(t("prevPage")) + '">' +
             '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
           '<div class="book-controls__middle"><span id="book-status" aria-live="polite"></span>' +
-            '<input type="range" id="book-range" min="1" max="' + N + '" value="1" aria-label="Go to page"></div>' +
-          '<button type="button" class="turn" id="turn-next" aria-label="Next page">' +
+            '<input type="range" id="book-range" min="1" max="' + N + '" value="1" aria-label="' + esc(t("goToPage")) + '"></div>' +
+          '<button type="button" class="turn" id="turn-next" aria-label="' + esc(t("nextPage")) + '">' +
             '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
           '<button type="button" class="button button--small" id="book-full">' +
             '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<span>Full screen</span></button>' +
+            "<span>" + esc(t("fullScreen")) + "</span></button>" +
         "</div>" +
       "</div>";
 
@@ -275,8 +343,7 @@
       if (canvas) slot.appendChild(copy(canvas));
     }
     function label(v) {
-      var a = v.l && v.r ? "Pages " + v.l + "–" + v.r : "Page " + (v.r || v.l);
-      status.textContent = a + " of " + N;
+      status.textContent = v.l && v.r ? t("pagesOf", { a: v.l, b: v.r, n: N }) : t("pageOf", { p: v.r || v.l, n: N });
       range.value = v.r || v.l;
       document.getElementById("turn-prev").disabled = !prevOf(v);
       document.getElementById("turn-next").disabled = !nextOf(v);
@@ -321,31 +388,31 @@
     function go(dir) {
       if (busy) return;
       var v = view(pos);
-      var t = dir > 0 ? nextOf(v) : prevOf(v);
-      if (!t) return;
+      var to = dir > 0 ? nextOf(v) : prevOf(v);
+      if (!to) return;
       busy = true;
-      Promise.all([page(v.l), page(v.r), page(t.l), page(t.r)]).then(function (c) {
+      Promise.all([page(v.l), page(v.r), page(to.l), page(to.r)]).then(function (c) {
         var curL = c[0], curR = c[1], newL = c[2], newR = c[3];
-        if (reduce) return show(t);
+        if (reduce) return show(to);
         var el;
         if (spread && dir > 0) {
           // the right page lifts and turns over to the left
           fill(right, newR, true);
           el = leaf("right", curR, newL);
-          return animate(el, 0, -180).then(function () { fill(left, newL); el.remove(); return show(t); });
+          return animate(el, 0, -180).then(function () { fill(left, newL); el.remove(); return show(to); });
         }
         if (spread && dir < 0) {
           fill(left, newL, true);
           el = leaf("left", curL, newR);
-          return animate(el, 0, 180).then(function () { fill(right, newR); el.remove(); return show(t); });
+          return animate(el, 0, 180).then(function () { fill(right, newR); el.remove(); return show(to); });
         }
         if (dir > 0) {
           fill(right, newR);
           el = leaf("single", curR, null);
-          return animate(el, 0, -180).then(function () { el.remove(); return show(t); });
+          return animate(el, 0, -180).then(function () { el.remove(); return show(to); });
         }
         el = leaf("single", newR, null);
-        return animate(el, -180, 0).then(function () { el.remove(); return show(t); });
+        return animate(el, -180, 0).then(function () { el.remove(); return show(to); });
       }).then(function () { busy = false; }, function () { busy = false; });
     }
 
@@ -382,7 +449,7 @@
     function setFull(on) {
       wrap.classList.toggle("is-full", on);
       document.documentElement.classList.toggle("reading-full", on);
-      full.querySelector("span").textContent = on ? "Close" : "Full screen";
+      full.querySelector("span").textContent = on ? t("close") : t("fullScreen");
       full.setAttribute("aria-pressed", String(on));
       if (on && wrap.requestFullscreen && document.fullscreenEnabled && !document.fullscreenElement) {
         wrap.requestFullscreen().catch(function () {});
@@ -398,8 +465,8 @@
       if (was !== spread || Math.abs(pageW - oldW) > 120) { cache = {}; order = []; }
       show(view(pos));
     }
-    var t = null;
-    function onResize() { clearTimeout(t); t = setTimeout(relayout, 200); }
+    var resizeTimer = null;
+    function onResize() { clearTimeout(resizeTimer); resizeTimer = setTimeout(relayout, 200); }
     window.addEventListener("resize", onResize);
     function onFull() {
       // leaving the browser's full screen (Esc, back button) also closes our full-screen view
@@ -427,16 +494,16 @@
   }
 
   function crumbs(parts) {
-    return '<nav class="crumbs" aria-label="Breadcrumb">' + parts.map(function (p, i) {
+    return '<nav class="crumbs" aria-label="' + esc(t("breadcrumb")) + '">' + parts.map(function (p, i) {
       return (i ? '<span aria-hidden="true">/</span>' : "") + (p.href ? '<a href="' + p.href + '">' + esc(p.text) + "</a>" : "<span>" + esc(p.text) + "</span>");
     }).join("") + "</nav>";
   }
 
   // ---------- home ----------
   function renderHome() {
-    document.title = SITE.name;
+    document.title = L(SITE, "name");
     if (!SERIES.length) {
-      main.innerHTML = '<p class="notice">No series yet. Add the first one in content.js.</p>';
+      main.innerHTML = '<p class="notice">' + esc(t("noSeries")) + "</p>";
       return;
     }
     var html = "";
@@ -450,17 +517,17 @@
       html += '<section class="latest" aria-labelledby="latest-title">' +
         (s.image ? '<a class="latest__img" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt=""></a>' : "<div></div>") +
         "<div>" +
-          '<p class="latest__kicker">Newest session</p>' +
-          '<h2 id="latest-title"><a href="' + link(sr, s) + '">' + esc(s.title) + "</a></h2>" +
-          '<p class="latest__series">' + esc(sr.title) + ", session " + esc(s.number) + "</p>" +
+          '<p class="latest__kicker">' + esc(t("newest")) + "</p>" +
+          '<h2 id="latest-title"><a href="' + link(sr, s) + '">' + esc(L(s, "title")) + "</a></h2>" +
+          '<p class="latest__series">' + esc(t("seriesSession", { t: L(sr, "title"), n: s.number })) + "</p>" +
           actions(sr, s) +
         "</div></section>";
     }
-    html += '<h2 class="section-title">Series</h2><ul class="series-list">';
+    html += '<h2 class="section-title">' + esc(t("seriesTitle")) + '</h2><ul class="series-list">';
     SERIES.forEach(function (sr) {
       html += '<li class="series-item">' +
         (sr.image ? '<a class="series-item__img" href="' + link(sr) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(sr.image) + '" alt="" loading="lazy"></a>' : "<div></div>") +
-        '<div><h3><a href="' + link(sr) + '">' + esc(sr.title) + "</a></h3><p>" + esc(sr.summary) + "</p></div>" +
+        '<div><h3><a href="' + link(sr) + '">' + esc(L(sr, "title")) + "</a></h3><p>" + esc(L(sr, "summary")) + "</p></div>" +
         '<span class="series-item__count">' + count(sr.sessions.length) + "</span>" +
         "</li>";
     });
@@ -469,23 +536,23 @@
 
   // ---------- one series ----------
   function renderSeries(sr) {
-    document.title = sr.title + " — " + SITE.name;
-    var html = crumbs([{ text: SITE.name, href: "#/" }, { text: sr.title }]) +
-      '<header class="series-head"><h1>' + esc(sr.title) + "</h1><p>" + esc(sr.summary) + "</p>" +
-      (sr.sources ? '<p class="sources">' + esc(sr.sources) + "</p>" : "") + "</header>";
+    document.title = L(sr, "title") + " — " + L(SITE, "name");
+    var html = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title") }]) +
+      '<header class="series-head"><h1>' + esc(L(sr, "title")) + "</h1><p>" + esc(L(sr, "summary")) + "</p>" +
+      (L(sr, "sources") ? '<p class="sources">' + esc(L(sr, "sources")) + "</p>" : "") + "</header>";
     if (!sr.sessions.length) {
-      main.innerHTML = html + '<p class="notice">No sessions in this series yet.</p>';
+      main.innerHTML = html + '<p class="notice">' + esc(t("noSessions")) + "</p>";
       return;
     }
     html += '<ol class="sequence' + (sr.sessions.length > 1 ? " sequence--many" : "") + '">';
     sr.sessions.forEach(function (s) {
       html += '<li class="session">' +
-        '<div class="session__num" aria-hidden="true">' + esc(s.number) + "<span>Session</span></div>" +
+        '<div class="session__num" aria-hidden="true">' + esc(s.number) + "<span>" + esc(t("session")) + "</span></div>" +
         '<div class="session__body">' +
           (s.image ? '<a class="session__image" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="" loading="lazy"></a>' : "<div></div>") +
           "<div>" +
-            '<h2 class="session__title"><a href="' + link(sr, s) + '">Session ' + esc(s.number) + ": " + esc(s.title) + "</a></h2>" +
-            '<p class="session__summary">' + esc(s.summary) + "</p>" +
+            '<h2 class="session__title"><a href="' + link(sr, s) + '">' + esc(sessionName(s)) + ": " + esc(L(s, "title")) + "</a></h2>" +
+            '<p class="session__summary">' + esc(L(s, "summary")) + "</p>" +
             readings(s) + actions(sr, s) +
           "</div>" +
         "</div></li>";
@@ -496,24 +563,24 @@
   // ---------- one session ----------
   function youtubeFrame(id, title, autoplay) {
     return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-      '?rel=0' + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      '?rel=0' + (lang !== "en" ? "&hl=" + lang : "") + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   }
 
   function playerHTML(s, v) {
     if (v && v.youtube) {
       if (s.poster) {
         // show the session cover first; the YouTube player loads when it is clicked
-        return '<div class="player__frame"><button type="button" class="player__cover" data-yt="' + esc(v.youtube) + '" data-title="' + esc(v.label) + '" aria-label="Play the video">' +
+        return '<div class="player__frame"><button type="button" class="player__cover" data-yt="' + esc(v.youtube) + '" data-title="' + esc(L(v, "label")) + '" aria-label="' + esc(t("play")) + '">' +
           '<img src="' + esc(s.poster) + '" alt=""><span class="player__play">' + ICON_PLAY + "</span></button></div>";
       }
-      return youtubeFrame(v.youtube, v.label, false);
+      return youtubeFrame(v.youtube, L(v, "label"), false);
     }
     if (v && v.file) {
       return '<div class="player__frame"><video controls preload="metadata" playsinline' + (s.poster ? ' poster="' + esc(s.poster) + '"' : "") +
-        '><source src="' + esc(v.file) + '" type="video/mp4">Your browser cannot play this video. <a href="' + esc(v.file) + '">Download it</a> instead.</video></div>';
+        '><source src="' + esc(v.file) + '" type="video/mp4">' + t("noVideoPlay", { u: esc(v.file) }) + "</video></div>";
     }
     return '<div class="player__empty"' + (s.poster ? ' style="background-image:linear-gradient(rgba(20,26,42,.75),rgba(20,26,42,.75)),url(\'' + esc(s.poster) + "')\"" : "") +
-      "><p>The video for this session is not ready yet.</p></div>";
+      "><p>" + esc(t("videoNotReady")) + "</p></div>";
   }
 
   // ---------- listening: the PDF read aloud ----------
@@ -528,17 +595,17 @@
     var tracks = audioTracks(s);
     if (!tracks.length) return "";
     var h = '<section class="listen" aria-labelledby="listen-title">' +
-      '<div class="listen__head"><h2 id="listen-title">Listen to the readings</h2>' +
-      "<p>" + esc(s.audioNote || "The PDF read aloud in English.") + "</p></div>" +
-      '<div class="versions listen__tracks" role="group" aria-label="Choose a reading">';
+      '<div class="listen__head"><h2 id="listen-title">' + esc(t("listenTitle")) + "</h2>" +
+      "<p>" + esc(L(s, "audioNote") || t("listenNote")) + "</p></div>" +
+      '<div class="versions listen__tracks" role="group" aria-label="' + esc(t("chooseReading")) + '">';
     tracks.forEach(function (a, i) {
-      h += '<button type="button" data-a="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(a.label) +
+      h += '<button type="button" data-a="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(L(a, "label")) +
         (a.length ? '<span class="len">' + esc(a.length) + "</span>" : "") + "</button>";
     });
     h += "</div>" +
       '<audio class="listen__audio" id="listen-audio" controls preload="metadata" src="' + esc(tracks[0].file) + '">' +
-        'Your browser cannot play this audio. <a href="' + esc(tracks[0].file) + '">Download it</a> instead.</audio>' +
-      '<div class="listen__speed"><span id="speed-label">Speed</span><div class="modes" role="group" aria-labelledby="speed-label">';
+        t("noAudioPlay", { u: esc(tracks[0].file) }) + "</audio>" +
+      '<div class="listen__speed"><span id="speed-label">' + esc(t("speed")) + '</span><div class="modes" role="group" aria-labelledby="speed-label">';
     SPEEDS.forEach(function (r) {
       h += '<button type="button" data-rate="' + r + '" aria-pressed="' + (r === audioRate) + '">' + r + "×</button>";
     });
@@ -555,8 +622,8 @@
       if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
-          title: tracks[current].label + " — Session " + s.number + ": " + s.title,
-          artist: SITE.name, album: sr.title,
+          title: L(tracks[current], "label") + " — " + sessionName(s) + ": " + L(s, "title"),
+          artist: L(SITE, "name"), album: L(sr, "title"),
           artwork: s.poster ? [{ src: new URL(s.poster, location.href).href, sizes: "1280x720", type: "image/jpeg" }] : []
         });
       } catch (e) {}
@@ -585,28 +652,28 @@
   }
 
   function renderSession(sr, s) {
-    document.title = "Session " + s.number + ": " + s.title + " — " + SITE.name;
+    document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     var videos = (s.videos || []).filter(function (v) { return v.youtube || v.file; });
-    var html = crumbs([{ text: SITE.name, href: "#/" }, { text: sr.title, href: link(sr) }, { text: "Session " + s.number }]) +
-      '<div class="page-head"><p class="page-head__num">' + esc(sr.title) + ", session " + esc(s.number) + "</p><h1>" + esc(s.title) + "</h1></div>" +
-      '<section class="player" aria-label="Video"><div id="player-slot">' + playerHTML(s, videos[0]) + "</div>";
+    var html = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title"), href: link(sr) }, { text: sessionName(s) }]) +
+      '<div class="page-head"><p class="page-head__num">' + esc(t("seriesSession", { t: L(sr, "title"), n: s.number })) + "</p><h1>" + esc(L(s, "title")) + "</h1></div>" +
+      '<section class="player" aria-label="' + esc(t("video")) + '"><div id="player-slot">' + playerHTML(s, videos[0]) + "</div>";
     if (videos.length > 1) {
-      html += '<div class="versions" role="group" aria-label="Choose a video">';
+      html += '<div class="versions" role="group" aria-label="' + esc(t("chooseVideo")) + '">';
       videos.forEach(function (v, i) {
-        html += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(v.label) +
+        html += '<button type="button" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(L(v, "label")) +
           (v.length ? '<span class="len">' + esc(v.length) + "</span>" : "") + "</button>";
       });
       html += "</div>";
     }
     html += "</section>" + listenHTML(s) +
-      '<div class="details"><section><h2>About this session</h2><p>' + esc(s.summary) + "</p>" + readings(s) +
-      (sr.sources ? '<p class="sources">' + esc(sr.sources) + "</p>" : "") + "</section>";
+      '<div class="details"><section><h2>' + esc(t("about")) + "</h2><p>" + esc(L(s, "summary")) + "</p>" + readings(s) +
+      (L(sr, "sources") ? '<p class="sources">' + esc(L(sr, "sources")) + "</p>" : "") + "</section>";
     if (s.pdf) {
       html += '<section class="pdf-panel" aria-labelledby="pdf-title">' +
         '<a class="pdf-panel__cover" href="' + link(sr, s) + '/read" aria-hidden="true" tabindex="-1"><div class="pdf-panel__thumb" id="pdf-thumb"></div></a>' +
-        '<div class="pdf-panel__text"><h2 id="pdf-title">Read the PDF</h2><p>' + esc(s.pdfNote || "") + "</p>" +
-        '<div class="actions"><a class="button button--solid" href="' + link(sr, s) + '/read">' + ICON_PAGE + "Read the PDF</a>" +
-        '<a class="button" href="' + esc(s.pdf) + '" download>Download</a></div></div></section>';
+        '<div class="pdf-panel__text"><h2 id="pdf-title">' + esc(t("readPdf")) + "</h2><p>" + esc(L(s, "pdfNote") || "") + "</p>" +
+        '<div class="actions"><a class="button button--solid" href="' + link(sr, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" +
+        '<a class="button" href="' + esc(s.pdf) + '" download>' + esc(t("download")) + "</a></div></div></section>";
     }
     main.innerHTML = html + "</div>";
 
@@ -638,12 +705,12 @@
   }
 
   function notFound() {
-    document.title = SITE.name;
-    main.innerHTML = crumbs([{ text: SITE.name, href: "#/" }]) +
-      '<p class="notice">This page does not exist. Choose a series from the home page.</p>';
+    document.title = L(SITE, "name");
+    main.innerHTML = crumbs([{ text: L(SITE, "name"), href: "#/" }]) +
+      '<p class="notice">' + esc(t("notFound")) + "</p>";
   }
 
-  function route() {
+  function route(keepPlace) {
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
     document.body.classList.toggle("inner", parts.length > 0);
     if (readerCleanup) { readerCleanup(); readerCleanup = null; }
@@ -659,13 +726,44 @@
         else renderSession(sr, s);
       }
     }
-    if (location.hash) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+    if (location.hash && !keepPlace) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
 
-  document.getElementById("site-name").textContent = SITE.name;
-  document.getElementById("site-tagline").textContent = SITE.tagline || "";
-  document.getElementById("footer-text").textContent = SITE.name + " — videos and readings from our study sessions.";
+  // the parts of the page outside <main>, and the language switch
+  function chrome() {
+    document.documentElement.lang = lang;
+    document.getElementById("site-name").textContent = L(SITE, "name");
+    document.getElementById("site-tagline").textContent = L(SITE, "tagline") || "";
+    document.getElementById("footer-text").textContent = L(SITE, "name") + t("footer");
+    var skip = document.querySelector(".skip");
+    if (skip) skip.textContent = t("skip");
+    var group = document.getElementById("lang-switch");
+    if (group) {
+      group.setAttribute("aria-label", t("langGroup"));
+      Array.prototype.forEach.call(group.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+      });
+    }
+  }
+  var langSwitch = document.getElementById("lang-switch");
+  if (langSwitch) {
+    langSwitch.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-lang]");
+      if (!b || b.getAttribute("data-lang") === lang) return;
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("lang", lang); } catch (err) {}
+      if (/[?&]lang=/.test(location.search) && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search.replace(/([?&])lang=(en|tr)&?/, "$1").replace(/[?&]$/, "") + location.hash);
+      }
+      var y = window.scrollY;
+      chrome();
+      route(true);
+      window.scrollTo(0, y);
+      b.focus();
+    });
+  }
 
-  window.addEventListener("hashchange", route);
+  chrome();
+  window.addEventListener("hashchange", function () { route(); });
   route();
 })();

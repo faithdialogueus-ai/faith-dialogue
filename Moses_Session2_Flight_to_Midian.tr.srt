@@ -42,103 +42,105 @@ Kimseyi göremeyince Mısırlıyı öldürür ve onu
 kuma gömer.
 
 10
-00:00:43,027 --> 00:00:47,782
-Ertesi gün kavga eden iki İbrani görür ve
-haksız olana sorar:
+00:00:43,027 --> 00:00:46,719
+Ertesi gün iki İbrani’nin kavga ettiğini
+görür.
 
 11
-00:00:47,832 --> 00:00:50,381
-Neden kendi soydaşına vuruyorsun?
+00:00:46,769 --> 00:00:48,231
+Haksız olana sorar:
 
 12
-00:00:51,131 --> 00:00:52,742
-Adam şöyle cevap verir:
+00:00:48,281 --> 00:00:50,381
+Niçin kardeşini dövüyorsun?
 
 13
-00:00:52,792 --> 00:00:55,559
-Seni kim bize yönetici ve yargıç yaptı?
+00:00:51,131 --> 00:00:52,763
+Adam şöyle yanıt verir:
 
 14
-00:00:55,609 --> 00:01:00,831
-Mısırlıyı öldürdüğün gibi beni de mi öldürmeyi
-düşünüyorsun? Musa korkar.
+00:00:52,813 --> 00:00:55,908
+Kim seni başımıza yönetici ve yargıç atadı?
 
 15
-00:01:00,881 --> 00:01:02,564
-Yaptığı şey duyulmuştur.
+00:00:55,958 --> 00:01:01,101
+Mısırlı’yı öldürdüğün gibi beni de mi öldürmek
+istiyorsun? Musa korkar:
 
 16
+00:01:01,151 --> 00:01:02,564
+Bu iş ortaya çıkmış!
+
+17
 00:01:04,114 --> 00:01:07,448
 Firavun bunu duyunca Musa’yı öldürmeye
 çalışır.
 
-17
+18
 00:01:07,498 --> 00:01:13,063
 Ama Musa Firavun’dan kaçıp Medyen ülkesine
 gider ve bir kuyunun başına oturur.
 
-18
+19
 00:01:14,613 --> 00:01:17,394
 Medyen’de bir kâhinin yedi kızı vardır.
 
-19
+20
 00:01:17,444 --> 00:01:21,313
 Babalarının sürüsünü sulamak için su çekmeye
 gelirler,
 
-20
+21
 00:01:21,363 --> 00:01:23,563
 ama bazı çobanlar onları kovar.
 
-21
+22
 00:01:23,613 --> 00:01:27,265
 Musa kalkıp onlara yardım eder ve sürülerini
 sular.
 
-22
-00:01:28,815 --> 00:01:32,905
+23
+00:01:28,815 --> 00:01:32,707
 Kızlar eve erken dönünce babaları Reuel
 nedenini sorar.
 
-23
-00:01:32,955 --> 00:01:34,486
-Şöyle cevap verirler:
-
 24
-00:01:34,536 --> 00:01:37,347
-Bir Mısırlı bizi çobanlardan kurtardı.
+00:01:32,757 --> 00:01:34,213
+Şöyle yanıt verirler:
 
 25
-00:01:37,397 --> 00:01:40,810
-Hatta bizim için su bile çekti. Peki o nerede?
+00:01:34,263 --> 00:01:37,797
+Mısırlı bir adam bizi çobanların elinden
+kurtardı.
 
 26
-00:01:40,860 --> 00:01:42,316
-diye sorar babaları.
+00:01:37,847 --> 00:01:40,520
+Üstelik bizim için su çekti. Nerede o?
 
 27
-00:01:42,366 --> 00:01:43,746
-Onu yemeğe çağırın.
+00:01:40,570 --> 00:01:41,954
+diye sorar babaları.
 
 28
+00:01:42,004 --> 00:01:43,746
+Gidin onu yemeğe çağırın.
+
+29
 00:01:45,296 --> 00:01:48,103
 Musa adamın yanında kalmayı kabul eder;
 
-29
-00:01:48,153 --> 00:01:51,326
-adam da kızı Sippora’yı ona eş olarak verir.
-
 30
-00:01:51,376 --> 00:01:53,157
-Sippora bir oğul doğurur;
+00:01:48,153 --> 00:01:51,179
+adam da kızı Sippora’yı onunla evlendirir.
 
 31
-00:01:53,207 --> 00:01:56,160
-Musa ona Gerşom adını verir ve şöyle der:
+00:01:51,229 --> 00:01:53,523
+Sippora bir erkek çocuk doğurur.
 
 32
-00:01:56,210 --> 00:01:58,431
-Yabancı bir ülkede garip oldum.
+00:01:53,573 --> 00:01:58,431
+Musa, Garibim bu yabancı ülkede, diyerek
+çocuğa Gerşom adını verir.
 
 33
 00:01:59,981 --> 00:02:05,593
@@ -156,401 +158,405 @@ Haksızlığa uğrayan birini savundu ve Mısırlıyı
 öldürdü.
 
 36
-00:02:15,417 --> 00:02:20,276
-Musa, kendi halkının Tanrı’nın onları kendisi
-aracılığıyla kurtaracağını
+00:02:15,417 --> 00:02:20,551
+Musa, Kardeşlerim Tanrı’nın benim aracılığımla
+kendilerini kurtaracağını anlarlar,
 
 37
-00:02:20,326 --> 00:02:23,003
-anlayacağını sanıyordu, ama anlamadılar.
+00:02:20,601 --> 00:02:21,626
+diye düşünüyordu.
 
 38
-00:02:23,053 --> 00:02:26,208
-Adam onu bir kenara itince Musa Medyen’e
-kaçtı;
+00:02:21,676 --> 00:02:23,333
+Ama onlar bunu anlamadılar.
 
 39
-00:02:26,258 --> 00:02:29,276
-orada yabancı olarak yaşadı ve iki oğlu oldu.
+00:02:23,383 --> 00:02:26,368
+Adam onu yana itince Musa Midyan ülkesine
+kaçtı;
 
 40
+00:02:26,418 --> 00:02:29,276
+orada gurbette yaşadı ve iki oğul babası oldu.
+
+41
 00:02:30,827 --> 00:02:36,138
 Şimdi Kur’an. Yirmi sekizinci sure olan Kasas
 Suresi aynı olayları anlatır;
 
-41
+42
 00:02:36,188 --> 00:02:40,355
 Şuarâ Suresi ise Firavun’un yıllar sonraki
 sözlerini ekler.
 
-42
+43
 00:02:41,905 --> 00:02:47,013
 Musa tam olgunluk çağına erince Allah ona
 sağlam bir muhakeme ve özel bir ilim
 
-43
+44
 00:02:47,063 --> 00:02:51,774
 verdi. Allah, iyilik yapmaya kendini
 adayanları işte böyle ödüllendirir.
 
-44
+45
 00:02:53,324 --> 00:02:58,555
 Halkın ortalıkta olmadığı bir saatte şehre
 girdi ve dövüşen iki adam gördü:
 
-45
+46
 00:02:58,605 --> 00:03:02,357
 biri kendi cemaatindendi, diğeri ise
 düşmanlarındandı.
 
-46
+47
 00:03:02,407 --> 00:03:05,385
 Kendi cemaatinden olan ondan yardım istedi.
 
-47
+48
 00:03:05,435 --> 00:03:08,835
 Musa ötekine eliyle bir yumruk attı ve adam
 öldü;
 
-48
+49
 00:03:08,885 --> 00:03:11,581
 oysa Musa bunu istememişti. Şöyle dedi:
 
-49
+50
 00:03:11,631 --> 00:03:12,778
 Bu, şeytanın işi.
 
-50
+51
 00:03:14,328 --> 00:03:18,815
 Musa dua etti: Rabbim, hiç şüphesiz kendime
 yazık ettim; beni bağışla.
 
-51
+52
 00:03:18,865 --> 00:03:20,306
 Allah da onu bağışladı;
 
-52
+53
 00:03:20,356 --> 00:03:22,898
 O, çok bağışlayandır, çok merhametlidir.
 
-53
+54
 00:03:22,948 --> 00:03:23,935
 Musa şöyle dedi:
 
-54
+55
 00:03:23,985 --> 00:03:29,315
 Bana lütfettiğin nimetler hakkı için,
 suçlulara bir daha asla yardımcı olmayacağım.
 
-55
+56
 00:03:30,865 --> 00:03:35,342
 Ertesi sabah şehirde endişe içinde ve etrafı
 gözetleyerek dolaşıyordu.
 
-56
+57
 00:03:35,392 --> 00:03:38,898
 Dün ondan yardım isteyen adam yine yardım diye
 bağırdı.
 
-57
+58
 00:03:38,948 --> 00:03:40,062
 Musa onu azarladı.
 
-58
+59
 00:03:40,112 --> 00:03:44,912
 Ama Musa ikisinin de düşmanı olan adamı
 yakalamaya yeltenince adam bağırdı:
 
-59
+60
 00:03:44,962 --> 00:03:49,051
 Musa, dün bir cana kıydığın gibi beni de mi
 öldürmek istiyorsun?
 
-60
+61
 00:03:50,601 --> 00:03:53,945
 Derken şehrin öte başından bir adam koşarak
 geldi:
 
-61
+62
 00:03:53,995 --> 00:03:57,340
 Musa, ileri gelenler seni öldürmek için
 görüşüyor;
 
-62
+63
 00:03:57,390 --> 00:03:58,697
 hemen şehri terk et.
 
-63
+64
 00:03:58,747 --> 00:04:03,449
 Musa da endişe içinde, etrafı gözetleyerek
 şehirden çıktı ve dua etti:
 
-64
+65
 00:04:03,499 --> 00:04:06,572
 Rabbim, beni şu zalimler topluluğundan kurtar.
 
-65
+66
 00:04:08,122 --> 00:04:10,705
 Medyen’e doğru yöneldiğinde şöyle dedi:
 
-66
+67
 00:04:10,755 --> 00:04:13,675
 Umarım Rabbim beni yolun doğrusuna yöneltir.
 
-67
+68
 00:04:15,225 --> 00:04:19,975
 Medyen sularına varınca hayvanlarını sulayan
 bir kalabalık buldu;
 
-68
+69
 00:04:20,025 --> 00:04:25,957
 onlardan ayrı olarak da sürülerini geri tutan
 iki kadın. Derdiniz ne? diye sordu.
 
-69
+70
 00:04:26,007 --> 00:04:30,831
 Şöyle dediler: Çobanlar sürülerini çekip
 gitmeden biz sulamıyoruz;
 
-70
+71
 00:04:30,881 --> 00:04:33,047
 babamız da çok yaşlı bir adam.
 
-71
+72
 00:04:33,797 --> 00:04:39,381
 Bunun üzerine Musa onların sürüsünü suladı,
 sonra gölgeye çekilip dua etti:
 
-72
+73
 00:04:39,431 --> 00:04:42,687
 Rabbim, bana indireceğin her hayra muhtacım.
 
-73
+74
 00:04:44,237 --> 00:04:47,622
 İki kadından biri utana sıkıla yürüyerek ona
 geldi:
 
-74
+75
 00:04:47,672 --> 00:04:52,203
 Babam, sürümüzü suladığın için ücretini vermek
 üzere seni çağırıyor.
 
-75
+76
 00:04:52,253 --> 00:04:55,234
 Musa başından geçenlerin hepsini ona anlattı;
 
-76
+77
 00:04:55,284 --> 00:04:57,457
 baba da şöyle dedi: Artık korkma.
 
-77
+78
 00:04:57,507 --> 00:04:59,815
 O zalimler topluluğundan kurtuldun.
 
-78
+79
 00:05:00,565 --> 00:05:02,210
 Kızlardan biri şöyle dedi:
 
-79
+80
 00:05:02,260 --> 00:05:03,971
 Babacığım, onu ücretle tut.
 
-80
+81
 00:05:04,021 --> 00:05:07,231
 Tutacağın en iyi kişi, güçlü ve güvenilir
 olandır.
 
-81
+82
 00:05:08,781 --> 00:05:10,388
 Baba Musa’ya şöyle dedi:
 
-82
+83
 00:05:10,438 --> 00:05:15,499
 Bana sekiz yıl hizmet etmen şartıyla seni iki
 kızımdan biriyle evlendirmek
 
-83
+84
 00:05:15,549 --> 00:05:19,436
 istiyorum; on yılı tamamlarsan, o da senin
 iyiliğin olur.
 
-84
+85
 00:05:19,486 --> 00:05:20,541
 Musa kabul etti:
 
-85
+86
 00:05:20,591 --> 00:05:25,306
 Hangi süreyi doldurursam doldurayım,
 söylediklerimize Allah vekildir.
 
-86
+87
 00:05:26,856 --> 00:05:31,360
 Yıllar sonra, Şuarâ Suresi’nde Firavun Musa’ya
 hatırlatır:
 
-87
+88
 00:05:31,410 --> 00:05:35,208
 Biz seni daha çocukken aramızda yetiştirmedik
 mi?
 
-88
+89
 00:05:35,258 --> 00:05:37,642
 Sonra da o yaptığın işi yaptın;
 
-89
+90
 00:05:37,692 --> 00:05:39,213
 sen nankörlerdensin.
 
-90
+91
 00:05:39,963 --> 00:05:41,521
 Musa şöyle cevap verir:
 
-91
+92
 00:05:41,571 --> 00:05:45,017
 O işi bilmeden, nereye varacağını bilmeden
 yaptım.
 
-92
+93
 00:05:45,067 --> 00:05:46,485
 Sizden korkup kaçtım;
 
-93
+94
 00:05:46,535 --> 00:05:52,009
 ama Rabbim bana doğru hüküm verme yeteneği
 bahşetti ve beni elçilerinden kıldı.
 
-94
+95
 00:05:53,559 --> 00:05:59,489
 Yan yana. İki kitapta da Musa büyür, halkından
 birinin bir Mısırlıyla kavga ettiğini
 
-95
+96
 00:05:59,539 --> 00:06:01,055
 görür ve Mısırlı ölür.
 
-96
+97
 00:06:01,105 --> 00:06:03,333
 Ertesi gün kendisine şu sorulur:
 
-97
+98
 00:06:03,383 --> 00:06:05,539
 beni de mi öldürmek istiyorsun?
 
-98
+99
 00:06:05,589 --> 00:06:06,963
 Hayatı tehlikededir;
 
-99
+100
 00:06:07,013 --> 00:06:10,878
 Medyen’e kaçar, bir kuyu başında kadınlara
 yardım eder,
 
-100
+101
 00:06:10,928 --> 00:06:13,370
 babaları onu davet eder ve evlenir.
 
-101
+102
 00:06:14,120 --> 00:06:20,315
 Yalnızca Kitab-ı Mukaddes, onun cesedi kuma
 gömdüğünü ve yedi kız olduğunu anlatır;
 
-102
+103
 00:06:20,365 --> 00:06:23,324
 Reuel, Sippora ve Gerşom adlarını verir.
 
-103
+104
 00:06:23,374 --> 00:06:26,860
 İstefanos da yaşını, kırk, ve iki oğlunu
 ekler.
 
-104
+105
 00:06:27,610 --> 00:06:33,398
 Yalnızca Kur’an onun tövbesini ve Allah’ın
 bağışlamasını, onu uyaran adamı,
 
-105
+106
 00:06:33,448 --> 00:06:39,470
 yoldaki dualarını, onu işe almayı öneren kızı
 ve sekiz ya da on yıllık hizmeti
 
-106
+107
 00:06:39,520 --> 00:06:40,093
 anlatır.
 
-107
+108
 00:06:41,643 --> 00:06:42,972
 Diyalog soruları. Bir.
 
-108
+109
 00:06:43,022 --> 00:06:45,292
 Çıkış öldürme olayını kısaca anlatır;
 
-109
+110
 00:06:45,342 --> 00:06:49,241
 Kasas Suresi Musa’nın pişmanlığını ve
 bağışlanma duasını ekler;
 
-110
+111
 00:06:49,291 --> 00:06:53,504
 Elçilerin İşleri ise halkının, Tanrı’nın
 onları kendisi aracılığıyla
 
-111
+112
 00:06:53,554 --> 00:06:56,199
 kurtardığını anlamasını beklediğini söyler.
 
-112
+113
 00:06:56,249 --> 00:07:00,086
 Bu üç bölüm Musa’nın eylemini ve niyetini
 nasıl tasvir ediyor?
 
-113
+114
 00:07:00,836 --> 00:07:05,904
 İki. Musa, önder olmadan önce kendi halkından
 biri tarafından reddedilir.
 
-114
+115
 00:07:05,954 --> 00:07:09,690
 İki gelenek bu reddedilişe neden yer veriyor
 olabilir?
 
-115
-00:07:10,440 --> 00:07:13,832
+116
+00:07:10,440 --> 00:07:13,939
 Üç. Kur’an’da Musa her adımda dua eder.
 
-116
-00:07:13,882 --> 00:07:16,920
+117
+00:07:13,989 --> 00:07:17,123
 Çıkış’ta oğluna Gerşom adını verir:
 
-117
-00:07:16,970 --> 00:07:19,656
-Yabancı bir ülkede garip oldum.
-
 118
-00:07:19,706 --> 00:07:25,039
+00:07:17,173 --> 00:07:19,489
+Garibim bu yabancı ülkede.
+
+119
+00:07:19,539 --> 00:07:25,039
 Bu bölümler gurbet ve Allah’a muhtaçlık
 hakkında ne söylüyor?
 
-119
+120
 00:07:25,789 --> 00:07:30,273
 Dört. Kuyu başında Musa, kendisinden
 istenmeden yabancılara yardım eder.
 
-120
+121
 00:07:30,323 --> 00:07:34,178
 Bu sahne iki kitapta da onun karakteri
 hakkında ne gösteriyor?
 
-121
+122
 00:07:34,928 --> 00:07:35,160
 Beş.
 
-122
+123
 00:07:35,210 --> 00:07:40,864
 Medyen yılları, peygamberlik görevinden önce
 çalışma, aile ve bekleyiş dönemidir.
 
-123
+124
 00:07:40,914 --> 00:07:44,667
 Bu dönem bir göreve hazırlanmak hakkında ne
 öğretiyor?

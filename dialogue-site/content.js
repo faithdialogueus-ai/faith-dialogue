@@ -35,11 +35,14 @@ window.SERIES = [
     title: "Moses in the Bible and the Qur’an",
     summary: "The life of Moses, read session by session in Exodus and in the Qur’an.",
     image: "assets/moses/series.jpg",
-    sources: "Bible quotations: New International Version (NIV). Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008 (Session 4 uses a working translation). " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
     tr: {
       title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Musa",
       summary: "Hz. Musa’nın hayatı, oturum oturum Çıkış kitabında ve Kur’an’da okunuyor.",
-      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi NIV’den çalışma çevirisidir, Claude (yapay zekâ) ile hazırlanmıştır. " +
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. 4. oturumun Türkçesi NIV’den çalışma çevirisidir (Claude ile hazırlanmıştır). " +
         "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
     },
     sessions: [

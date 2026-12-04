@@ -509,6 +509,12 @@
     var html = "";
     // the newest session: the last session of the first series that has one
     var latest = null;
+    // SITE.latest can pin a specific session, e.g. { series: "moses", session: 5 }
+    var pin = window.SITE && SITE.latest;
+    if (pin) SERIES.forEach(function (sr) {
+      if (latest || sr.id !== pin.series) return;
+      sr.sessions.forEach(function (x) { if (!latest && x.number === pin.session) latest = { series: sr, s: x }; });
+    });
     SERIES.forEach(function (sr) {
       if (!latest && sr.sessions.length) latest = { series: sr, s: sr.sessions[sr.sessions.length - 1] };
     });

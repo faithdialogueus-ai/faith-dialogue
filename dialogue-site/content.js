@@ -283,6 +283,87 @@ window.SERIES = [
           { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:39", file: "../assets/noah/session1-compare.mp3" }
         ]
       }
+      ,{
+        number: 2,
+        title: "The Ark and the Debate",
+        summary:
+          "God tells Noah to build an ark of cypress wood and promises a covenant, and Noah does everything God commands. The Qur’an tells the debate around it: the leaders scorn Noah as a mortal followed by the lowliest, he asks no wage and will not drive away the poor believers, and they mock him as he builds the Ark under God’s eyes.",
+        bible: ["Genesis 6:14–22"],
+        quran: ["Hud 11:25–39", "Al-Mu’minun 23:23–27", "Ash-Shu’ara 26:105–118", "Yunus 10:71–72"],
+        tr: {
+          title: "Gemi ve Kavmiyle Tartışma",
+          summary: "Tanrı Nuh’a gofer ağacından bir gemi yapmasını söyler ve bir antlaşma vaat eder; Nuh da Tanrı’nın bütün buyruklarını yerine getirir. Kur’an ise etrafındaki tartışmayı anlatır: ileri gelenler Nuh’u ayak takımının uyduğu sıradan bir insan diye küçümser; Nuh ücret istemez, fakir mü’minleri kovmaz ve Allah’ın gözetimi altında gemiyi yaparken halkı onunla alay eder.",
+          bible: ["Yaratılış 6:14–22"],
+          quran: ["Hûd 11:25–39", "Mü’minûn 23:23–27", "Şuarâ 26:105–118", "Yûnus 10:71–72"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/noah/session2-card.jpg",
+        poster: "../assets/noah/session2-poster.jpg",
+        pdf: "../pdfs/noah/Noah_Session2_The_Ark.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:37", youtube: "", file: "videos/noah/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:36", file: "../assets/noah/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "8:18", file: "../assets/noah/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:39", file: "../assets/noah/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Flood and Noah’s Son",
+        summary:
+          "Noah and his family enter the ark, the Lord shuts them in, and the waters cover the earth until God remembers Noah; the dove returns with an olive leaf. The Qur’an tells of the Ark sailing in God’s name, Noah’s son who seeks refuge on a mountain and drowns, Noah’s plea for him, and the Ark coming to rest on al-Jūdī.",
+        bible: ["Genesis 7:1 – 8:19"],
+        quran: ["Hud 11:40–49", "Al-Mu’minun 23:28–30", "Ash-Shu’ara 26:119–122", "Yunus 10:73", "Al-Qamar 54:9–15"],
+        tr: {
+          title: "Tufan ve Nuh’un Oğlu",
+          summary: "Nuh ve ailesi gemiye biner, RAB kapıyı ardından kapar ve sular, Tanrı Nuh’u anımsayıncaya dek yeryüzünü kaplar; güvercin bir zeytin yaprağıyla döner. Kur’an, Allah’ın adıyla akıp giden gemiyi, bir dağa sığınmak isteyip boğulan Nuh’un oğlunu, Nuh’un onun için yalvarışını ve geminin Cudi’ye oturmasını anlatır.",
+          bible: ["Yaratılış 7:1 – 8:19"],
+          quran: ["Hûd 11:40–49", "Mü’minûn 23:28–30", "Şuarâ 26:119–122", "Yûnus 10:73", "Kamer 54:9–15"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/noah/session3-card.jpg",
+        poster: "../assets/noah/session3-poster.jpg",
+        pdf: "../pdfs/noah/Noah_Session3_The_Flood.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "4:06", youtube: "", file: "videos/noah/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:14", file: "../assets/noah/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:08", file: "../assets/noah/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:11", file: "../assets/noah/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "After the Flood: Covenant and Legacy",
+        summary:
+          "Noah builds an altar, and God makes a covenant with every living creature, setting the rainbow in the clouds; Genesis also tells of Noah’s vineyard and his death at 950. The New Testament remembers the days of Noah and his faith. The Qur’an greets him with “Peace be upon Noah among all beings” and gives his wife as a warning example.",
+        bible: ["Genesis 8:20 – 9:29", "Matthew 24:37–39", "Luke 17:26–27", "Hebrews 11:7", "1 Peter 3:20", "2 Peter 2:5"],
+        quran: ["As-Saffat 37:75–82", "Al-Anbiya 21:76–77", "At-Tahrim 66:10"],
+        tr: {
+          title: "Tufandan Sonra: Antlaşma ve Miras",
+          summary: "Nuh bir sunak yapar; Tanrı bütün canlılarla bir antlaşma yapar ve yayını bulutlara yerleştirir. Yaratılış ayrıca Nuh’un bağını ve 950 yaşında ölümünü anlatır. Yeni Antlaşma Nuh’un günlerini ve imanını anar. Kur’an ise onu “Bütün varlıklar içinde selâm olsun Nuh’a!” diye selâmlar ve hanımını bir ibret örneği olarak gösterir.",
+          bible: ["Yaratılış 8:20 – 9:29", "Matta 24:37–39", "Luka 17:26–27", "İbraniler 11:7", "1. Petrus 3:20", "2. Petrus 2:5"],
+          quran: ["Sâffât 37:75–82", "Enbiyâ 21:76–77", "Tahrîm 66:10"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/noah/session4-card.jpg",
+        poster: "../assets/noah/session4-poster.jpg",
+        pdf: "../pdfs/noah/Noah_Session4_After_the_Flood.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:32", youtube: "", file: "videos/noah/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:42", file: "../assets/noah/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:59", file: "../assets/noah/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:13", file: "../assets/noah/session4-compare.mp3" }
+        ]
+      }
     ]
   }
 

@@ -542,6 +542,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "adam",
+    title: "Adam in the Bible and the Qur’an",
+    summary: "The story of Adam, the first human being, read session by session in Genesis and in the Qur’an.",
+    image: "../assets/adam/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Âdem",
+      summary: "İlk insan Hz. Âdem’in hikâyesi, oturum oturum Yaratılış kitabında ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Creation of Adam",
+        summary: "God forms the first human being from the earth and breathes life into him. Genesis says humankind is made “in the image of God”; the Qur’an tells how God announced to the angels, “I am setting on the earth a vicegerent,” and taught Adam the names of all things. Paul calls Christ “the last Adam,” and the Qur’an says Jesus is “like Adam” before God.",
+        bible: ["Genesis 1:26–31; 2:4–7", "1 Corinthians 15:45–47"],
+        quran: ["Al-Baqarah 2:30–33", "Al-Hijr 15:26–29", "As-Sajdah 32:7–9", "Al ‘Imran 3:59"],
+        tr: {
+          title: "Âdem’in Yaratılışı",
+          summary: "Allah ilk insanı topraktan yaratır ve ona hayat üfler. Yaratılış insanın “Tanrı’nın suretinde” yaratıldığını söyler; Kur’an Allah’ın meleklere “Ben, yeryüzünde bir halife var kılacağım” buyurduğunu ve Âdem’e bütün isimleri öğrettiğini anlatır. Pavlus Mesih’e “Son Adem” der; Kur’an ise Allah katında İsa’nın “Âdem gibi” olduğunu söyler.",
+          bible: ["Yaratılış 1:26–31; 2:4–7", "1. Korintliler 15:45–47"],
+          quran: ["Bakara 2:30–33", "Hicr 15:26–29", "Secde 32:7–9", "Âl-i İmrân 3:59"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/adam/session1-card.jpg",
+        poster: "../assets/adam/session1-poster.jpg",
+        pdf: "../pdfs/adam/Adam_Session1_The_Creation_of_Adam.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:39", youtube: "", file: "videos/adam/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:32", file: "../assets/adam/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:34", file: "../assets/adam/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:33", file: "../assets/adam/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Angels, Iblis and the Garden",
+        summary: "God plants a garden in Eden, gives Adam one command, and creates the woman as “a helper suitable for him.” In the Qur’an the angels prostrate before Adam, but Iblis refuses: “I am better than he, for You have created me from fire, and him You have created from clay.” Adam and his spouse are told to dwell in the Garden — and not to approach the tree.",
+        bible: ["Genesis 2:8–25"],
+        quran: ["Al-Baqarah 2:34–35", "Al-A‘raf 7:11–19", "Al-Hijr 15:30–44", "Al-Kahf 18:50", "An-Nisa’ 4:1"],
+        tr: {
+          title: "Melekler, İblis ve Bahçe",
+          summary: "Allah Aden’de bir bahçe diker, Âdem’e tek bir buyruk verir ve kadını “ona uygun bir yardımcı” olarak yaratır. Kur’an’da melekler Âdem’e secde eder, ama İblis reddeder: “Ben, ondan hayırlıyım. Beni bir tür ateşten yarattın; onu ise bir tür çamurdan yarattın!” Âdem’e eşiyle birlikte cennete yerleşmesi — ama o ağaca yaklaşmamaları — buyrulur.",
+          bible: ["Yaratılış 2:8–25"],
+          quran: ["Bakara 2:34–35", "A‘râf 7:11–19", "Hicr 15:30–44", "Kehf 18:50", "Nisâ 4:1"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/adam/session2-card.jpg",
+        poster: "../assets/adam/session2-poster.jpg",
+        pdf: "../pdfs/adam/Adam_Session2_The_Angels_Iblis_and_the_Garden.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:43", youtube: "", file: "videos/adam/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:48", file: "../assets/adam/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:37", file: "../assets/adam/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:09", file: "../assets/adam/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Forbidden Tree",
+        summary: "The serpent in Genesis, and Satan in the Qur’an, lead Adam and his wife to the forbidden tree. God calls, “Where are you?” In Genesis they blame one another and leave the garden; Paul sees sin and death entering the world through one man. In the Qur’an they pray, “Our Lord! We have wronged ourselves,” and God accepts Adam’s repentance and guides him.",
+        bible: ["Genesis 3:1–24", "Romans 5:12–19", "1 Corinthians 15:21–22"],
+        quran: ["Al-A‘raf 7:20–27", "Ta-Ha 20:115–123", "Al-Baqarah 2:36–39"],
+        tr: {
+          title: "Yasak Ağaç",
+          summary: "Yaratılış’ta yılan, Kur’an’da Şeytan, Âdem ile eşini yasak ağaca yöneltir. Tanrı seslenir: “Neredesin?” Yaratılış’ta birbirlerini suçlarlar ve bahçeden çıkarlar; Pavlus günahın ve ölümün dünyaya bir insan aracılığıyla girdiğini söyler. Kur’an’da “Ey bizim Rabbimiz! Biz, kendi kendimize zulmettik” diye yalvarırlar; Allah Âdem’in tövbesini kabul eder ve onu doğru yola iletir.",
+          bible: ["Yaratılış 3:1–24", "Romalılar 5:12–19", "1. Korintliler 15:21–22"],
+          quran: ["A‘râf 7:20–27", "Tâhâ 20:115–123", "Bakara 2:36–39"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/adam/session3-card.jpg",
+        poster: "../assets/adam/session3-poster.jpg",
+        pdf: "../pdfs/adam/Adam_Session3_The_Forbidden_Tree.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:49", youtube: "", file: "videos/adam/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:01", file: "../assets/adam/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:58", file: "../assets/adam/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:41", file: "../assets/adam/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Two Sons of Adam",
+        summary: "Two brothers bring offerings, and one is accepted. In Genesis, God warns Cain that “sin is crouching at your door,” yet he kills Abel and asks, “Am I my brother’s keeper?” In the Qur’an the brother refuses to raise his hand, a raven teaches the killer to bury the body, and God declares that whoever saves one life has saved all humankind.",
+        bible: ["Genesis 4:1–16; 4:25–5:5", "Hebrews 11:4", "1 John 3:11–12"],
+        quran: ["Al-Ma’idah 5:27–32", "Al ‘Imran 3:33", "Al-A‘raf 7:172", "Al-Isra’ 17:70"],
+        tr: {
+          title: "Âdem’in İki Oğlu",
+          summary: "İki kardeş sunu getirir; birininki kabul edilir. Yaratılış’ta Tanrı Kayin’i “günah kapıda pusuya yatmış” diye uyarır; yine de Kayin Habil’i öldürür ve “Kardeşimin bekçisi miyim ben?” der. Kur’an’da kardeşi ona el kaldırmayı reddeder, bir karga katile cesedi gömmeyi gösterir ve Allah bir canı kurtaranın bütün insanları kurtarmış gibi olduğunu bildirir.",
+          bible: ["Yaratılış 4:1–16; 4:25–5:5", "İbraniler 11:4", "1. Yuhanna 3:11–12"],
+          quran: ["Mâide 5:27–32", "Âl-i İmrân 3:33", "A‘râf 7:172", "İsrâ 17:70"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/adam/session4-card.jpg",
+        poster: "../assets/adam/session4-poster.jpg",
+        pdf: "../pdfs/adam/Adam_Session4_The_Two_Sons_of_Adam.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:54", youtube: "", file: "videos/adam/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:08", file: "../assets/adam/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:46", file: "../assets/adam/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:38", file: "../assets/adam/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

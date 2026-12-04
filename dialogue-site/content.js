@@ -205,10 +205,17 @@ window.SERIES = [
           quran: ["A’râf 7:142–145, 171", "Meryem 19:51–52", "Nisâ 4:164", "Bakara 2:63", "En’âm 6:151–153"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
+        image: "../assets/moses/session6-card.jpg",
+        poster: "../assets/moses/session6-poster.jpg",
         pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "", youtube: "", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "7:32", youtube: "", file: "videos/moses/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "9:33", file: "../assets/moses/session6-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:54", file: "../assets/moses/session6-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:34", file: "../assets/moses/session6-compare.mp3" }
         ]
       }
       /* Next session — remove the comment marks and fill in:

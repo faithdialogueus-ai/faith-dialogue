@@ -275,7 +275,7 @@ window.SERIES = [
         pdf: "../pdfs/noah/Noah_Session1_Noahs_Call.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "4:31", youtube: "", file: "videos/noah/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "4:31", youtube: "h6oQpNjMrxI", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:46", file: "../assets/noah/session1-bible.mp3" },
@@ -302,7 +302,7 @@ window.SERIES = [
         pdf: "../pdfs/noah/Noah_Session2_The_Ark.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:37", youtube: "", file: "videos/noah/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "3:37", youtube: "Gd9MeJLv1fo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:36", file: "../assets/noah/session2-bible.mp3" },
@@ -329,7 +329,7 @@ window.SERIES = [
         pdf: "../pdfs/noah/Noah_Session3_The_Flood.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "4:06", youtube: "", file: "videos/noah/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "4:06", youtube: "_9NPsniMi5Q", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:14", file: "../assets/noah/session3-bible.mp3" },
@@ -356,7 +356,7 @@ window.SERIES = [
         pdf: "../pdfs/noah/Noah_Session4_After_the_Flood.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:32", youtube: "", file: "videos/noah/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+          { label: "Narrated story", length: "3:32", youtube: "eF1XU23bN9I", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:42", file: "../assets/noah/session4-bible.mp3" },

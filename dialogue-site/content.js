@@ -188,16 +188,46 @@ window.SERIES = [
           { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:00", file: "../assets/moses/session5-compare.mp3" }
         ]
       }
-      /* Next session — remove the comment marks and fill in:
       ,{
         number: 6,
+        title: "Sinai and the Tablets",
+        summary:
+          "Israel camps at Mount Sinai. God comes down on the mountain in fire and cloud, gives the Ten Commandments, " +
+          "and calls Moses up for forty days to receive the tablets of stone; Moses asks to see God's glory. " +
+          "The Qur'an tells of Moses' forty nights with his Lord, his request to see Him and the mountain that crumbles, " +
+          "the Tablets, the mount raised over the people, and the commandments of Al-An'am 6:151–153.",
+        bible: ["Exodus 19–20", "Exodus 24:12–18; 31:18", "Exodus 33:18–23"],
+        quran: ["Al-A’raf 7:142–145, 171", "Maryam 19:51–52", "An-Nisa 4:164", "Al-Baqarah 2:63", "Al-An’am 6:151–153"],
+        tr: {
+          title: "Sina ve Levhalar",
+          summary: "İsrailoğulları Sina Dağı’nın eteğinde konaklar. Allah ateş ve bulut içinde dağa iner, On Emir’i verir ve taş levhaları vermek için Musa’yı kırk gün boyunca dağa çağırır; Musa Allah’ın görkemini görmek ister. Kur’an da Musa’nın Rabbiyle buluştuğu kırk geceyi, O’nu görme isteğini ve paramparça olan dağı, Levhalar’ı, halkın üzerine kaldırılan dağı ve En’âm 6:151–153’teki emirleri anlatır.",
+          bible: ["Çıkış 19–20", "Çıkış 24:12–18; 31:18", "Çıkış 33:18–23"],
+          quran: ["A’râf 7:142–145, 171", "Meryem 19:51–52", "Nisâ 4:164", "Bakara 2:63", "En’âm 6:151–153"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/moses/session6-card.jpg",
+        poster: "../assets/moses/session6-poster.jpg",
+        pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "7:32", youtube: "", file: "videos/moses/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "9:33", file: "../assets/moses/session6-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:54", file: "../assets/moses/session6-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:34", file: "../assets/moses/session6-compare.mp3" }
+        ]
+      }
+      /* Next session — remove the comment marks and fill in:
+      ,{
+        number: 7,
         title: "",
         summary: "",
         bible: [""],
         quran: [""],
-        image: "assets/moses/session6-card.jpg",
-        poster: "assets/moses/session6-poster.jpg",
-        pdf: "pdfs/moses/Moses_Session6.pdf",
+        image: "assets/moses/session7-card.jpg",
+        poster: "assets/moses/session7-poster.jpg",
+        pdf: "pdfs/moses/Moses_Session7.pdf",
         pdfNote: "English and Turkish, side by side",
         tr: { title: "", summary: "", bible: [""], quran: [""], pdfNote: "İngilizce ve Türkçe, yan yana" },
         videos: [ { label: "Narrated story", length: "", youtube: "", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } } ]

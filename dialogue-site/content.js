@@ -367,6 +367,181 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "joseph",
+    title: "Joseph in the Bible and the Qur’an",
+    summary: "The story of Joseph, read session by session in Genesis and in Surah Yusuf.",
+    image: "../assets/joseph/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Yusuf",
+      summary: "Hz. Yusuf’un hikâyesi, oturum oturum Yaratılış kitabında ve Yusuf Suresi’nde okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Dreams and the Well",
+        summary: "Joseph dreams that the sun, the moon and eleven stars bow down to him, and his brothers’ envy turns to hatred. In Genesis they throw him into a cistern and sell him for twenty shekels of silver. In the Qur’an, which calls this “the best of narratives,” Jacob warns him to keep his dream secret, God speaks to Joseph in the well, and Jacob meets the news with “a becoming patience.”",
+        bible: ["Genesis 37:1–36"],
+        quran: ["Yusuf 12:1–18"],
+        tr: {
+          title: "Düşler ve Kuyu",
+          summary: "Yusuf güneşin, ayın ve on bir yıldızın önünde eğildiğini görür; kardeşlerinin kıskançlığı nefrete dönüşür. Yaratılış’ta onu bir kuyuya atar ve yirmi gümüşe satarlar. Kendisini “kıssaların en güzeli” olarak tanıtan Kur’an’da Yakup ona rüyasını gizli tutmasını söyler, Allah kuyudaki Yusuf’a vahyeder ve Yakup acı haberi “güzelce sabretmek”le karşılar.",
+          bible: ["Yaratılış 37:1–36"],
+          quran: ["Yûsuf 12:1–18"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session1-card.jpg",
+        poster: "../assets/joseph/session1-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session1_The_Dreams_and_the_Well.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:31", youtube: "qNXe5OM_UhA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:36", file: "../assets/joseph/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:11", file: "../assets/joseph/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:32", file: "../assets/joseph/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "In the House of the Egyptian",
+        summary: "Joseph is sold in Egypt, and God is with him in his master’s house. When his master’s wife tries to seduce him, he refuses: “How could I sin against God?” In Genesis his cloak is used against him; in the Qur’an his shirt, torn from behind, proves his innocence, the women of the city cut their hands, and Joseph prays: “Prison is dearer to me.”",
+        bible: ["Genesis 39:1–23"],
+        quran: ["Yusuf 12:19–34"],
+        tr: {
+          title: "Mısırlının Evinde",
+          summary: "Yusuf Mısır’da satılır; Allah efendisinin evinde de onunla birliktedir. Efendisinin karısı onu ayartmak isteyince reddeder: “Tanrı’ya karşı nasıl günah işlerim?” Yaratılış’ta giysisi onun aleyhine kullanılır; Kur’an’da arkadan yırtılan gömleği suçsuzluğunu gösterir, şehrin kadınları ellerini keser ve Yusuf “zindanı tercih ederim” diye dua eder.",
+          bible: ["Yaratılış 39:1–23"],
+          quran: ["Yûsuf 12:19–34"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session2-card.jpg",
+        poster: "../assets/joseph/session2-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session2_In_the_House_of_the_Egyptian.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:07", youtube: "ep_x8R9oIlE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:47", file: "../assets/joseph/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:42", file: "../assets/joseph/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:07", file: "../assets/joseph/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "Prison and the King’s Dream",
+        summary: "In prison Joseph interprets the dreams of two fellow prisoners and, in the Qur’an, calls them to the One God. Forgotten for years, he is finally brought to explain the king’s dream of seven fat and seven lean cows. In the Qur’an he first asks that his name be cleared; then he is set over the storehouses of Egypt.",
+        bible: ["Genesis 40:1 – 41:57"],
+        quran: ["Yusuf 12:35–57"],
+        tr: {
+          title: "Zindan ve Kralın Rüyası",
+          summary: "Zindanda Yusuf iki arkadaşının rüyalarını yorumlar ve Kur’an’da onları Tek Allah’a çağırır. Yıllarca unutulduktan sonra, hükümdarın yedi semiz ve yedi zayıf inek rüyasını yorumlamak üzere getirilir. Kur’an’da önce adının temize çıkmasını ister; sonra Mısır’ın hazinelerinin başına getirilir.",
+          bible: ["Yaratılış 40:1 – 41:57"],
+          quran: ["Yûsuf 12:35–57"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session3-card.jpg",
+        poster: "../assets/joseph/session3-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session3_Prison_and_the_Kings_Dream.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:10", youtube: "kPZ2boo2aAk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "11:27", file: "../assets/joseph/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "7:05", file: "../assets/joseph/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:23", file: "../assets/joseph/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Brothers Come for Grain",
+        summary: "Famine drives Joseph’s brothers to Egypt. He knows them, but they do not know him. In Genesis he calls them spies, keeps Simeon, and weeps in secret as they confess their old guilt; Judah pledges himself for Benjamin. In the Qur’an Jacob makes them swear a solemn pledge in God’s Name and says: “In Him have I put my trust.”",
+        bible: ["Genesis 42:1 – 43:34"],
+        quran: ["Yusuf 12:58–68"],
+        tr: {
+          title: "Kardeşler Buğday Almaya Geliyor",
+          summary: "Kıtlık Yusuf’un kardeşlerini Mısır’a getirir. Yusuf onları tanır, onlar onu tanımaz. Yaratılış’ta onlara casus der, Şimon’u alıkoyar ve eski suçlarını itiraf ederlerken gizlice ağlar; Yahuda Benyamin’e kefil olur. Kur’an’da Yakup onlardan Allah huzurunda sağlam bir söz alır ve “Ancak O’na güvenirim” der.",
+          bible: ["Yaratılış 42:1 – 43:34"],
+          quran: ["Yûsuf 12:58–68"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session4-card.jpg",
+        poster: "../assets/joseph/session4-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session4_The_Brothers_Come_for_Grain.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:15", youtube: "VOl8T7jvmco", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "11:19", file: "../assets/joseph/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:27", file: "../assets/joseph/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:07", file: "../assets/joseph/session4-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 5,
+        title: "The Cup and the Recognition",
+        summary: "Joseph’s cup is found in Benjamin’s sack. In Genesis, Judah offers himself as a slave in the boy’s place; in the Qur’an, Jacob grieves until his eyes turn white, yet says: “Do not despair of God’s Mercy.” Then Joseph makes himself known: “I am Joseph!” — and forgives: “No reproach this day shall be on you.”",
+        bible: ["Genesis 44:1 – 45:28"],
+        quran: ["Yusuf 12:69–93"],
+        tr: {
+          title: "Kâse ve Tanışma",
+          summary: "Yusuf’un kâsesi Benyamin’in torbasında çıkar. Yaratılış’ta Yahuda çocuğun yerine köle olmayı teklif eder; Kur’an’da Yakup üzüntüden gözlerine ak düşünceye dek ağlar, yine de “Allah’ın rahmetinden ümidinizi kesmeyin” der. Sonra Yusuf kendini tanıtır: “Ben Yusuf’um!” — ve bağışlar: “Bugün size hiçbir kınama yok!”",
+          bible: ["Yaratılış 44:1 – 45:28"],
+          quran: ["Yûsuf 12:69–93"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session5-card.jpg",
+        poster: "../assets/joseph/session5-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session5_The_Cup_and_the_Recognition.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:07", youtube: "FBjcYr-ehE4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "9:23", file: "../assets/joseph/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:05", file: "../assets/joseph/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:03", file: "../assets/joseph/session5-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 6,
+        title: "Reunion and Legacy",
+        summary: "Jacob comes down to Egypt and father and son meet again; in the Qur’an the dream of long ago comes true. Genesis ends with Joseph’s words: “You intended to harm me, but God intended it for good.” The New Testament remembers his faith, and the Qur’an names him among the Prophets, closing: “in their life-stories there is a significant lesson.”",
+        bible: ["Genesis 46:1–7; 46:28 – 47:12; 50:15–26", "Acts 7:9–16", "Hebrews 11:21–22"],
+        quran: ["Yusuf 12:94–111", "Ghafir 40:34", "Al-An’am 6:84"],
+        tr: {
+          title: "Kavuşma ve Miras",
+          summary: "Yakup Mısır’a gelir; baba ile oğul yeniden kavuşur. Kur’an’da çok önce görülen rüya gerçekleşir. Yaratılış Yusuf’un şu sözleriyle biter: “Siz bana kötülük düşündünüz, ama Tanrı… iyiliğe çevirdi.” Yeni Antlaşma onun imanını anar; Kur’an onu peygamberler arasında sayar ve “onların kıssalarında… bir ibret vardır” diyerek kapanır.",
+          bible: ["Yaratılış 46:1–7; 46:28 – 47:12; 50:15–26", "Elçilerin İşleri 7:9–16", "İbraniler 11:21–22"],
+          quran: ["Yûsuf 12:94–111", "Mü’min 40:34", "En’âm 6:84"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/joseph/session6-card.jpg",
+        poster: "../assets/joseph/session6-poster.jpg",
+        pdf: "../pdfs/joseph/Joseph_Session6_Reunion_and_Legacy.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:31", youtube: "", file: "videos/joseph/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:55", file: "../assets/joseph/session6-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:23", file: "../assets/joseph/session6-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:26", file: "../assets/joseph/session6-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

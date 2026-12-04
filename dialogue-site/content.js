@@ -238,6 +238,54 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "noah",
+    title: "Noah in the Bible and the Qur’an",
+    summary: "The story of Noah, read session by session in Genesis and in the Qur’an.",
+    image: "../assets/noah/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Nuh",
+      summary: "Hz. Nuh’un hikâyesi, oturum oturum Yaratılış kitabında ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "Noah’s Call and a Corrupted World",
+        summary:
+          "Noah is born, and the world around him fills with wickedness and violence; the Lord is grieved, but Noah finds favor in His eyes. " +
+          "The Qur’an gives a whole surah to Noah’s call: night and day, in public and in private, he warns his people and invites them to ask forgiveness, " +
+          "while they shut their ears and cling to their idols, for “a thousand years save fifty.”",
+        bible: ["Genesis 5:28 – 6:13"],
+        quran: ["Nuh 71:1–28", "Al-A’raf 7:59–64", "Al-Ankabut 29:14–15"],
+        tr: {
+          title: "Nuh’un Çağrısı ve Bozulan Dünya",
+          summary: "Nuh doğar; çevresindeki dünya kötülük ve zorbalıkla dolar. RAB’bin yüreği sızlar, ama Nuh O’nun gözünde lütuf bulur. Kur’an, Nuh’un çağrısına bütün bir sure ayırır: Nuh gece gündüz, açıktan ve gizlice halkını uyarır ve onları bağışlanma dilemeye davet eder; halkı ise “bin yıldan elli yıl eksik” bir süre boyunca kulaklarını tıkar ve putlarına sarılır.",
+          bible: ["Yaratılış 5:28 – 6:13"],
+          quran: ["Nûh 71:1–28", "A’râf 7:59–64", "Ankebût 29:14–15"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/noah/session1-card.jpg",
+        poster: "../assets/noah/session1-poster.jpg",
+        pdf: "../pdfs/noah/Noah_Session1_Noahs_Call.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "4:31", youtube: "", file: "videos/noah/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:46", file: "../assets/noah/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:10", file: "../assets/noah/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:39", file: "../assets/noah/session1-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

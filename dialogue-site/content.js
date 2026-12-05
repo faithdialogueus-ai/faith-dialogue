@@ -665,6 +665,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "solomon",
+    title: "Solomon in the Bible and the Qur’an",
+    summary: "The story of Solomon, son of David, king and prophet, read session by session in the First Book of Kings and in the Qur’an.",
+    image: "../assets/solomon/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Süleyman",
+      summary: "Davud’un oğlu, hükümdar ve peygamber Hz. Süleyman’ın hikâyesi, oturum oturum 1. Krallar kitabında ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Wisdom of Solomon",
+        summary: "At Gibeon God says to the young king, “Ask for whatever you want me to give you,” and Solomon asks for a discerning heart. Two mothers bring him one child, and his judgment reveals the true mother. The Qur’an says God granted David and Solomon special knowledge, and Solomon declares, “We have been taught the language of birds.”",
+        bible: ["1 Kings 3:3–28; 4:29–34"],
+        quran: ["An-Naml 27:15–16", "Sad 38:30, 38:35"],
+        tr: {
+          title: "Süleyman’ın Hikmeti",
+          summary: "Givon’da Tanrı genç krala “Sana ne vermemi istersin?” der; Süleyman sezgi dolu bir yürek ister. İki anne ona tek bir çocuk getirir ve verdiği hüküm gerçek anneyi ortaya çıkarır. Kur’an, Allah’ın Davud’a ve Süleyman’a hususî bir ilim verdiğini söyler; Süleyman “Bize kuşların dili öğretildi” der.",
+          bible: ["1. Krallar 3:3–28; 4:29–34"],
+          quran: ["Neml 27:15–16", "Sâd 38:30, 38:35"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/solomon/session1-card.jpg",
+        poster: "../assets/solomon/session1-poster.jpg",
+        pdf: "../pdfs/solomon/Solomon_Session1_The_Wisdom_of_Solomon.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:04", youtube: "", file: "videos/solomon/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:32", file: "../assets/solomon/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:33", file: "../assets/solomon/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:02", file: "../assets/solomon/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Ant, the Hoopoe and the Queen of Sheba",
+        summary: "A queen from the south comes to meet Solomon. In 1 Kings she tests him with hard questions and praises the Lord his God. In the Qur’an an ant warns her people, a hoopoe brings news from Sheba, a letter begins “In the Name of God, the All-Merciful,” and the queen submits “to God, the Lord of the worlds.” Jesus remembers her too.",
+        bible: ["1 Kings 10:1–10, 13", "Matthew 12:42"],
+        quran: ["An-Naml 27:17–44"],
+        tr: {
+          title: "Karınca, Hüdhüd ve Sebe Melikesi",
+          summary: "Güneyli bir kraliçe Süleyman’la buluşmaya gelir. 1. Krallar’da onu çetin sorularla sınar ve Tanrısı RAB’be övgü sunar. Kur’an’da bir karınca halkını uyarır, Hüdhüd Sebe’den haber getirir, bir mektup “Rahman, Rahîm Allah’ın Adı’yla” başlar ve kraliçe “Âlemlerin Rabbi Allah’a” teslim olur. İsa da onu anar.",
+          bible: ["1. Krallar 10:1–10, 13", "Matta 12:42"],
+          quran: ["Neml 27:17–44"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/solomon/session2-card.jpg",
+        poster: "../assets/solomon/session2-poster.jpg",
+        pdf: "../pdfs/solomon/Solomon_Session2_The_Ant_the_Hoopoe_and_the_Queen_of_Sheba.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:15", youtube: "", file: "videos/solomon/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:33", file: "../assets/solomon/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:27", file: "../assets/solomon/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:33", file: "../assets/solomon/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Temple, the Wind and the Jinn",
+        summary: "Solomon builds a house for the Name of the Lord and prays, “The heavens, even the highest heaven, cannot contain you,” asking God to hear even the foreigner. In the Qur’an the wind runs at his command, molten copper flows for him, and the jinn build sanctuaries: “Work, O family of David, in thankfulness to Me!”",
+        bible: ["1 Kings 5:1–5; 6:1, 11–14; 8:22–30, 41–43; 9:1–5", "Acts 7:47–50"],
+        quran: ["Saba’ 34:12–13", "Al-Anbiya’ 21:81–82", "Sad 38:36–40"],
+        tr: {
+          title: "Mabet, Rüzgâr ve Cinler",
+          summary: "Süleyman RAB’bin adına bir tapınak yapar ve “Sen göklere, göklerin göklerine bile sığmazsın” diye dua eder; Tanrı’dan yabancının duasını da işitmesini ister. Kur’an’da rüzgâr onun emriyle eser, onun için erimiş bakır akıtılır ve cinler kaleler yapar: “Ey Davud ailesi! Çalışın ve Bana şükredin!”",
+          bible: ["1. Krallar 5:1–5; 6:1, 11–14; 8:22–30, 41–43; 9:1–5", "Elçilerin İşleri 7:47–50"],
+          quran: ["Sebe 34:12–13", "Enbiyâ 21:81–82", "Sâd 38:36–40"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/solomon/session3-card.jpg",
+        poster: "../assets/solomon/session3-poster.jpg",
+        pdf: "../pdfs/solomon/Solomon_Session3_The_Temple_the_Wind_and_the_Jinn.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/solomon/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:37", file: "../assets/solomon/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:24", file: "../assets/solomon/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:49", file: "../assets/solomon/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "Trial, Death and Legacy",
+        summary: "Here the two books differ. 1 Kings says that in old age Solomon’s heart turned after other gods; the Qur’an says “Solomon never disbelieved” and tells how he was tried and turned to God: “My Lord, forgive me.” His death goes unnoticed until his staff gives way. Jesus says not even Solomon in all his splendor was dressed like the lilies.",
+        bible: ["1 Kings 11:1–13, 41–43", "Matthew 6:28–29"],
+        quran: ["Sad 38:31–34", "Saba’ 34:14", "Al-Baqarah 2:102"],
+        tr: {
+          title: "İmtihan, Ölüm ve Miras",
+          summary: "Burada iki kitap ayrılır. 1. Krallar, Süleyman’ın yaşlılığında yüreğinin başka ilahlara döndüğünü söyler; Kur’an ise “Süleyman asla küfre düşmedi” der ve onun nasıl imtihan edilip “Rabbim, beni bağışla” diyerek Allah’a yöneldiğini anlatır. Ölümü, asâsı kırılana kadar fark edilmez. İsa, bütün görkemine karşın Süleyman’ın bile kır zambakları gibi giyinmediğini söyler.",
+          bible: ["1. Krallar 11:1–13, 41–43", "Matta 6:28–29"],
+          quran: ["Sâd 38:31–34", "Sebe 34:14", "Bakara 2:102"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/solomon/session4-card.jpg",
+        poster: "../assets/solomon/session4-poster.jpg",
+        pdf: "../pdfs/solomon/Solomon_Session4_Trial_Death_and_Legacy.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:38", youtube: "", file: "videos/solomon/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:16", file: "../assets/solomon/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:20", file: "../assets/solomon/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:25", file: "../assets/solomon/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

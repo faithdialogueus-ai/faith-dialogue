@@ -368,6 +368,155 @@ window.SERIES = [
   }
 
   ,{
+    id: "abraham",
+    title: "Abraham in the Bible and the Qur’an",
+    summary: "The story of Abraham, the friend of God, read session by session in Genesis and in the Qur’an.",
+    image: "../assets/abraham/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. İbrahim",
+      summary: "Allah’ın dostu Hz. İbrahim’in hikâyesi, oturum oturum Yaratılış kitabında ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Idols and the Fire",
+        summary: "Abraham grows up among people who worship idols. Genesis tells how God called Abram to leave his country and promised that “all peoples on earth will be blessed through you.” In the Qur’an, Abraham watches a star, the moon and the sun set and says, “I love not the things that set”; he breaks the idols, and when his people throw him into the fire, God commands: “O fire, be cool and peaceful for Abraham!”",
+        bible: ["Genesis 11:26–12:9", "Joshua 24:2–3", "Acts 7:2–4"],
+        quran: ["Al-An‘am 6:74–83", "Al-Anbiya’ 21:51–70"],
+        tr: {
+          title: "Putlar ve Ateş",
+          summary: "İbrahim putlara tapan bir halkın içinde büyür. Yaratılış, Tanrı’nın Avram’ı ülkesini bırakmaya çağırdığını ve “Yeryüzündeki bütün halklar senin aracılığınla kutsanacak” diye vaat ettiğini anlatır. Kur’an’da İbrahim yıldızın, ayın ve güneşin battığını görür ve “Ben, batıp gidenleri sevmem” der; putları kırar, halkı onu ateşe atınca Allah buyurur: “Ey ateş! İbrahim’e karşı serin ve selâmet ol!”",
+          bible: ["Yaratılış 11:26–12:9", "Yeşu 24:2–3", "Elçilerin İşleri 7:2–4"],
+          quran: ["En‘âm 6:74–83", "Enbiyâ 21:51–70"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/abraham/session1-card.jpg",
+        poster: "../assets/abraham/session1-poster.jpg",
+        pdf: "../pdfs/abraham/Abraham_Session1_The_Idols_and_the_Fire.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:40", youtube: "", file: "videos/abraham/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:46", file: "../assets/abraham/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:57", file: "../assets/abraham/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:36", file: "../assets/abraham/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Journey and the Covenant",
+        summary: "Abraham sets out without knowing where he is going. God tells him to count the stars, “Abram believed the Lord, and he credited it to him as righteousness,” and Abram becomes Abraham, “father of many nations.” In the Qur’an he pleads gently with his father, says “I am emigrating to my Lord,” answers a proud king, and asks God to show him how He gives life, “that my heart may be at rest.”",
+        bible: ["Genesis 13:14–18; 14:18–20; 15; 17:1–8", "Hebrews 11:8–10", "Romans 4:18–22"],
+        quran: ["Maryam 19:41–50", "Al-‘Ankabut 29:24–27", "Al-Baqarah 2:258–260"],
+        tr: {
+          title: "Yolculuk ve Antlaşma",
+          summary: "İbrahim nereye gideceğini bilmeden yola çıkar. Tanrı ona yıldızları saymasını söyler; “Avram RAB’be iman etti, RAB bunu ona doğruluk saydı” ve Avram, “birçok ulusun babası” İbrahim olur. Kur’an’da babasına şefkatle seslenir, “Rabbime hicret ediyorum” der, kibirli bir hükümdara cevap verir ve kalbi tam tatmin olsun diye Allah’tan ölüleri nasıl dirilttiğini göstermesini ister.",
+          bible: ["Yaratılış 13:14–18; 14:18–20; 15; 17:1–8", "İbraniler 11:8–10", "Romalılar 4:18–22"],
+          quran: ["Meryem 19:41–50", "Ankebût 29:24–27", "Bakara 2:258–260"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/abraham/session2-card.jpg",
+        poster: "../assets/abraham/session2-poster.jpg",
+        pdf: "../pdfs/abraham/Abraham_Session2_The_Journey_and_the_Covenant.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:23", youtube: "", file: "videos/abraham/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:34", file: "../assets/abraham/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:40", file: "../assets/abraham/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:42", file: "../assets/abraham/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "Hagar, Ishmael and the House",
+        summary: "Hagar flees into the desert and meets “the God who sees me.” Ishmael is born, then Isaac, and Hagar and her son are sent away until God opens her eyes to a well. In the Qur’an Abraham settles some of his offspring “in an uncultivable valley near Your Sacred House,” and with Ishmael raises the foundations of the House, praying: “Our Lord! Accept this from us.”",
+        bible: ["Genesis 16:1–16; 21:1–21"],
+        quran: ["Ibrahim 14:35–41", "Al-Baqarah 2:124–129", "Al-Hajj 22:26–27"],
+        tr: {
+          title: "Hacer, İsmail ve Kâbe",
+          summary: "Hacer çöle kaçar ve “Beni gören Tanrı” ile karşılaşır. İsmail, ardından İshak doğar; Hacer ile oğlu uzaklaştırılır, ta ki Tanrı Hacer’in gözlerini bir kuyuya açana dek. Kur’an’da İbrahim soyunun bir kısmını “Kutsal Evin’in yanında ekin bitmez bir vadiye” yerleştirir ve İsmail’le birlikte Ev’in temellerini yükseltirken dua eder: “Rabbimiz, bizden bu yaptığımızı kabul buyur.”",
+          bible: ["Yaratılış 16:1–16; 21:1–21"],
+          quran: ["İbrâhîm 14:35–41", "Bakara 2:124–129", "Hac 22:26–27"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/abraham/session3-card.jpg",
+        poster: "../assets/abraham/session3-poster.jpg",
+        pdf: "../pdfs/abraham/Abraham_Session3_Hagar_Ishmael_and_the_House.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:54", youtube: "", file: "videos/abraham/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:29", file: "../assets/abraham/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:34", file: "../assets/abraham/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:40", file: "../assets/abraham/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Angel Guests and Lot",
+        summary: "Three visitors come to Abraham’s tent, and he hurries to serve them a calf. They bring news of a son, and Sarah laughs. In Genesis Abraham pleads for Sodom, from fifty righteous down to ten; in the Qur’an the guests greet him with “Peace!”, do not eat, and tell him to cease arguing for the people of Lot. Lot is led out before the cities are overthrown.",
+        bible: ["Genesis 18:1–33; 19:12–29", "Hebrews 13:2", "Luke 17:28–29, 32"],
+        quran: ["Hud 11:69–76, 81–83", "Adh-Dhariyat 51:24–37"],
+        tr: {
+          title: "Melek Misafirler ve Lut",
+          summary: "Üç konuk İbrahim’in çadırına gelir; o da hemen onlara bir dana ikram eder. Bir oğul müjdesi getirirler, Sara güler. Yaratılış’ta İbrahim elli doğru kişiden ona kadar Sodom için yalvarır; Kur’an’da misafirler “Selâm!” der, yemekten yemez ve İbrahim’e Lût kavmi için tartışmaktan vazgeçmesini söyler. Kentler yerle bir edilmeden önce Lut dışarı çıkarılır.",
+          bible: ["Yaratılış 18:1–33; 19:12–29", "İbraniler 13:2", "Luka 17:28–29, 32"],
+          quran: ["Hûd 11:69–76, 81–83", "Zâriyât 51:24–37"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/abraham/session4-card.jpg",
+        poster: "../assets/abraham/session4-poster.jpg",
+        pdf: "../pdfs/abraham/Abraham_Session4_The_Angel_Guests_and_Lot.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:23", youtube: "", file: "videos/abraham/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:34", file: "../assets/abraham/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:18", file: "../assets/abraham/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:52", file: "../assets/abraham/session4-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 5,
+        title: "The Sacrifice and the Legacy",
+        summary: "God tests Abraham: he is to offer his son. In Genesis Isaac asks, “where is the lamb?” and Abraham answers, “God himself will provide the lamb”; in the Qur’an the son says, “O my dear father! Do as you are commanded,” and God ransoms him “with a sacrifice tremendous in worth.” Both books remember Abraham as the friend of God, and Isaac and Ishmael bury their father together.",
+        bible: ["Genesis 22:1–19; 25:7–11", "Hebrews 11:17–19", "James 2:21–23"],
+        quran: ["As-Saffat 37:99–113", "Al-Baqarah 2:130–133", "Al ‘Imran 3:67–68", "An-Nisa’ 4:125", "An-Nahl 16:120–123"],
+        tr: {
+          title: "Kurban ve Miras",
+          summary: "Tanrı İbrahim’i dener: oğlunu kurban olarak sunacaktır. Yaratılış’ta İshak “kuzu nerede?” diye sorar, İbrahim de “kuzuyu Tanrı kendisi sağlayacak” der; Kur’an’da oğul “Babacığım, sana ne emrediliyorsa onu yerine getir” der ve Allah ona “çok büyük bir kurbanlık” fidye verir. İki kitap da İbrahim’i Allah’ın dostu olarak anar; İshak ile İsmail babalarını birlikte gömer.",
+          bible: ["Yaratılış 22:1–19; 25:7–11", "İbraniler 11:17–19", "Yakup 2:21–23"],
+          quran: ["Sâffât 37:99–113", "Bakara 2:130–133", "Âl-i İmrân 3:67–68", "Nisâ 4:125", "Nahl 16:120–123"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/abraham/session5-card.jpg",
+        poster: "../assets/abraham/session5-poster.jpg",
+        pdf: "../pdfs/abraham/Abraham_Session5_The_Sacrifice_and_the_Legacy.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:29", youtube: "", file: "videos/abraham/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:56", file: "../assets/abraham/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "6:01", file: "../assets/abraham/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:46", file: "../assets/abraham/session5-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
+  ,{
     id: "joseph",
     title: "Joseph in the Bible and the Qur’an",
     summary: "The story of Joseph, read session by session in Genesis and in Surah Yusuf.",

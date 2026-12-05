@@ -401,7 +401,7 @@ window.SERIES = [
         pdf: "../pdfs/abraham/Abraham_Session1_The_Idols_and_the_Fire.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:40", youtube: "", file: "videos/abraham/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:40", youtube: "QmhWYz0jwDw", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:46", file: "../assets/abraham/session1-bible.mp3" },
@@ -427,7 +427,7 @@ window.SERIES = [
         pdf: "../pdfs/abraham/Abraham_Session2_The_Journey_and_the_Covenant.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:23", youtube: "", file: "videos/abraham/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:23", youtube: "xBqEocCqVlc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:34", file: "../assets/abraham/session2-bible.mp3" },
@@ -453,7 +453,7 @@ window.SERIES = [
         pdf: "../pdfs/abraham/Abraham_Session3_Hagar_Ishmael_and_the_House.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:54", youtube: "", file: "videos/abraham/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:54", youtube: "z1uJA7VikFg", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:29", file: "../assets/abraham/session3-bible.mp3" },
@@ -479,7 +479,7 @@ window.SERIES = [
         pdf: "../pdfs/abraham/Abraham_Session4_The_Angel_Guests_and_Lot.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:23", youtube: "", file: "videos/abraham/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:23", youtube: "GoVBGCDVtmU", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:34", file: "../assets/abraham/session4-bible.mp3" },
@@ -505,7 +505,7 @@ window.SERIES = [
         pdf: "../pdfs/abraham/Abraham_Session5_The_Sacrifice_and_the_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:29", youtube: "", file: "videos/abraham/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:29", youtube: "sGbGsK1af4g", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:56", file: "../assets/abraham/session5-bible.mp3" },
@@ -680,7 +680,7 @@ window.SERIES = [
         pdf: "../pdfs/joseph/Joseph_Session6_Reunion_and_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:31", youtube: "", file: "videos/joseph/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:31", youtube: "62yOQvRw-qA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:55", file: "../assets/joseph/session6-bible.mp3" },
@@ -725,7 +725,7 @@ window.SERIES = [
         pdf: "../pdfs/adam/Adam_Session1_The_Creation_of_Adam.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:39", youtube: "", file: "videos/adam/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:39", youtube: "ITBNTzv8L84", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:32", file: "../assets/adam/session1-bible.mp3" },
@@ -751,7 +751,7 @@ window.SERIES = [
         pdf: "../pdfs/adam/Adam_Session2_The_Angels_Iblis_and_the_Garden.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:43", youtube: "", file: "videos/adam/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:43", youtube: "7XG794w8uI4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:48", file: "../assets/adam/session2-bible.mp3" },
@@ -777,7 +777,7 @@ window.SERIES = [
         pdf: "../pdfs/adam/Adam_Session3_The_Forbidden_Tree.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:49", youtube: "", file: "videos/adam/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:49", youtube: "6Jo05-bgvVI", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:01", file: "../assets/adam/session3-bible.mp3" },
@@ -803,7 +803,7 @@ window.SERIES = [
         pdf: "../pdfs/adam/Adam_Session4_The_Two_Sons_of_Adam.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:54", youtube: "", file: "videos/adam/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:54", youtube: "30SWJ9jWcgA", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:08", file: "../assets/adam/session4-bible.mp3" },
@@ -848,7 +848,7 @@ window.SERIES = [
         pdf: "../pdfs/solomon/Solomon_Session1_The_Wisdom_of_Solomon.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:04", youtube: "", file: "videos/solomon/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:04", youtube: "5tPP9Oq4_Dw", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:32", file: "../assets/solomon/session1-bible.mp3" },
@@ -874,7 +874,7 @@ window.SERIES = [
         pdf: "../pdfs/solomon/Solomon_Session2_The_Ant_the_Hoopoe_and_the_Queen_of_Sheba.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:15", youtube: "", file: "videos/solomon/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:15", youtube: "5IEuO181Sfc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:33", file: "../assets/solomon/session2-bible.mp3" },
@@ -900,7 +900,7 @@ window.SERIES = [
         pdf: "../pdfs/solomon/Solomon_Session3_The_Temple_the_Wind_and_the_Jinn.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/solomon/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:58", youtube: "352Vv69MDeQ", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:37", file: "../assets/solomon/session3-bible.mp3" },
@@ -926,7 +926,7 @@ window.SERIES = [
         pdf: "../pdfs/solomon/Solomon_Session4_Trial_Death_and_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:38", youtube: "", file: "videos/solomon/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:38", youtube: "Kv3y8WI_1CE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:16", file: "../assets/solomon/session4-bible.mp3" },
@@ -971,7 +971,7 @@ window.SERIES = [
         pdf: "../pdfs/david/David_Session1_The_Shepherd_and_the_Giant.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/david/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:37", youtube: "4NR91I9CiyQ", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:05", file: "../assets/david/session1-bible.mp3" },
@@ -997,7 +997,7 @@ window.SERIES = [
         pdf: "../pdfs/david/David_Session2_King_and_Psalmist.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:18", youtube: "", file: "videos/david/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:18", youtube: "3fjmuLrgqFY", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:17", file: "../assets/david/session2-bible.mp3" },
@@ -1023,7 +1023,7 @@ window.SERIES = [
         pdf: "../pdfs/david/David_Session3_The_Two_Litigants.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/david/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:37", youtube: "_2dR_Gz3UWc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:24", file: "../assets/david/session3-bible.mp3" },
@@ -1049,7 +1049,7 @@ window.SERIES = [
         pdf: "../pdfs/david/David_Session4_The_Promise_and_the_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:27", youtube: "", file: "videos/david/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:27", youtube: "RX-HpzyB8ak", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:17", file: "../assets/david/session4-bible.mp3" },

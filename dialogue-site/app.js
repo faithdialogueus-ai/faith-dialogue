@@ -38,7 +38,8 @@
       noSessions: "No sessions in this series yet.",
       play: "Play the video", noVideoPlay: 'Your browser cannot play this video. <a href="{u}">Download it</a> instead.',
       videoNotReady: "The video for this session is not ready yet.",
-      listenTitle: "Listen to the readings", listenNote: "The PDF read aloud in English.", chooseReading: "Choose a reading",
+      listenTitle: "Listen to the readings", listenNote: "The PDF read aloud in English.", listenNoteTr: "The PDF read aloud in Turkish.", chooseReading: "Choose a reading",
+      readingLang: "Reading language", audioEn: "English", audioTr: "Turkish",
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
       notFound: "This page does not exist. Choose a series from the home page."
@@ -59,7 +60,8 @@
       noSessions: "Bu seride henüz oturum yok.",
       play: "Videoyu oynat", noVideoPlay: 'Tarayıcınız bu videoyu oynatamıyor. Bunun yerine <a href="{u}">indirin</a>.',
       videoNotReady: "Bu oturumun videosu henüz hazır değil.",
-      listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", chooseReading: "Bir okuma seçin",
+      listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", listenNoteTr: "PDF’teki metinlerin Türkçe sesli okuması.", chooseReading: "Bir okuma seçin",
+      readingLang: "Okuma dili", audioEn: "İngilizce", audioTr: "Türkçe",
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin."
@@ -596,21 +598,35 @@
   function audioTracks(s) {
     return (s.audio || []).filter(function (a) { return a.file; });
   }
+  // the readings come in English and, where recorded, in Turkish (fileTr, lengthTr)
+  var audioLang = (function () { try { var v = localStorage.getItem("audioLang"); return v === "en" || v === "tr" ? v : lang; } catch (e) { return lang; } })();
+  function hasTr(s) { return audioTracks(s).some(function (a) { return a.fileTr; }); }
+  function aLang(s) { return audioLang === "tr" && hasTr(s) ? "tr" : "en"; }
+  function aFile(s, a) { return aLang(s) === "tr" && a.fileTr ? a.fileTr : a.file; }
+  function aLen(s, a) { return aLang(s) === "tr" && a.fileTr ? a.lengthTr : a.length; }
+  function aNote(s) { return L(s, "audioNote") || t(aLang(s) === "tr" ? "listenNoteTr" : "listenNote"); }
 
   function listenHTML(s) {
     var tracks = audioTracks(s);
     if (!tracks.length) return "";
     var h = '<section class="listen" aria-labelledby="listen-title">' +
       '<div class="listen__head"><h2 id="listen-title">' + esc(t("listenTitle")) + "</h2>" +
-      "<p>" + esc(L(s, "audioNote") || t("listenNote")) + "</p></div>" +
-      '<div class="versions listen__tracks" role="group" aria-label="' + esc(t("chooseReading")) + '">';
+      '<p id="listen-note">' + esc(aNote(s)) + "</p></div>";
+    if (hasTr(s)) {
+      h += '<div class="listen__lang"><span id="alang-label">' + esc(t("readingLang")) + '</span><div class="modes" role="group" aria-labelledby="alang-label">';
+      ["tr", "en"].forEach(function (k) {
+        h += '<button type="button" data-alang="' + k + '" aria-pressed="' + (aLang(s) === k) + '">' + esc(t(k === "tr" ? "audioTr" : "audioEn")) + "</button>";
+      });
+      h += "</div></div>";
+    }
+    h += '<div class="versions listen__tracks" role="group" aria-label="' + esc(t("chooseReading")) + '">';
     tracks.forEach(function (a, i) {
       h += '<button type="button" data-a="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(L(a, "label")) +
-        (a.length ? '<span class="len">' + esc(a.length) + "</span>" : "") + "</button>";
+        (aLen(s, a) ? '<span class="len">' + esc(aLen(s, a)) + "</span>" : "") + "</button>";
     });
     h += "</div>" +
-      '<audio class="listen__audio" id="listen-audio" controls preload="metadata" src="' + esc(tracks[0].file) + '">' +
-        t("noAudioPlay", { u: esc(tracks[0].file) }) + "</audio>" +
+      '<audio class="listen__audio" id="listen-audio" controls preload="metadata" src="' + esc(aFile(s, tracks[0])) + '">' +
+        t("noAudioPlay", { u: esc(aFile(s, tracks[0])) }) + "</audio>" +
       '<div class="listen__speed"><span id="speed-label">' + esc(t("speed")) + '</span><div class="modes" role="group" aria-labelledby="speed-label">';
     SPEEDS.forEach(function (r) {
       h += '<button type="button" data-rate="' + r + '" aria-pressed="' + (r === audioRate) + '">' + r + "×</button>";
@@ -641,10 +657,25 @@
       b.addEventListener("click", function () {
         current = +b.getAttribute("data-a");
         Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        audio.src = tracks[current].file;
+        audio.src = aFile(s, tracks[current]);
         applyRate();
         var p = audio.play();
         if (p && p.catch) p.catch(function () {});
+      });
+    });
+    Array.prototype.forEach.call(main.querySelectorAll(".listen__lang button"), function (b, i, all) {
+      b.addEventListener("click", function () {
+        var was = aLang(s);
+        audioLang = b.getAttribute("data-alang");
+        try { localStorage.setItem("audioLang", audioLang); } catch (e) {}
+        Array.prototype.forEach.call(all, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        if (aLang(s) === was) return;
+        document.getElementById("listen-note").textContent = aNote(s);
+        Array.prototype.forEach.call(main.querySelectorAll(".listen__tracks .len"), function (el, j) { el.textContent = aLen(s, tracks[j]) || ""; });
+        var playing = !audio.paused;
+        audio.src = aFile(s, tracks[current]);
+        applyRate();
+        if (playing) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
       });
     });
     Array.prototype.forEach.call(main.querySelectorAll(".listen__speed button"), function (b, i, all) {

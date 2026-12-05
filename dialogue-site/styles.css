@@ -228,6 +228,8 @@ main:focus { outline: none; }
 .listen .versions { padding: 0; margin: 0 0 .9rem; background: none; border: 0; }
 .listen .versions button { border-color: var(--line); }
 .listen .versions button[aria-pressed="true"] { border-color: var(--gilt); background: rgba(214, 174, 91, .12); }
+.listen__lang { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 .9rem; font-family: var(--sans); color: var(--sand); }
+.listen__lang .modes button { padding: .3rem .75rem; }
 .listen__audio { display: block; width: 100%; color-scheme: dark; }
 .listen__speed { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .9rem; font-family: var(--sans); color: var(--sand); }
 .listen__speed .modes button { padding: .3rem .75rem; }

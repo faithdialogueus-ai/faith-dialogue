@@ -404,9 +404,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:40", youtube: "QmhWYz0jwDw", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:46", file: "../assets/abraham/session1-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:57", file: "../assets/abraham/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:36", file: "../assets/abraham/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:46", file: "../assets/abraham/session1-bible.mp3", lengthTr: "3:11", fileTr: "../assets/abraham/tr/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:57", file: "../assets/abraham/session1-quran.mp3", lengthTr: "5:30", fileTr: "../assets/abraham/tr/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:36", file: "../assets/abraham/session1-compare.mp3", lengthTr: "3:26", fileTr: "../assets/abraham/tr/session1-compare.mp3" }
         ]
       }
       ,{

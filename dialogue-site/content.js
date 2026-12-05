@@ -922,3 +922,11 @@ window.SERIES = [
   }
   */
 ];
+
+/* Series are listed in historical order (Adam → Solomon). When you add a new series,
+   put its id in the right place in this list; ids not listed go to the end. */
+(function () {
+  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon"];
+  function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
+  window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
+})();

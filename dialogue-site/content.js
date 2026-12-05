@@ -788,6 +788,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "david",
+    title: "David in the Bible and the Qur’an",
+    summary: "The story of David, the shepherd who became king, singer of the Psalms and a servant who turned to God, read session by session in the Bible and in the Qur’an.",
+    image: "../assets/david/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Davud",
+      summary: "Kral olan çoban, Zebur’un sahibi ve Allah’a yönelen kul Hz. Davud’un hikâyesi, oturum oturum Kitab-ı Mukaddes’te ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Shepherd and the Giant",
+        summary: "God sends Samuel to Bethlehem, where the youngest of Jesse’s sons, a shepherd boy, is anointed: “the Lord looks at the heart.” In the Qur’an, the Children of Israel ask for a king, Saul’s army is tested at a river, and a small company prays for steadfastness. In both books David faces Goliath, and the giant falls.",
+        bible: ["1 Samuel 16:1–13", "1 Samuel 17:4–11, 32–50"],
+        quran: ["Al-Baqarah 2:246–251"],
+        tr: {
+          title: "Çoban ve Dev",
+          summary: "Tanrı Samuel’i Beytlehem’e gönderir; İşay’ın en küçük oğlu, çoban Davut meshedilir: “RAB ise yüreğe bakar.” Kur’an’da İsrail Oğulları bir hükümdar ister, Talût’un ordusu bir nehirle imtihan edilir ve küçük bir topluluk sabır için dua eder. İki kitapta da Davud Calut’un (Golyat) karşısına çıkar ve dev yere serilir.",
+          bible: ["1. Samuel 16:1–13", "1. Samuel 17:4–11, 32–50"],
+          quran: ["Bakara 2:246–251"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/david/session1-card.jpg",
+        poster: "../assets/david/session1-poster.jpg",
+        pdf: "../pdfs/david/David_Session1_The_Shepherd_and_the_Giant.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/david/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:05", file: "../assets/david/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:12", file: "../assets/david/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:50", file: "../assets/david/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "King and Psalmist",
+        summary: "The shepherd becomes the king who will “shepherd my people Israel,” and dances before the Lord as the ark comes to Jerusalem. The Bible keeps his songs in the Psalms; the Qur’an says God gave David the Zabur, and that the mountains and the birds glorified God with him. God made iron supple for him and gave him wisdom to judge.",
+        bible: ["2 Samuel 5:1–5; 6:12–15", "Psalm 23; 148:7–13"],
+        quran: ["Saad 38:17–20", "Saba’ 34:10–11", "Al-Anbiya’ 21:78–80", "An-Nisa’ 4:163", "Al-Isra’ 17:55"],
+        tr: {
+          title: "Hükümdar ve Mezmurlar",
+          summary: "Çoban, “Halkım İsrail’i sen güdecek” sözüyle kral olur ve Sandık Yeruşalim’e gelirken RAB’bin önünde oynar. Kitab-ı Mukaddes onun ilahilerini Mezmurlar’da saklar; Kur’an Allah’ın Davud’a Zebur’u verdiğini, dağların ve kuşların onunla birlikte tesbih ettiğini söyler. Allah demiri onun için yumuşattı ve ona hüküm verme hikmeti bahşetti.",
+          bible: ["2. Samuel 5:1–5; 6:12–15", "Mezmur 23; 148:7–13"],
+          quran: ["Sâd 38:17–20", "Sebe 34:10–11", "Enbiyâ 21:78–80", "Nisâ 4:163", "İsrâ 17:55"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/david/session2-card.jpg",
+        poster: "../assets/david/session2-poster.jpg",
+        pdf: "../pdfs/david/David_Session2_King_and_Psalmist.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:18", youtube: "", file: "videos/david/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:17", file: "../assets/david/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:12", file: "../assets/david/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:35", file: "../assets/david/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Two Litigants",
+        summary: "A case is brought before King David: one man has many sheep, the other only one, and the rich man takes it. In Second Samuel the prophet Nathan tells the story and says, “You are the man!”; in the Qur’an two litigants climb into David’s chamber. In both, David understands, turns to God in repentance, and is forgiven. The two traditions read this story differently.",
+        bible: ["2 Samuel 11:1–5, 14–17, 26–27; 12:1–13", "Psalm 51:1–4, 10–12", "Matthew 1:6"],
+        quran: ["Saad 38:21–26"],
+        tr: {
+          title: "İki Davacı",
+          summary: "Kral Davud’un önüne bir dava gelir: birinin çok koyunu, ötekinin tek bir koyunu vardır ve zengin olan onu alır. 2. Samuel’de peygamber Natan bu hikâyeyi anlatır ve “O adam sensin!” der; Kur’an’da iki davalı Davud’un odasına girer. İkisinde de Davud anlar, tövbe ederek Allah’a yönelir ve bağışlanır. İki gelenek bu kıssayı farklı okur.",
+          bible: ["2. Samuel 11:1–5, 14–17, 26–27; 12:1–13", "Mezmur 51:1–4, 10–12", "Matta 1:6"],
+          quran: ["Sâd 38:21–26"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/david/session3-card.jpg",
+        poster: "../assets/david/session3-poster.jpg",
+        pdf: "../pdfs/david/David_Session3_The_Two_Litigants.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/david/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:24", file: "../assets/david/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:58", file: "../assets/david/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/david/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Promise and the Legacy",
+        summary: "God promises David a house and a throne forever, and David charges his son Solomon to walk in God’s ways. The Psalms say the righteous will inherit the land, and the Qur’an says this was written in the Zabur. The New Testament calls Jesus the son of David; the Qur’an names David among Abraham’s guided descendants and together with Jesus, son of Mary.",
+        bible: ["2 Samuel 7:8–16", "1 Kings 2:1–4, 10–12", "Psalm 37:11, 29", "Luke 1:30–33; Acts 13:22, 36; Matthew 5:5"],
+        quran: ["Al-An‘am 6:83–84, 89–90", "Al-Anbiya’ 21:105", "Al-Ma’idah 5:78"],
+        tr: {
+          title: "Vaat ve Miras",
+          summary: "Tanrı Davut’a sonsuza dek sürecek bir soy ve taht vaat eder; Davut oğlu Süleyman’a Tanrı’nın yollarında yürümesini öğütler. Mezmurlar doğruların ülkeyi miras alacağını söyler; Kur’an bunun Zebur’da yazıldığını bildirir. Yeni Antlaşma İsa’yı Davut oğlu olarak anar; Kur’an Davud’u İbrahim’in doğru yola erdirilen soyundan sayar ve onu Meryem oğlu İsa ile birlikte anar.",
+          bible: ["2. Samuel 7:8–16", "1. Krallar 2:1–4, 10–12", "Mezmur 37:11, 29", "Luka 1:30–33; Elçilerin İşleri 13:22, 36; Matta 5:5"],
+          quran: ["En‘âm 6:83–84, 89–90", "Enbiyâ 21:105", "Mâide 5:78"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/david/session4-card.jpg",
+        poster: "../assets/david/session4-poster.jpg",
+        pdf: "../pdfs/david/David_Session4_The_Promise_and_the_Legacy.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:27", youtube: "", file: "videos/david/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:17", file: "../assets/david/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:23", file: "../assets/david/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:46", file: "../assets/david/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

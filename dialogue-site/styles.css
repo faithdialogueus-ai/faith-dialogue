@@ -540,3 +540,6 @@ html.reading-full, html.reading-full body { overflow: hidden; }
 .session__body:hover .session__image img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .session__body:hover .session__image img { transform: none; } }
 @media (max-width: 560px) { .session__body { padding: .75rem; } }
+
+/* Only one arrow per card: drop the extra badges on pictures and the PDF cover */
+.latest__img::after, .session__image::after, .pdf-panel__cover::after { content: none; }

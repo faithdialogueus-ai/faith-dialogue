@@ -379,3 +379,141 @@ html.reading-full, html.reading-full body { overflow: hidden; }
   .sheet { margin-bottom: 1.5rem; }
   .pdf-panel { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; }
 }
+
+/* ======================================================================
+   Clickable affordances (Dec 2026): make every link, card and button
+   look clickable — clear borders, hover lift, arrows, focus rings.
+   Kept as one block at the end so it layers over the styles above.
+   ====================================================================== */
+:root {
+  --gilt-hi: #ecc77c;
+  --card: rgba(28, 35, 56, .55);
+  --card-hover: #222a44;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6ae5b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --arrow-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1408' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+:focus-visible { outline: 3px solid var(--gilt-hi); outline-offset: 3px; border-radius: 6px; }
+
+/* Buttons: a little depth, a lift on hover, a press on click */
+.button {
+  border-width: 1.5px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+  transition: background .18s, color .18s, border-color .18s, transform .18s var(--ease), box-shadow .18s;
+}
+.button:not(.button--solid) { background: rgba(214, 174, 91, .07); }
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, .35); border-color: var(--gilt-hi); }
+.button:active { transform: translateY(0); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
+.button--solid { box-shadow: 0 4px 14px rgba(214, 174, 91, .22); }
+.button--solid:hover { background: var(--gilt-hi); box-shadow: 0 10px 22px rgba(214, 174, 91, .3); }
+
+/* Pill switches (language, speed, page mode): every option reads as a button */
+.modes { background: rgba(0, 0, 0, .18); }
+.modes button { transition: background .15s, color .15s; }
+.modes button:not([aria-pressed="true"]):hover { background: rgba(214, 174, 91, .16); color: var(--papyrus); }
+.modes button[aria-pressed="true"] { box-shadow: 0 2px 8px rgba(214, 174, 91, .3); }
+
+/* Video and audio track choices: outlined chips, play icon, clear selected state */
+.versions button {
+  display: inline-flex; align-items: center; gap: .45rem;
+  color: var(--papyrus); border: 1.5px solid var(--line); background: rgba(214, 174, 91, .05);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.versions button::before {
+  content: ""; width: 0; height: 0; flex: none;
+  border-style: solid; border-width: .32em 0 .32em .52em;
+  border-color: transparent transparent transparent var(--gilt);
+}
+.versions button:hover { border-color: var(--gilt); background: rgba(214, 174, 91, .14); }
+.versions button[aria-pressed="true"],
+.listen .versions button[aria-pressed="true"] { background: var(--gilt); border-color: var(--gilt); color: #1a1408; }
+.versions button[aria-pressed="true"]::before { border-left-color: #1a1408; }
+.versions button[aria-pressed="true"] .len { color: rgba(26, 20, 8, .7); }
+
+/* Text links: gold underline that is always there, thicker on hover */
+.crumbs a, .latest h2 a, .series-item h3 a, .session__title a {
+  text-decoration: underline;
+  text-decoration-color: rgba(214, 174, 91, .45);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+  transition: color .15s, text-decoration-color .15s;
+}
+.crumbs a { color: var(--papyrus); }
+.crumbs a:hover { color: var(--gilt-hi); text-decoration-color: var(--gilt-hi); }
+.latest h2 a:hover, .series-item h3 a:hover, .session__title a:hover { color: var(--gilt-hi); text-decoration-color: var(--gilt-hi); }
+.site-name { transition: color .15s; }
+.site-name:hover { color: var(--gilt-hi); }
+
+/* Pictures that open something: zoom a touch and glow on hover */
+.latest__img, .series-item__img, .session__image {
+  position: relative; border-radius: 6px;
+  transition: border-color .2s, box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+.latest__img img, .series-item__img img, .session__image img { transition: transform .45s var(--ease); }
+.latest__img:hover, .session__image:hover { border-color: var(--gilt); box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
+.latest__img:hover img, .session__image:hover img, .series-item:hover .series-item__img img { transform: scale(1.04); }
+/* a round play badge on session pictures */
+.latest__img::after, .session__image::after {
+  content: ""; position: absolute; right: .75rem; bottom: .75rem; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: rgba(20, 26, 42, .78) var(--arrow) center / 1.2rem no-repeat;
+  border: 1.5px solid var(--gilt);
+  transition: background-color .2s;
+}
+.latest__img:hover::after, .session__image:hover::after { background-color: var(--gilt); background-image: var(--arrow-dark); }
+
+/* Home: each series is one big clickable card */
+.series-list { border-top: 0; display: grid; gap: 1rem; }
+.series-item {
+  position: relative;
+  padding: 1rem 1.25rem 1rem 1rem;
+  border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--card);
+  transition: background .2s, border-color .2s, transform .2s var(--ease), box-shadow .2s;
+}
+.series-item__img { border-radius: 6px; }
+.series-item h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; z-index: 1; }
+.series-item:hover { background: var(--card-hover); border-color: var(--gilt); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+.series-item:focus-within { border-color: var(--gilt); }
+.series-item h3 a:focus-visible { outline: none; }
+.series-item:has(h3 a:focus-visible) { outline: 3px solid var(--gilt-hi); outline-offset: 3px; }
+.series-item__count { display: inline-flex; align-items: center; gap: .75rem; }
+.series-item__count::after {
+  content: ""; width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none;
+  border: 1.5px solid var(--gilt); background: var(--arrow) center / 1.15rem no-repeat;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.series-item:hover .series-item__count::after { background-color: var(--gilt); background-image: var(--arrow-dark); transform: translateX(3px); }
+
+/* Video cover: a bigger, solid play button */
+.player__play { width: 5.5rem; height: 5.5rem; background: var(--gilt); color: #1a1408; border: 3px solid rgba(255, 255, 255, .85); box-shadow: 0 8px 26px rgba(0, 0, 0, .55); transition: transform .2s var(--ease), background .2s; }
+.player__play svg { width: 2.3rem; height: 2.3rem; }
+.player__cover:hover .player__play, .player__cover:focus-visible .player__play { background: var(--gilt-hi); transform: translate(-50%, -50%) scale(1.08); }
+
+/* PDF thumbnail: lift on hover, with a "read" badge */
+.pdf-panel__cover { position: relative; border-radius: 4px; }
+.pdf-panel__thumb { transition: transform .2s var(--ease), box-shadow .2s; }
+.pdf-panel__cover:hover .pdf-panel__thumb { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 16px 30px rgba(0, 0, 0, .55), 0 0 0 2px var(--gilt); }
+.pdf-panel__cover::after {
+  content: ""; position: absolute; right: -.6rem; bottom: -.6rem; width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  background: var(--gilt) var(--arrow-dark) center / 1.1rem no-repeat; box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+
+/* Page-turn arrows */
+.turn { border-width: 1.5px; background: rgba(214, 174, 91, .08); transition: background .15s, transform .15s var(--ease); }
+.turn:not(:disabled):hover { background: var(--gilt); color: #1a1408; transform: scale(1.06); }
+
+/* Touch screens have no hover: keep the cues visible without motion */
+@media (hover: none) {
+  .button:hover, .series-item:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .series-item, .latest__img, .session__image, .pdf-panel__thumb, .turn,
+  .latest__img img, .series-item__img img, .session__image img, .player__play { transition: none; }
+  .button:hover, .series-item:hover, .turn:not(:disabled):hover { transform: none; }
+  .latest__img:hover img, .session__image:hover img, .series-item:hover .series-item__img img { transform: none; }
+}
+@media (max-width: 560px) {
+  .series-item { padding: .85rem; }
+  .player__play { width: 4.5rem; height: 4.5rem; }
+  .player__play svg { width: 1.9rem; height: 1.9rem; }
+}

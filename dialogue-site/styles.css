@@ -517,3 +517,26 @@ html.reading-full, html.reading-full body { overflow: hidden; }
   .player__play { width: 4.5rem; height: 4.5rem; }
   .player__play svg { width: 1.9rem; height: 1.9rem; }
 }
+
+/* Series page: each session is one clickable card, title gets an arrow */
+.session__body {
+  position: relative;
+  padding: 1rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card);
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+.session__body:hover { background: var(--card-hover); border-color: var(--gilt); box-shadow: 0 12px 28px rgba(0, 0, 0, .35); }
+.session__title a::before { content: ""; position: absolute; inset: 0; border-radius: 10px; z-index: 1; }
+.session__title a::after {
+  content: ""; display: inline-block; vertical-align: middle; margin-left: .5rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  border: 1.5px solid var(--gilt); background: var(--arrow) center / .95rem no-repeat;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.session__body:hover .session__title a { color: var(--gilt-hi); text-decoration-color: var(--gilt-hi); }
+.session__body:hover .session__title a::after { background-color: var(--gilt); background-image: var(--arrow-dark); transform: translateX(3px); }
+.session__title a:focus-visible { outline: none; }
+.session__body:has(.session__title a:focus-visible) { outline: 3px solid var(--gilt-hi); outline-offset: 3px; }
+.session__body .actions { position: relative; z-index: 2; }
+.session__body:hover .session__image img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .session__body:hover .session__image img { transform: none; } }
+@media (max-width: 560px) { .session__body { padding: .75rem; } }

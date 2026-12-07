@@ -1060,6 +1060,207 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "jesus",
+    title: "Jesus in the Bible and the Qur’an",
+    summary: "Jesus, the Messiah, son of Mary, honored in both books: his family, birth, miracles, teaching, who he is, the end of his earthly life and his return, read session by session in the Gospels and in the Qur’an.",
+    image: "../assets/jesus/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. İsa",
+      summary: "İki kitabın da şerefle andığı Meryem oğlu Mesih İsa: ailesi, doğumu, mucizeleri, öğretisi, kim olduğu, dünyadaki hayatının sonu ve dönüşü, oturum oturum İnciller’de ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Family of Imran and the Annunciation",
+        summary: "At the Temple, the angel Gabriel tells the old priest Zechariah, “your prayer has been heard,” and then greets Mary in Nazareth: “you will give birth to a son, and you are to give him the name Jesus.” In the Qur’an, the wife of Imran dedicates her child to God and names her Mary; Zechariah finds food with her in the Sanctuary, and the angels bring her “the glad tidings of a Word from Him… the Messiah, Jesus son of Mary.”",
+        bible: ["Luke 1:5–25", "Luke 1:26–38", "Luke 1:39–55"],
+        quran: ["Al ‘Imran 3:33–47", "Maryam 19:2–21"],
+        tr: {
+          title: "İmran Ailesi ve Müjde",
+          summary: "Tapınakta Melek Cebrail yaşlı kâhin Zekeriya’ya “duan kabul edildi” der, sonra Nasıra’da Meryem’e seslenir: “Bir oğul doğuracak, adını İsa koyacaksın.” Kur’an’da İmran’ın hanımı karnındakini Allah’a adar ve ona Meryem adını verir; Zekeriya mihrapta Meryem’in yanında yiyecek bulur, melekler de ona “Kendisinden bir Kelime’yi… Mesih, Meryem oğlu İsa’yı” müjdeler.",
+          bible: ["Luka 1:5–25", "Luka 1:26–38", "Luka 1:39–55"],
+          quran: ["Âl-i İmrân 3:33–47", "Meryem 19:2–21"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session1-card.jpg",
+        poster: "../assets/jesus/session1-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session1_The_Family_of_Imran_and_the_Annunciation.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "4:33", youtube: "", file: "videos/jesus/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:22", file: "../assets/jesus/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "8:05", file: "../assets/jesus/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:44", file: "../assets/jesus/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Birth: the Palm Tree and the Manger",
+        summary: "Joseph is told in a dream, “do not be afraid to take Mary home as your wife,” and in Bethlehem Mary lays her baby in a manger “because there was no room for them in the inn,” while angels sing to the shepherds. In the Qur’an, Mary is alone under a date-palm; God gives her a stream and fresh dates, and the newborn speaks from the cradle: “Surely I am ‘abdulLah (a servant of God).”",
+        bible: ["Matthew 1:18–25", "Luke 2:1–20"],
+        quran: ["Maryam 19:22–36", "Al ‘Imran 3:59", "Al-Anbiya’ 21:91", "At-Tahrim 66:12", "Al-Mu’minun 23:50"],
+        tr: {
+          title: "Doğum: Hurma Ağacı ve Yemlik",
+          summary: "Yusuf’a rüyada “Meryem’i kendine eş olarak almaktan korkma” denir; Beytlehem’de Meryem bebeğini “handa yer yoktu” diye bir yemliğe yatırır, melekler de çobanlara ilahi söyler. Kur’an’da Meryem bir hurma ağacının dibinde yalnızdır; Allah ona akar bir su ve taze hurmalar verir, yeni doğan bebek de beşikte konuşur: “Ben, Allah’ın bir kuluyum.”",
+          bible: ["Matta 1:18–25", "Luka 2:1–20"],
+          quran: ["Meryem 19:22–36", "Âl-i İmrân 3:59", "Enbiyâ 21:91", "Tahrîm 66:12", "Mü’minûn 23:50"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session2-card.jpg",
+        poster: "../assets/jesus/session2-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session2_The_Birth_the_Palm_Tree_and_the_Manger.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "4:06", youtube: "", file: "videos/jesus/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:55", file: "../assets/jesus/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:59", file: "../assets/jesus/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:04", file: "../assets/jesus/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Miracles: the Blind See, the Dead Rise",
+        summary: "Jesus touches a leper and says, “Be clean!”, sends a man born blind to wash in the Pool of Siloam, calls “Lazarus, come out!”, and feeds five thousand with five loaves and two fish. The Qur’an names the same signs, healing the blind and the leper and reviving the dead, each “by God’s leave,” and adds the bird of clay and the table sent down from heaven.",
+        bible: ["Mark 1:40–42", "John 9:1–7", "John 11:38–44", "Mark 6:35–44"],
+        quran: ["Al ‘Imran 3:48–49", "Al-Ma’idah 5:110–115"],
+        tr: {
+          title: "Mucizeler: Körler Görür, Ölüler Dirilir",
+          summary: "İsa cüzamlıya dokunup “Temiz ol!” der, doğuştan kör adamı Şiloah Havuzu’nda yıkanmaya gönderir, “Lazar, dışarı çık!” diye seslenir ve beş ekmekle iki balıkla beş bin kişiyi doyurur. Kur’an aynı mucizeleri, körü ve cüzzamlıyı iyileştirmeyi ve ölüleri diriltmeyi, her birini “Allah’ın izniyle” anar; çamurdan kuşu ve gökten inen sofrayı da ekler.",
+          bible: ["Markos 1:40–42", "Yuhanna 9:1–7", "Yuhanna 11:38–44", "Markos 6:35–44"],
+          quran: ["Âl-i İmrân 3:48–49", "Mâide 5:110–115"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session3-card.jpg",
+        poster: "../assets/jesus/session3-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session3_The_Miracles_the_Blind_See_the_Dead_Rise.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:52", youtube: "", file: "videos/jesus/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:47", file: "../assets/jesus/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:38", file: "../assets/jesus/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:53", file: "../assets/jesus/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Teaching, the Gospel and the Disciples",
+        summary: "In the synagogue of Nazareth Jesus reads Isaiah, “to preach good news to the poor,” and on the mountain he teaches, “Blessed are the merciful… Blessed are the peacemakers.” He calls fishermen: “Come, follow me.” The Qur’an says God gave Jesus the Gospel, “in which there was guidance and a light,” that the disciples answered, “We are the helpers of God,” and that He placed “tenderness and mercy” in the hearts of his followers.",
+        bible: ["Luke 4:16–21", "Matthew 5:1–12", "Matthew 4:18–22"],
+        quran: ["Al-Ma’idah 5:46–47", "Al ‘Imran 3:50–53", "As-Saff 61:14", "Al-Hadid 57:27", "Al-Ma’idah 5:82–83"],
+        tr: {
+          title: "Öğreti, İncil ve Havariler",
+          summary: "İsa Nasıra’daki havrada Yeşaya’dan “yoksullara Müjde’yi iletmek” sözlerini okur, dağda da “Ne mutlu merhametli olanlara… Ne mutlu barışı sağlayanlara!” diye öğretir. Balıkçıları çağırır: “Ardımdan gelin.” Kur’an, Allah’ın İsa’ya “içinde hidayet ve nur” bulunan İncil’i verdiğini, havarilerin “Biziz Allah yolunun yardımcıları!” dediğini ve ona uyanların kalplerine “şefkat ve merhamet” yerleştirildiğini söyler.",
+          bible: ["Luka 4:16–21", "Matta 5:1–12", "Matta 4:18–22"],
+          quran: ["Mâide 5:46–47", "Âl-i İmrân 3:50–53", "Saff 61:14", "Hadîd 57:27", "Mâide 5:82–83"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session4-card.jpg",
+        poster: "../assets/jesus/session4-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session4_The_Teaching_the_Gospel_and_the_Disciples.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:40", youtube: "", file: "videos/jesus/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:54", file: "../assets/jesus/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:24", file: "../assets/jesus/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:44", file: "../assets/jesus/session4-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 5,
+        title: "Word, Spirit and Messiah: Who Is Jesus?",
+        summary: "Both books call Jesus the Messiah and a Word from God, and here the two faiths differ most deeply. John writes, “In the beginning was the Word… and the Word was God,” Peter confesses, “You are the Christ, the Son of the living God,” and Thomas says, “My Lord and my God!” The Qur’an calls Jesus “a Messenger of God, and a Word of His… and a spirit from Him,” and has him say, “Worship God, my Lord and your Lord.” Each side speaks in its own words.",
+        bible: ["John 1:1–5, 14", "Matthew 16:13–17", "Philippians 2:5–11", "John 20:28–31"],
+        quran: ["An-Nisa’ 4:171–172", "Al-Ma’idah 5:72–75", "Al-Ma’idah 5:116–118", "Az-Zukhruf 43:59", "Al-Ikhlas 112:1–4"],
+        tr: {
+          title: "Kelime, Ruh ve Mesih: İsa Kimdir?",
+          summary: "İki kitap da İsa’ya Mesih ve Allah’tan bir Söz/Kelime der; iki inanç en derin noktada burada ayrılır. Yuhanna “Başlangıçta Söz vardı… ve Söz Tanrı’ydı” diye yazar, Petrus “Sen, yaşayan Tanrı’nın Oğlu Mesih’sin” der, Tomas da “Rabbim ve Tanrım!” diye seslenir. Kur’an İsa’yı “Allah’ın bir rasûlü ve bir kelimesi… Allah’tan bir ruh” olarak anar ve ona “Benim de sizin de Rabbiniz olan Allah’a ibadet edin” dedirtir. Her taraf kendi sözleriyle konuşur.",
+          bible: ["Yuhanna 1:1–5, 14", "Matta 16:13–17", "Filipililer 2:5–11", "Yuhanna 20:28–31"],
+          quran: ["Nisâ 4:171–172", "Mâide 5:72–75", "Mâide 5:116–118", "Zuhruf 43:59", "İhlâs 112:1–4"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session5-card.jpg",
+        poster: "../assets/jesus/session5-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session5_Word_Spirit_and_Messiah_Who_Is_Jesus.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:31", youtube: "", file: "videos/jesus/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:57", file: "../assets/jesus/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:39", file: "../assets/jesus/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:08", file: "../assets/jesus/session5-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 6,
+        title: "The Cross, the Ascension and the Resurrection",
+        summary: "Luke tells of the crucifixion, “Father, forgive them, for they do not know what they are doing,” and of the empty tomb: “He is not here; he has risen!” The Qur’an says, “they did not kill him, nor did they crucify him… But God raised him to Himself.” The two accounts are read slowly, side by side, each in its own voice.",
+        bible: ["Luke 23:33–46", "Luke 24:1–7", "1 Corinthians 15:3–5"],
+        quran: ["An-Nisa’ 4:157–158", "Al ‘Imran 3:54–55", "Maryam 19:33"],
+        tr: {
+          title: "Çarmıh, Yükseliş ve Diriliş",
+          summary: "Luka çarmıhı, “Baba, onları bağışla, çünkü ne yaptıklarını bilmiyorlar” sözünü ve boş mezarı anlatır: “O burada yok, dirildi.” Kur’an ise “onlar İsa’yı öldüremediler… çarmıha geremediler… Fakat Allah O’nu Kendi katına yükseltti” der. İki anlatım, her biri kendi sesiyle, yan yana ve yavaşça okunur.",
+          bible: ["Luka 23:33–46", "Luka 24:1–7", "1. Korintliler 15:3–5"],
+          quran: ["Nisâ 4:157–158", "Âl-i İmrân 3:54–55", "Meryem 19:33"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session6-card.jpg",
+        poster: "../assets/jesus/session6-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session6_The_Cross_the_Ascension_and_the_Resurrection.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:11", youtube: "", file: "videos/jesus/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:09", file: "../assets/jesus/session6-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:54", file: "../assets/jesus/session6-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:45", file: "../assets/jesus/session6-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 7,
+        title: "The Return and the Common Word",
+        summary: "“This same Jesus… will come back,” the angels tell the disciples; the Qur’an calls Jesus “a means to knowledge of the Last Hour.” Jesus names the greatest commandment, “the Lord our God, the Lord is one… Love your neighbor as yourself,” and the Qur’an invites: “come to a word common between us and you.” The series ends looking ahead together.",
+        bible: ["Acts 1:9–11", "Deuteronomy 6:4–5", "Mark 12:28–34"],
+        quran: ["Az-Zukhruf 43:57–61", "An-Nisa’ 4:159", "Al ‘Imran 3:64", "Al ‘Imran 3:84"],
+        tr: {
+          title: "Dönüş ve Ortak Söz",
+          summary: "Melekler öğrencilere “Aranızdan göğe alınan İsa… geri gelecektir” der; Kur’an da İsa’yı “Kıyamet hakkında gerçek bilgi sahibi olmaya bir vesile” olarak anar. İsa en büyük buyruğu söyler: “Tanrımız Rab tek Rab’dir… Komşunu kendin gibi seveceksin”; Kur’an da çağırır: “Sizinle aramızda aynı olan bir kelimeye gelin.” Seri, birlikte ileriye bakarak sona erer.",
+          bible: ["Elçilerin İşleri 1:9–11", "Yasa’nın Tekrarı 6:4–5", "Markos 12:28–34"],
+          quran: ["Zuhruf 43:57–61", "Nisâ 4:159", "Âl-i İmrân 3:64", "Âl-i İmrân 3:84"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jesus/session7-card.jpg",
+        poster: "../assets/jesus/session7-poster.jpg",
+        pdf: "../pdfs/jesus/Jesus_Session7_The_Return_and_the_Common_Word.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:12", youtube: "", file: "videos/jesus/session7-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:09", file: "../assets/jesus/session7-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:41", file: "../assets/jesus/session7-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:38", file: "../assets/jesus/session7-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address
@@ -1075,7 +1276,7 @@ window.SERIES = [
 /* Series are listed in historical order (Adam → Solomon). When you add a new series,
    put its id in the right place in this list; ids not listed go to the end. */
 (function () {
-  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon"];
+  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "jesus"];
   function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
   window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
 })();

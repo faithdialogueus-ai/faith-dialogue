@@ -1384,6 +1384,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "jonah",
+    title: "Jonah in the Bible and the Qur’an",
+    summary: "Jonah, the prophet of the great fish, honored in both books: his flight and the storm, his prayer from the darkness, the repentance of Nineveh, and God’s mercy wider than a prophet’s anger, read session by session in the Bible and in the Qur’an.",
+    image: "../assets/jonah/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Yunus",
+      summary: "İki kitabın da şerefle andığı, büyük balığın peygamberi Yunus: kaçışı ve fırtına, karanlıktan yükselen duası, Ninova’nın tövbesi ve Allah’ın bir peygamberin öfkesinden daha geniş merhameti, oturum oturum Kitab-ı Mukaddes’te ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Flight and the Storm",
+        summary: "God tells Jonah son of Amittai, “Go to the great city of Nineveh,” but Jonah runs away and boards a ship for Tarshish. The Lord sends a great storm, the sailors cast lots, and the lot falls on Jonah: “Pick me up and throw me into the sea.” The Qur’an counts Jonah among the Messengers and says “he left like a runaway slave for a ship fully laden,” cast lots and lost, and “departed in anger” from his people.",
+        bible: ["Jonah 1:1–3", "Jonah 1:4–16"],
+        quran: ["An-Nisa’ 4:163", "Al-An‘am 6:86–87", "As-Saffat 37:139–142", "Al-Anbiya’ 21:87"],
+        tr: {
+          title: "Kaçış ve Fırtına",
+          summary: "Tanrı Amittay oğlu Yunus’a “Kalk, Ninova’ya, o büyük kente git” der; ama Yunus kaçar ve Tarşiş’e giden bir gemiye biner. RAB şiddetli bir fırtına gönderir, gemiciler kura çeker, kura Yunus’a düşer: “Beni kaldırıp denize atın.” Kur’an Yunus’u gönderilmiş peygamberler arasında sayar ve onun “sahibinden kaçmış bir köle gibi” dolu bir gemiye bindiğini, kura çekip kaybettiğini ve halkına “kızarak” onları terk ettiğini söyler.",
+          bible: ["Yunus 1:1–3", "Yunus 1:4–16"],
+          quran: ["Nisâ 4:163", "En’âm 6:86–87", "Sâffât 37:139–142", "Enbiyâ 21:87"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jonah/session1-card.jpg",
+        poster: "../assets/jonah/session1-poster.jpg",
+        pdf: "../pdfs/jonah/Jonah_Session1_The_Flight_and_the_Storm.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:16", youtube: "", file: "videos/jonah/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:44", file: "../assets/jonah/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:14", file: "../assets/jonah/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:03", file: "../assets/jonah/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "Prayer in the Belly of the Fish",
+        summary: "“The Lord provided a great fish to swallow Jonah,” and from inside the fish Jonah prays: “In my distress I called to the Lord, and he answered me… Salvation comes from the Lord.” The Qur’an gives the prayer Muslims still repeat today: “There is no deity but You, All-Glorified You are. Surely, I have been one of the wrongdoers,” and God answers: “We saved him from distress. Thus do We save the believers.”",
+        bible: ["Jonah 1:17–2:10"],
+        quran: ["Al-Anbiya’ 21:87–88", "As-Saffat 37:142–146"],
+        tr: {
+          title: "Balığın Karnında Dua",
+          summary: "“RAB Yunus’u yutacak büyük bir balık sağladı”; Yunus balığın karnından dua eder: “Ya RAB, sıkıntı içinde sana yakardım, yanıtladın beni… Kurtuluş senden gelir, ya RAB!” Kur’an, Müslümanların bugün hâlâ okuduğu duayı verir: “Sen’den başka ilâh yoktur. Sen… mutlak münezzehsin. Ben, gerçekten kendine yazık edenlerden oldum!” Allah da cevap verir: “Kendisini o sıkıntıdan kurtardık. İşte Biz, mü’minleri böyle kurtarırız.”",
+          bible: ["Yunus 1:17–2:10"],
+          quran: ["Enbiyâ 21:87–88", "Sâffât 37:142–146"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jonah/session2-card.jpg",
+        poster: "../assets/jonah/session2-poster.jpg",
+        pdf: "../pdfs/jonah/Jonah_Session2_Prayer_in_the_Belly_of_the_Fish.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:41", youtube: "", file: "videos/jonah/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:37", file: "../assets/jonah/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:41", file: "../assets/jonah/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:42", file: "../assets/jonah/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Repentance of Nineveh",
+        summary: "Sent a second time, Jonah proclaims: “Forty more days and Nineveh will be overturned.” The Ninevites believe God, the king sits down in the dust, and God has compassion. The Qur’an says God sent Jonah again to a hundred thousand and more, “and they believed,” and that of all the communities that were warned, none was saved by its belief at the last moment “except the people of Jonah.”",
+        bible: ["Jonah 3:1–4", "Jonah 3:5–10"],
+        quran: ["Yunus 10:98", "As-Saffat 37:147–148"],
+        tr: {
+          title: "Ninova’nın Tövbesi",
+          summary: "İkinci kez gönderilen Yunus ilan eder: “Kırk gün sonra Ninova yıkılacak!” Ninova halkı Tanrı’ya inanır, kral küle oturur ve Tanrı onlara acır. Kur’an, Allah’ın Yunus’u yüz bini aşkın halkına yeniden gönderdiğini, “onların bu defa iman ettiğini” ve uyarılan kavimler içinde son anda imanı kendilerine fayda veren tek kavmin “Yunus’un halkı” olduğunu söyler.",
+          bible: ["Yunus 3:1–4", "Yunus 3:5–10"],
+          quran: ["Yûnus 10:98", "Sâffât 37:147–148"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jonah/session3-card.jpg",
+        poster: "../assets/jonah/session3-poster.jpg",
+        pdf: "../pdfs/jonah/Jonah_Session3_The_Repentance_of_Nineveh.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:29", youtube: "", file: "videos/jonah/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:45", file: "../assets/jonah/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:02", file: "../assets/jonah/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:37", file: "../assets/jonah/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "The Plant, Mercy and the Sign of Jonah",
+        summary: "Jonah is angry that God spared Nineveh: “I knew that you are a gracious and compassionate God.” God gives him a plant for shade, then lets it wither, and ends the book with a question: “Should I not be concerned about that great city?” The Qur’an also tells of the gourd plant, calls the Prophet to patience, “do not be like the companion of the fish,” and says “his Lord chose him.” Jesus speaks of “the sign of the prophet Jonah.”",
+        bible: ["Jonah 4:1–11", "Matthew 12:38–41", "Luke 11:29–32"],
+        quran: ["As-Saffat 37:145–146", "Al-Qalam 68:48–50"],
+        tr: {
+          title: "Kabak Fidanı, Merhamet ve Yunus’un İşareti",
+          summary: "Yunus, Tanrı’nın Ninova’yı bağışlamasına öfkelenir: “Biliyordum, sen lütfeden, acıyan… bir Tanrı’sın.” Tanrı ona gölge veren bir keneotu verir, sonra onu kurutur ve kitabı bir soruyla bitirir: “O koca kente acımayayım mı?” Kur’an da kabak fidanını anlatır, Peygamberi sabra çağırır, “balığın yoldaşı zat gibi olma” der ve “Rabbisi O’nu seçti” buyurur. İsa da “Peygamber Yunus’un belirtisi”nden söz eder.",
+          bible: ["Yunus 4:1–11", "Matta 12:38–41", "Luka 11:29–32"],
+          quran: ["Sâffât 37:145–146", "Kalem 68:48–50"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jonah/session4-card.jpg",
+        poster: "../assets/jonah/session4-poster.jpg",
+        pdf: "../pdfs/jonah/Jonah_Session4_The_Plant_Mercy_and_the_Sign_of_Jonah.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/jonah/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:40", file: "../assets/jonah/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:03", file: "../assets/jonah/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:48", file: "../assets/jonah/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address

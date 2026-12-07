@@ -1261,6 +1261,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "zechariah-john",
+    title: "Zechariah and John in the Bible and the Qur’an",
+    summary: "The old priest Zechariah and his son John the Baptist (Yahya), honored in both books: a prayer answered in old age, a name chosen by God, a voice in the wilderness who points to Jesus, and a prophet who died for the truth.",
+    image: "../assets/zechariah-john/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Zekeriya ve Hz. Yahya",
+      summary: "İki kitabın da şerefle andığı yaşlı kâhin Zekeriya ve oğlu Vaftizci Yahya: ihtiyarlıkta kabul edilen bir dua, Allah’ın seçtiği bir isim, çölde İsa’yı gösteren bir ses ve hakikat uğruna ölen bir peygamber.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "Zechariah’s Prayer and the Glad Tidings",
+        summary: "In the temple, at the altar of incense, the angel Gabriel tells the old priest Zechariah, “your prayer has been heard… you are to give him the name John,” and Zechariah falls silent. In the Qur’an, Zechariah sees the food God gives Mary in the Sanctuary and prays in secret, “My Lord, my bones have grown feeble… bestow upon me a successor,” and the angels bring him “the glad tidings of John.”",
+        bible: ["Luke 1:5–25"],
+        quran: ["Al ‘Imran 3:37–41", "Maryam 19:2–11", "Al-Anbiya’ 21:89–90"],
+        tr: {
+          title: "Zekeriya’nın Duası ve Müjde",
+          summary: "Tapınakta, buhur sunağının yanında Melek Cebrail yaşlı kâhin Zekeriya’ya “Duan kabul edildi… adını Yahya koyacaksın” der ve Zekeriya’nın dili tutulur. Kur’an’da Zekeriya mihrapta Meryem’e verilen rızkı görür ve gizlice niyaz eder: “Rabbim, kemiklerim zayıflayıp inceldi… bana bir yakın nasip et.” Melekler de ona “Allah sana Yahya’yı müjdeliyor” der.",
+          bible: ["Luka 1:5–25"],
+          quran: ["Âl-i İmrân 3:37–41", "Meryem 19:2–11", "Enbiyâ 21:89–90"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/zechariah-john/session1-card.jpg",
+        poster: "../assets/zechariah-john/session1-poster.jpg",
+        pdf: "../pdfs/zechariah-john/Zechariah_John_Session1_Zechariahs_Prayer_and_the_Glad_Tidings.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:52", youtube: "", file: "videos/zechariah-john/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:21", file: "../assets/zechariah-john/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:14", file: "../assets/zechariah-john/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:33", file: "../assets/zechariah-john/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Birth and the Name of John",
+        summary: "The relatives want to call the baby Zechariah, but his mother says, “No! He is to be called John,” and his father writes, “His name is John,” and sings his song of praise. In the Qur’an, God says, “We have not given this name to anyone before,” and calls the boy: “O John! Hold fast to the Book,” wise from childhood, pure and dutiful to his parents.",
+        bible: ["Luke 1:39–45", "Luke 1:57–80"],
+        quran: ["Maryam 19:7, 12–15", "Al ‘Imran 3:39", "Al-An‘am 6:84–87"],
+        tr: {
+          title: "Yahya’nın Doğumu ve Adı",
+          summary: "Akrabalar bebeğe Zekeriya adını vermek ister, ama annesi “Hayır, adı Yahya olacak” der; babası da “Adı Yahya’dır” diye yazar ve şükran ilahisini söyler. Kur’an’da Allah “Bu ismi daha önce kimseye vermedik” buyurur ve çocuğa seslenir: “Ey Yahya! Kitaba var gücünle sarıl!” O, çocukken hikmet sahibi, temiz ve anne-babasına iyi davranan biridir.",
+          bible: ["Luka 1:39–45", "Luka 1:57–80"],
+          quran: ["Meryem 19:7, 12–15", "Âl-i İmrân 3:39", "En‘âm 6:84–87"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/zechariah-john/session2-card.jpg",
+        poster: "../assets/zechariah-john/session2-poster.jpg",
+        pdf: "../pdfs/zechariah-john/Zechariah_John_Session2_The_Birth_and_the_Name_of_John.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:59", youtube: "", file: "videos/zechariah-john/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:30", file: "../assets/zechariah-john/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:37", file: "../assets/zechariah-john/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:20", file: "../assets/zechariah-john/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "A Voice in the Wilderness: John and Jesus",
+        summary: "In camel’s hair by the Jordan, John calls the crowds to repentance, tells them to share and be honest, and says, “I am not the Christ.” He baptizes Jesus and points to him: “Look, the Lamb of God!” The Qur’an gives John the task “to confirm a Word from God,” the same words it uses for Jesus, the Messiah.",
+        bible: ["Luke 3:1–18", "Matthew 3:1–6, 13–17", "John 1:19–37"],
+        quran: ["Al ‘Imran 3:39, 45", "Al-Ma’idah 5:46", "As-Saff 61:6", "Al-An‘am 6:90"],
+        tr: {
+          title: "Çölde Bir Ses: Yahya ve İsa",
+          summary: "Şeria Irmağı kıyısında, deve tüyünden giysisiyle Yahya halkı tövbeye çağırır, paylaşmayı ve dürüstlüğü öğütler ve “Ben Mesih değilim” der. İsa’yı vaftiz eder ve onu gösterir: “İşte Tanrı Kuzusu!” Kur’an Yahya’ya “Allah’tan bir Kelime’yi tasdik etme” görevini verir; Kur’an aynı ifadeyi Mesih İsa için de kullanır.",
+          bible: ["Luka 3:1–18", "Matta 3:1–6, 13–17", "Yuhanna 1:19–37"],
+          quran: ["Âl-i İmrân 3:39, 45", "Mâide 5:46", "Saf 61:6", "En‘âm 6:90"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/zechariah-john/session3-card.jpg",
+        poster: "../assets/zechariah-john/session3-poster.jpg",
+        pdf: "../pdfs/zechariah-john/Zechariah_John_Session3_A_Voice_in_the_Wilderness_John_and_Jesus.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:33", youtube: "", file: "videos/zechariah-john/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:42", file: "../assets/zechariah-john/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:33", file: "../assets/zechariah-john/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:31", file: "../assets/zechariah-john/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "Prison, Martyrdom and Legacy",
+        summary: "John tells King Herod, “It is not lawful for you to have her,” and is thrown into prison. Jesus calls him “more than a prophet,” and he is beheaded at a birthday feast. The Qur’an greets him, “Peace be upon him on the day he was born and the day of his death,” and says of those killed in God’s cause, “they are alive.” Christians and Muslims still honor his shrine together in Damascus.",
+        bible: ["Luke 3:19–20", "Matthew 11:2–15", "Matthew 14:1–13"],
+        quran: ["Maryam 19:15, 33", "Al-An‘am 6:85", "Al ‘Imran 3:169–171", "Al-Baqarah 2:154"],
+        tr: {
+          title: "Zindan, Şehadet ve Miras",
+          summary: "Yahya Kral Hirodes’e “O kadınla evlenmen Kutsal Yasa’ya aykırıdır” der ve zindana atılır. İsa onu “peygamberden de üstün” diye anar; Yahya bir doğum günü şöleninde başı kesilerek öldürülür. Kur’an ona selâm verir: “Selâm olsun O’na doğduğu gün de, vefat ettiği gün de.” Allah yolunda öldürülenler için de “onlar diridirler” der. Hıristiyanlar ve Müslümanlar Şam’daki türbesini bugün de birlikte ziyaret eder.",
+          bible: ["Luka 3:19–20", "Matta 11:2–15", "Matta 14:1–13"],
+          quran: ["Meryem 19:15, 33", "En‘âm 6:85", "Âl-i İmrân 3:169–171", "Bakara 2:154"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/zechariah-john/session4-card.jpg",
+        poster: "../assets/zechariah-john/session4-poster.jpg",
+        pdf: "../pdfs/zechariah-john/Zechariah_John_Session4_Prison_Martyrdom_and_Legacy.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:08", youtube: "", file: "videos/zechariah-john/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:44", file: "../assets/zechariah-john/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:46", file: "../assets/zechariah-john/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:11", file: "../assets/zechariah-john/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address
@@ -1276,7 +1399,7 @@ window.SERIES = [
 /* Series are listed in historical order (Adam → Solomon). When you add a new series,
    put its id in the right place in this list; ids not listed go to the end. */
 (function () {
-  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "jesus"];
+  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "jonah", "zechariah-john", "jesus"];
   function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
   window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
 })();

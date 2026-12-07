@@ -1295,7 +1295,7 @@ window.SERIES = [
         pdf: "../pdfs/zechariah-john/Zechariah_John_Session1_Zechariahs_Prayer_and_the_Glad_Tidings.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:52", youtube: "", file: "videos/zechariah-john/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:52", youtube: "_OWE94kf_uo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:21", file: "../assets/zechariah-john/session1-bible.mp3" },
@@ -1321,7 +1321,7 @@ window.SERIES = [
         pdf: "../pdfs/zechariah-john/Zechariah_John_Session2_The_Birth_and_the_Name_of_John.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:59", youtube: "", file: "videos/zechariah-john/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:59", youtube: "seeLlX7g0mo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:30", file: "../assets/zechariah-john/session2-bible.mp3" },
@@ -1347,7 +1347,7 @@ window.SERIES = [
         pdf: "../pdfs/zechariah-john/Zechariah_John_Session3_A_Voice_in_the_Wilderness_John_and_Jesus.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:33", youtube: "", file: "videos/zechariah-john/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:33", youtube: "No_OoX2o5Io", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:42", file: "../assets/zechariah-john/session3-bible.mp3" },
@@ -1373,7 +1373,7 @@ window.SERIES = [
         pdf: "../pdfs/zechariah-john/Zechariah_John_Session4_Prison_Martyrdom_and_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:08", youtube: "", file: "videos/zechariah-john/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:08", youtube: "hfRYUQT72Wc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:44", file: "../assets/zechariah-john/session4-bible.mp3" },

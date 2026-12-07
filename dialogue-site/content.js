@@ -1094,7 +1094,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session1_The_Family_of_Imran_and_the_Annunciation.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "4:33", youtube: "", file: "videos/jesus/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "4:33", youtube: "1hnxv4kVDsQ", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:22", file: "../assets/jesus/session1-bible.mp3" },
@@ -1120,7 +1120,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session2_The_Birth_the_Palm_Tree_and_the_Manger.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "4:06", youtube: "", file: "videos/jesus/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "4:06", youtube: "x7Zghd-twJw", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:55", file: "../assets/jesus/session2-bible.mp3" },
@@ -1146,7 +1146,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session3_The_Miracles_the_Blind_See_the_Dead_Rise.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:52", youtube: "", file: "videos/jesus/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:52", youtube: "rNlBo6gT5xk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:47", file: "../assets/jesus/session3-bible.mp3" },
@@ -1172,7 +1172,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session4_The_Teaching_the_Gospel_and_the_Disciples.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:40", youtube: "", file: "videos/jesus/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:40", youtube: "aWI0jA7apS4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:54", file: "../assets/jesus/session4-bible.mp3" },
@@ -1198,7 +1198,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session5_Word_Spirit_and_Messiah_Who_Is_Jesus.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:31", youtube: "", file: "videos/jesus/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:31", youtube: "veASDLI64l8", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:57", file: "../assets/jesus/session5-bible.mp3" },
@@ -1224,7 +1224,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session6_The_Cross_the_Ascension_and_the_Resurrection.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:11", youtube: "", file: "videos/jesus/session6-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:11", youtube: "50fmiSXuO7s", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:09", file: "../assets/jesus/session6-bible.mp3" },
@@ -1250,7 +1250,7 @@ window.SERIES = [
         pdf: "../pdfs/jesus/Jesus_Session7_The_Return_and_the_Common_Word.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:12", youtube: "", file: "videos/jesus/session7-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:12", youtube: "F_wbV3Kr-UY", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:09", file: "../assets/jesus/session7-bible.mp3" },

@@ -544,56 +544,15 @@ html.reading-full, html.reading-full body { overflow: hidden; }
 /* Only one arrow per card: drop the extra badges on pictures and the PDF cover */
 .latest__img::after, .session__image::after, .pdf-panel__cover::after { content: none; }
 
-/* ---------- "Faith Dialogue" title in a gilt frame (Dec 8 2026) ---------- */
-.site-name {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: .28em;
-  padding: .32em .62em .36em;
-  border: 1px solid var(--gilt);
-  /* a second, finer gold line inside the first: a double rule */
-  box-shadow:
-    inset 0 0 0 4px #121829,
-    inset 0 0 0 5px rgba(214, 174, 91, .55),
-    0 0 28px rgba(214, 174, 91, .10);
-  background: radial-gradient(ellipse at 50% 40%, rgba(214, 174, 91, .08), transparent 70%);
-  white-space: nowrap;
-  transition: box-shadow .25s ease;
+/* ---------- "Faith Dialogue" title: white letters with a gold outline (Dec 8 2026) ---------- */
+.site-name { font-weight: 500; letter-spacing: .025em; }
+body.inner .site-name { margin-right: 1rem; }
+.site-name__faith, .site-name__word {
+  color: #fffdf7;
+  -webkit-text-stroke: .05em var(--gilt);
+  paint-order: stroke fill;
+  text-shadow: 0 0 18px rgba(214, 174, 91, .25);
 }
-/* small gold diamonds where the frame meets the sides */
-.site-name::before, .site-name::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: .22em; height: .22em;
-  background: var(--gilt);
-  transform: translateY(-50%) rotate(45deg);
-  box-shadow: 0 0 0 3px var(--night);
-}
-.site-name::before { left: calc(-.11em - .5px); }
-.site-name::after { right: calc(-.11em - .5px); }
-.site-name__faith {
-  font-style: italic;
-  font-weight: 400;
-  background: linear-gradient(180deg, #f3d38c 0%, var(--gilt) 55%, #b48a3c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.site-name__word { color: var(--papyrus); }
-.site-name:hover, .site-name:focus-visible {
-  box-shadow:
-    inset 0 0 0 4px #121829,
-    inset 0 0 0 5px rgba(214, 174, 91, .85),
-    0 0 36px rgba(214, 174, 91, .22);
-}
-body.inner .site-name { padding: .3em .6em .34em; }
-body.inner .site-name { box-shadow: inset 0 0 0 3px #121829, inset 0 0 0 4px rgba(214, 174, 91, .55); }
 @media (max-width: 560px) {
-  .site-name { font-size: clamp(1.7rem, 8.6vw, 2.4rem); }
-}
-body.inner .site-name { margin-right: 1.1rem; }
-@media (max-width: 560px) {
-  body.inner .site-name { font-size: 1.6rem; }
+  body:not(.inner) .site-name { font-size: 2.3rem; }
 }

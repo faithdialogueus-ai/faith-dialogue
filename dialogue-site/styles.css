@@ -551,7 +551,7 @@ html.reading-full, html.reading-full body { overflow: hidden; }
 body.inner .site-name { margin-right: 1rem; }
 .site-name__faith, .site-name__word {
   color: #fffdf7;
-  -webkit-text-stroke: .05em #c9a65f; /* matte gold, no glow */
+  -webkit-text-stroke: .05em var(--gilt); /* same gold as the session frames, matte, no glow */
   paint-order: stroke fill;
 }
 @media (max-width: 560px) {

@@ -1657,6 +1657,129 @@ window.SERIES = [
   }
 
   ,{
+    id: "job",
+    title: "Job in the Bible and the Qur’an",
+    summary: "Job, the great example of patience, honored in both books: a blameless man tested by loss and sickness, his cry from the ashes, God’s answer, and the mercy that restored him, read session by session in the Bible and in the Qur’an.",
+    image: "../assets/job/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Eyyub",
+      summary: "İki kitabın da şerefle andığı sabır örneği Eyyub: kayıp ve hastalıkla sınanan kusursuz bir adam, külün içinden yükselen yakarışı, Allah’ın cevabı ve onu yeniden bolluğa kavuşturan rahmet, oturum oturum Kitab-ı Mukaddes’te ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Test of a Blameless Man",
+        summary: "Job is “blameless and upright; he feared God and shunned evil.” In a scene in heaven Satan asks, “Does Job fear God for nothing?” and in one day Job loses his flocks, his servants and all his children. He falls to the ground in worship: “The Lord gave and the Lord has taken away; may the name of the Lord be praised.” The Qur’an names Job among the Prophets God guided and says that every believer is tested “through the bad and the good things”; the patient say, “Surely we belong to God, and surely to Him we are bound to return.”",
+        bible: ["Job 1:1–5", "Job 1:6–12", "Job 1:13–22"],
+        quran: ["An-Nisa’ 4:163", "Al-An‘am 6:84", "Al-Baqarah 2:155–157", "Al-Anbiya’ 21:35", "Al-‘Ankabut 29:2–3"],
+        tr: {
+          title: "Kusursuz Bir Adamın Sınavı",
+          summary: "Eyüp “kusursuz, doğru bir adamdı. Tanrı’dan korkar, kötülükten kaçınırdı.” Gökteki bir sahnede Şeytan, “Eyüp Tanrı’dan boşuna mı korkuyor?” diye sorar ve Eyüp tek bir günde sürülerini, uşaklarını ve bütün çocuklarını kaybeder. Yere kapanıp tapınır: “RAB verdi, RAB aldı, RAB’bin adına övgüler olsun!” Kur’an Eyyub’u Allah’ın doğru yola erdirdiği peygamberler arasında anar ve her mü’minin “şerler ve hayırlar arasında” imtihan edildiğini söyler; sabırlılar, “Biz Allah’ınız ve zaten O’na dönmekteyiz” derler.",
+          bible: ["Eyüp 1:1–5", "Eyüp 1:6–12", "Eyüp 1:13–22"],
+          quran: ["Nisâ 4:163", "En’âm 6:84", "Bakara 2:155–157", "Enbiyâ 21:35", "Ankebût 29:2–3"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/job/session1-card.jpg",
+        poster: "../assets/job/session1-poster.jpg",
+        pdf: "../pdfs/job/Job_Session1_The_Test_of_a_Blameless_Man.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:36", youtube: "OXLFyGXHsTs", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:58", file: "../assets/job/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:57", file: "../assets/job/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:09", file: "../assets/job/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "Affliction and Patience",
+        summary: "Job is struck with painful sores and sits among the ashes. His wife says, “Curse God and die!” but Job answers, “Shall we accept good from God, and not trouble?” Three friends sit with him seven days in silence, and then Job cries out his pain. The Qur’an keeps his prayer: “Truly, affliction has visited me; and You are the Most Merciful of the merciful,” and “Satan has caused me to be afflicted.” Patience, Muslims say, is to bring one’s pain to God alone; and “surely, with hardship comes ease.”",
+        bible: ["Job 2:1–10", "Job 2:11–13", "Job 3:1–3, 11, 20–24"],
+        quran: ["Sad 38:41", "Al-Anbiya’ 21:83", "Yusuf 12:86", "Al-Baqarah 2:153, 2:214", "Ash-Sharh 94:5–6"],
+        tr: {
+          title: "Dert ve Sabır",
+          summary: "Eyüp’ün bedeninde kötü çıbanlar çıkar ve kül içinde oturur. Karısı, “Tanrı’ya söv de öl bari!” der; Eyüp ise “Tanrı’dan gelen iyiliği kabul edelim de kötülüğü kabul etmeyelim mi?” diye karşılık verir. Üç dostu yedi gün sessizce yanında oturur, sonra Eyüp acısını haykırır. Kur’an onun duasını saklar: “Rabbim, bu dert bana iyice dokundu. Sen, Merhametlilerin En Merhametlisisin!” ve “şeytan yüzünden … büyük bir ızdıraba düçar oldum.” Müslümanlara göre sabır, derdini yalnız Allah’a açmaktır; “her güçlükle beraber bir kolaylık vardır.”",
+          bible: ["Eyüp 2:1–10", "Eyüp 2:11–13", "Eyüp 3:1–3, 11, 20–24"],
+          quran: ["Sâd 38:41", "Enbiyâ 21:83", "Yûsuf 12:86", "Bakara 2:153, 2:214", "İnşirâh 94:5–6"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/job/session2-card.jpg",
+        poster: "../assets/job/session2-poster.jpg",
+        pdf: "../pdfs/job/Job_Session2_Affliction_and_Patience.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:58", youtube: "L41kJF_CUmk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:14", file: "../assets/job/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:02", file: "../assets/job/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:59", file: "../assets/job/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Cry and the Answer",
+        summary: "In his darkness Job says, “I know that my Redeemer lives … in my flesh I will see God.” At last “the Lord answered Job out of the storm”: “Where were you when I laid the earth’s foundation?” Job answers, “My ears had heard of you but now my eyes have seen you.” In the Qur’an God answers Job’s prayer, tells him “Strike the ground with your foot: here is cool water to wash with and to drink,” and removes all his afflictions, for “surely I am near: I answer the prayer of the suppliant.”",
+        bible: ["Job 19:21, 23–27", "Job 38:1–11", "Job 42:1–6"],
+        quran: ["Al-Anbiya’ 21:83–84", "Sad 38:41–42", "An-Naml 27:62", "Al-Baqarah 2:186"],
+        tr: {
+          title: "Yakarış ve Cevap",
+          summary: "Karanlığının içinde Eyüp şöyle der: “Oysa ben kurtarıcımın yaşadığını … biliyorum … Yeni bedenimle Tanrı’yı göreceğim.” Sonunda “RAB kasırganın içinden Eyüp’ü … yanıtladı”: “Ben dünyanın temelini atarken sen neredeydin?” Eyüp cevap verir: “Kulaktan duymaydı bildiklerim senin hakkında, şimdiyse gözlerimle gördüm seni.” Kur’an’da Allah Eyyub’un duasını kabul eder, “Ayağınla yere vur! İşte, yıkanmak ve içmek için soğuk bir su kaynağı!” der ve bütün derdini giderir; çünkü “Ben çok yakınım. … dua edenin duasına cevap veririm.”",
+          bible: ["Eyüp 19:21, 23–27", "Eyüp 38:1–11", "Eyüp 42:1–6"],
+          quran: ["Enbiyâ 21:83–84", "Sâd 38:41–42", "Neml 27:62", "Bakara 2:186"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/job/session3-card.jpg",
+        poster: "../assets/job/session3-poster.jpg",
+        pdf: "../pdfs/job/Job_Session3_The_Cry_and_the_Answer.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:43", youtube: "fE8BYcDWqps", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:30", file: "../assets/job/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:08", file: "../assets/job/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:49", file: "../assets/job/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "Restoration and the Legacy of Patience",
+        summary: "God tells Job’s friends, “you have not spoken of me what is right, as my servant Job has.” Job prays for them, and the Lord gives him twice as much as before, with seven sons and three daughters. The Qur’an says God restored “his household and the like thereof along with them” and praises him: “We found him full of patience and constancy. How excellent a servant!” Ezekiel names Noah, Daniel and Job; James writes, “You have heard of Job’s perseverance”; and the Qur’an calls believers to “encourage each other to patience.”",
+        bible: ["Job 42:7–17", "Ezekiel 14:12–14", "James 5:7–11"],
+        quran: ["Sad 38:43–44", "Az-Zumar 39:10", "Al ‘Imran 3:200"],
+        tr: {
+          title: "Yeniden Bolluk ve Sabrın Mirası",
+          summary: "Tanrı Eyüp’ün dostlarına, “kulum Eyüp gibi hakkımda doğruyu konuşmadınız” der. Eyüp onlar için dua eder ve RAB ona önceki varlığının iki katını, yedi oğul ve üç kızla birlikte verir. Kur’an, Allah’ın ona “ailesini ve bir o kadarını daha” bağışladığını söyler ve onu över: “Biz O’nu gerçekten sabırlı bulduk. Ne güzel kuldu O!” Hezekiel Nuh, Daniel ve Eyüp’ü anar; Yakup, “Eyüp’ün nasıl dayandığını duydunuz” diye yazar; Kur’an da mü’minleri “birbirinize sabır tavsiyesinde bulunun” diye çağırır.",
+          bible: ["Eyüp 42:7–17", "Hezekiel 14:12–14", "Yakup 5:7–11"],
+          quran: ["Sâd 38:43–44", "Zümer 39:10", "Âl-i İmrân 3:200"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/job/session4-card.jpg",
+        poster: "../assets/job/session4-poster.jpg",
+        pdf: "../pdfs/job/Job_Session4_Restoration_and_the_Legacy_of_Patience.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:47", youtube: "JrkXgwBszSk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:32", file: "../assets/job/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:51", file: "../assets/job/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:03", file: "../assets/job/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
+  ,{
     id: "elijah-elisha",
     title: "Elijah and Elisha in the Bible and the Qur’an",
     summary: "Elijah, the prophet of Mount Carmel, and Elisha, who received his cloak, honored in both books: the drought and the widow, the fire on Carmel, the gentle whisper and the chariot of fire, and the legacy Elisha carried on, read session by session in the Bible and in the Qur’an.",
@@ -1794,7 +1917,7 @@ window.SERIES = [
 /* Series are listed in historical order (Adam → Solomon). When you add a new series,
    put its id in the right place in this list; ids not listed go to the end. */
 (function () {
-  var order = ["adam", "noah", "abraham", "jacob", "joseph", "moses", "david", "solomon", "elijah-elisha", "jonah", "zechariah-john", "jesus"];
+  var order = ["adam", "noah", "abraham", "jacob", "joseph", "job", "moses", "david", "solomon", "elijah-elisha", "jonah", "zechariah-john", "jesus"];
   function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
   window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
 })();

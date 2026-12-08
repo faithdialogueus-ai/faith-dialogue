@@ -555,5 +555,6 @@ body.inner .site-name { margin-right: 1rem; }
   paint-order: stroke fill;
 }
 @media (max-width: 560px) {
-  body:not(.inner) .site-name { font-size: 2.3rem; }
+  body:not(.inner) .site-name { font-size: 2.1rem; }
+  .site-name { white-space: nowrap; }
 }

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var SITE = window.SITE || { name: "Faith Dialogue", tagline: "" };
+  var SITE = window.SITE || { name: "Faith Dialogues", tagline: "" };
   var SERIES = (window.SERIES || []).map(function (s) {
     var copy = Object.assign({}, s);
     copy.sessions = (s.sessions || []).slice().sort(function (a, b) { return a.number - b.number; });

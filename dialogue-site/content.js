@@ -22,7 +22,7 @@
   Anything without a Turkish version is shown in English.
 */
 window.SITE = {
-  name: "Faith Dialogue",
+  name: "Faith Dialogues",
   // The session shown as "Newest session" on the home page. Remove this line to show the last session added.
   latest: { series: "moses", session: 5 },
   tagline: "Christians and Muslims reading the Bible and the Qur’an side by side. Each session has a video and a PDF of the readings.",

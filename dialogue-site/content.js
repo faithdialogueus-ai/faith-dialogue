@@ -1507,6 +1507,129 @@ window.SERIES = [
     ]
   }
 
+  ,{
+    id: "elijah-elisha",
+    title: "Elijah and Elisha in the Bible and the Qur’an",
+    summary: "Elijah, the prophet of Mount Carmel, and Elisha, who received his cloak, honored in both books: the drought and the widow, the fire on Carmel, the gentle whisper and the chariot of fire, and the legacy Elisha carried on, read session by session in the Bible and in the Qur’an.",
+    image: "../assets/elijah-elisha/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. İlyas ve Hz. Elyesa",
+      summary: "İki kitabın da şerefle andığı, Karmel Dağı’nın peygamberi İlyas ve onun cüppesini alan Elyesa: kuraklık ve dul kadın, Karmel’deki ateş, ince ses ve ateşten araba, Elyesa’nın sürdürdüğü miras, oturum oturum Kitab-ı Mukaddes’te ve Kur’an’da okunuyor.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Drought and the Widow",
+        summary: "King Ahab of Israel serves Baal, and Elijah the Tishbite stands before him: “As the Lord, the God of Israel, lives, whom I serve, there will be neither dew nor rain.” Ravens feed the prophet by a brook, and a poor widow of Zarephath shares her last flour and oil, which do not run out; when her son dies, “the Lord heard Elijah’s cry.” The Qur’an says “surely Ilyas (Elijah) was one of the Messengers,” who asked his people, “Will you continue to invoke Ba‘l, and forsake the Creator?”",
+        bible: ["1 Kings 16:29–33", "1 Kings 17:1–24"],
+        quran: ["As-Saffat 37:123–126", "Al-An‘am 6:85"],
+        tr: {
+          title: "Kuraklık ve Dul Kadın",
+          summary: "İsrail Kralı Ahav Baal’a tapar; Tişbeli İlyas onun karşısına çıkar: “Hizmet ettiğim İsrail’in Tanrısı yaşayan RAB’bin adıyla derim ki, … ne yağmur yağacak, ne de çiy düşecek.” Kargalar peygamberi dere kenarında besler; Sarefatlı yoksul bir dul kadın son ununu ve yağını onunla paylaşır ve bunlar tükenmez; oğlu ölünce “RAB İlyas’ın yalvarışını duydu.” Kur’an, “İlyas da, şüphesiz … gönderilmiş peygamberlerdendi” der; o, halkına “İlâh olarak Ba’l’e yalvaracak ve terk mi edeceksiniz … Yaratan’ı?” diye sormuştu.",
+          bible: ["1 Krallar 16:29–33", "1 Krallar 17:1–24"],
+          quran: ["Sâffât 37:123–126", "En’âm 6:85"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/elijah-elisha/session1-card.jpg",
+        poster: "../assets/elijah-elisha/session1-poster.jpg",
+        pdf: "../pdfs/elijah-elisha/ElijahElisha_Session1_The_Drought_and_the_Widow.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:21", youtube: "", file: "videos/elijah-elisha/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:51", file: "../assets/elijah-elisha/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "0:59", file: "../assets/elijah-elisha/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "2:49", file: "../assets/elijah-elisha/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "Fire on Mount Carmel",
+        summary: "On Mount Carmel Elijah faces four hundred and fifty prophets of Baal: “How long will you waver between two opinions? If the Lord is God, follow him.” Baal is silent all day; Elijah prays to the “God of Abraham, Isaac and Israel,” the fire of the Lord falls, and then the rain returns. The Qur’an gives Elijah’s call to “God, your Lord and the Lord of your forefathers,” and an everlasting greeting: “Peace be upon Il-Yāsīn.”",
+        bible: ["1 Kings 18:16–40", "1 Kings 18:41–46"],
+        quran: ["As-Saffat 37:123–132"],
+        tr: {
+          title: "Karmel Dağı’nda Ateş",
+          summary: "Karmel Dağı’nda İlyas Baal’ın dört yüz elli peygamberinin karşısına çıkar: “Daha ne zamana kadar böyle iki taraf arasında dalgalanacaksınız? Eğer RAB Tanrı’ysa, O’nu izleyin.” Baal bütün gün susar; İlyas “İbrahim’in, İshak’ın ve İsrail’in Tanrısı”na dua eder, gökten RAB’bin ateşi düşer, ardından yağmur geri gelir. Kur’an İlyas’ın “Sizin de Rabbiniz, … atalarınızın da Rabbi olan Allah”a çağrısını ve kalıcı bir selâmı verir: “Selâm olsun İlyâsîn’e!”",
+          bible: ["1 Krallar 18:16–40", "1 Krallar 18:41–46"],
+          quran: ["Sâffât 37:123–132"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/elijah-elisha/session2-card.jpg",
+        poster: "../assets/elijah-elisha/session2-poster.jpg",
+        pdf: "../pdfs/elijah-elisha/ElijahElisha_Session2_Fire_on_Mount_Carmel.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/elijah-elisha/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:50", file: "../assets/elijah-elisha/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:27", file: "../assets/elijah-elisha/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:53", file: "../assets/elijah-elisha/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "The Gentle Whisper and the Chariot of Fire",
+        summary: "Tired and afraid, Elijah asks to die under a broom tree; an angel feeds him, and at Horeb God is not in the wind, the earthquake or the fire, but in “a gentle whisper.” Elijah throws his cloak around Elisha, and is later taken up “in a whirlwind” by a chariot of fire: “The spirit of Elijah is resting on Elisha.” The Qur’an names Elijah and Elisha one after the other among the prophets God “chose and guided.”",
+        bible: ["1 Kings 19:1–21", "2 Kings 2:1–15"],
+        quran: ["As-Saffat 37:129–132", "Al-An‘am 6:84–87"],
+        tr: {
+          title: "İnce Ses ve Ateşten Araba",
+          summary: "Yorgun ve korkmuş İlyas bir retem çalısının altında ölmek ister; bir melek onu besler. Horev’de RAB rüzgârda, depremde ya da ateşte değil, “ince, yumuşak bir ses”tedir. İlyas cüppesini Elişa’nın üzerine atar; sonra ateşten bir araba ile “kasırgayla göklere alınır”: “İlyas’ın ruhu Elişa’nın üzerinde!” Kur’an İlyas ile Elyesa’yı Allah’ın “seçtiği ve doğru yola ilettiği” peygamberler arasında art arda anar.",
+          bible: ["1 Krallar 19:1–21", "2 Krallar 2:1–15"],
+          quran: ["Sâffât 37:129–132", "En’âm 6:84–87"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/elijah-elisha/session3-card.jpg",
+        poster: "../assets/elijah-elisha/session3-poster.jpg",
+        pdf: "../pdfs/elijah-elisha/ElijahElisha_Session3_The_Gentle_Whisper_and_the_Chariot_of_Fire.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "3:11", youtube: "", file: "videos/elijah-elisha/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:26", file: "../assets/elijah-elisha/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:41", file: "../assets/elijah-elisha/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:53", file: "../assets/elijah-elisha/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "Elisha and the Legacy of Elijah",
+        summary: "Elisha feeds a hundred men with twenty loaves and heals Naaman, a foreign commander, in the Jordan, but refuses any reward: “I will not accept a thing.” Malachi promises, “I will send you the prophet Elijah,” and Jesus says “Elijah has already come,” speaking of John the Baptist. The Qur’an remembers Elisha (al-Yasa‘) as “of the truly good” and tells the Prophet: “Follow, then, their guidance… I ask of you no wage for it.”",
+        bible: ["2 Kings 4:42–44; 5:1–16", "Malachi 4:5–6", "Luke 4:24–27", "Matthew 17:1–3, 10–13"],
+        quran: ["Sad 38:45–48", "Al-An‘am 6:88–90"],
+        tr: {
+          title: "Elyesa ve İlyas’ın Mirası",
+          summary: "Elişa yirmi ekmekle yüz kişiyi doyurur ve yabancı bir komutan olan Naaman’ı Şeria Irmağı’nda iyileştirir, ama hiçbir karşılık kabul etmez: “hiçbir şey alamam.” Malaki “size Peygamber İlyas’ı göndereceğim” diye vaat eder; İsa da Vaftizci Yahya’dan söz ederek “İlyas zaten geldi” der. Kur’an Elyesa’yı “en hayırlı zatlar” arasında anar ve Peygamber’e şöyle der: “sen de … aynı doğru yolu takip et … sizden hiçbir karşılık beklemiyorum.”",
+          bible: ["2 Krallar 4:42–44; 5:1–16", "Malaki 4:5–6", "Luka 4:24–27", "Matta 17:1–3, 10–13"],
+          quran: ["Sâd 38:45–48", "En’âm 6:88–90"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/elijah-elisha/session4-card.jpg",
+        poster: "../assets/elijah-elisha/session4-poster.jpg",
+        pdf: "../pdfs/elijah-elisha/ElijahElisha_Session4_Elisha_and_the_Legacy_of_Elijah.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:55", youtube: "", file: "videos/elijah-elisha/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:03", file: "../assets/elijah-elisha/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:57", file: "../assets/elijah-elisha/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:02", file: "../assets/elijah-elisha/session4-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
   /* A new series — remove the comment marks and fill in:
   ,{
     id: "abraham",                     // short name used in the web address
@@ -1522,7 +1645,7 @@ window.SERIES = [
 /* Series are listed in historical order (Adam → Solomon). When you add a new series,
    put its id in the right place in this list; ids not listed go to the end. */
 (function () {
-  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "jonah", "zechariah-john", "jesus"];
+  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "elijah-elisha", "jonah", "zechariah-john", "jesus"];
   function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
   window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
 })();

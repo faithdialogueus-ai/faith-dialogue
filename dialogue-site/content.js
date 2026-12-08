@@ -1541,7 +1541,7 @@ window.SERIES = [
         pdf: "../pdfs/jacob/Jacob_Session1_The_Twins_and_the_Birthright.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:46", youtube: "", file: "videos/jacob/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:46", youtube: "RYEgiiiC71I", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:28", file: "../assets/jacob/session1-bible.mp3" },
@@ -1567,7 +1567,7 @@ window.SERIES = [
         pdf: "../pdfs/jacob/Jacob_Session2_The_Blessing_and_the_Stairway_at_Bethel.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:49", youtube: "", file: "videos/jacob/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:49", youtube: "KgEfEXCZSn0", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:11", file: "../assets/jacob/session2-bible.mp3" },
@@ -1593,7 +1593,7 @@ window.SERIES = [
         pdf: "../pdfs/jacob/Jacob_Session3_Laban_Rachel_and_Leah.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:51", youtube: "", file: "videos/jacob/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:51", youtube: "ZlR6j_RWurU", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:36", file: "../assets/jacob/session3-bible.mp3" },
@@ -1619,7 +1619,7 @@ window.SERIES = [
         pdf: "../pdfs/jacob/Jacob_Session4_Peniel_Jacob_Becomes_Israel.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/jacob/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:37", youtube: "dmnvn6JEBuo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:31", file: "../assets/jacob/session4-bible.mp3" },
@@ -1645,7 +1645,7 @@ window.SERIES = [
         pdf: "../pdfs/jacob/Jacob_Session5_The_Last_Testament.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:36", youtube: "", file: "videos/jacob/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:36", youtube: "VeWNUeSsIE8", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:34", file: "../assets/jacob/session5-bible.mp3" },

@@ -30,10 +30,10 @@
       watch: "Watch the video", readPdf: "Read the PDF", download: "Download",
       bible: "Bible", quran: "Qur’an",
       pdfFailed: 'The PDF could not be shown here. <a href="{u}" target="_blank" rel="noopener">Open the PDF</a> in a new tab instead.',
-      howPages: "How to show the pages", book: "Book", allPages: "All pages", loadingPdf: "Loading the PDF…",
+      loadingPdf: "Loading the PDF…", read: "Read", chooseEdition: "Choose a PDF",
+      ed_en: "English", ed_en_note: "Only English", "ed_en-tr": "English – Turkish", "ed_en-tr_note": "English and Turkish, side by side",
+      ed_tr: "Turkish", ed_tr_note: "Only Turkish", "ed_tr-en": "Turkish – English", "ed_tr-en_note": "Turkish and English, side by side",
       nPages: "{n} pages.", pageOf: "Page {p} of {n}", pagesOf: "Pages {a}–{b} of {n}",
-      bookLabel: "PDF pages. Use the arrow keys to turn pages.", prevPage: "Previous page", nextPage: "Next page",
-      goToPage: "Go to page", fullScreen: "Full screen", close: "Close",
       noSeries: "No series yet. Add the first one in content.js.", newest: "Newest session", seriesTitle: "Series",
       noSessions: "No sessions in this series yet.",
       play: "Play the video", noVideoPlay: 'Your browser cannot play this video. <a href="{u}">Download it</a> instead.',
@@ -51,10 +51,10 @@
       watch: "Videoyu izle", readPdf: "PDF’i oku", download: "İndir",
       bible: "Kitab-ı Mukaddes", quran: "Kur’an",
       pdfFailed: 'PDF burada gösterilemedi. Bunun yerine <a href="{u}" target="_blank" rel="noopener">PDF’i yeni sekmede açın</a>.',
-      howPages: "Sayfalar nasıl gösterilsin", book: "Kitap", allPages: "Tüm sayfalar", loadingPdf: "PDF yükleniyor…",
+      loadingPdf: "PDF yükleniyor…", read: "Oku", chooseEdition: "Bir PDF seçin",
+      ed_en: "İngilizce", ed_en_note: "Yalnızca İngilizce", "ed_en-tr": "İngilizce – Türkçe", "ed_en-tr_note": "İngilizce ve Türkçe, yan yana",
+      ed_tr: "Türkçe", ed_tr_note: "Yalnızca Türkçe", "ed_tr-en": "Türkçe – İngilizce", "ed_tr-en_note": "Türkçe ve İngilizce, yan yana",
       nPages: "{n} sayfa.", pageOf: "Sayfa {p} / {n}", pagesOf: "Sayfa {a}–{b} / {n}",
-      bookLabel: "PDF sayfaları. Sayfa çevirmek için ok tuşlarını kullanın.", prevPage: "Önceki sayfa", nextPage: "Sonraki sayfa",
-      goToPage: "Sayfaya git", fullScreen: "Tam ekran", close: "Kapat",
       noSeries: "Henüz seri yok.", newest: "En yeni oturum", seriesTitle: "Seriler",
       noSessions: "Bu seride henüz oturum yok.",
       play: "Videoyu oynat", noVideoPlay: 'Tarayıcınız bu videoyu oynatamıyor. Bunun yerine <a href="{u}">indirin</a>.',
@@ -78,6 +78,8 @@
 
   var ICON_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>';
   var ICON_PAGE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z M12 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+  var ICON_DOWN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -146,26 +148,53 @@
     });
   }
 
-  function pdfFailed(target, s) {
-    target.innerHTML = '<p class="notice">' + t("pdfFailed", { u: esc(s.pdf) }) + "</p>";
+  function pdfFailed(target, url) {
+    target.innerHTML = '<p class="notice">' + t("pdfFailed", { u: esc(url) }) + "</p>";
   }
 
-  var readerMode = (function () { try { return localStorage.getItem("readerMode") || "book"; } catch (e) { return "book"; } })();
+  // ---------- PDF editions: two per language ----------
+  // English mode: English only, and English–Turkish side by side.
+  // Turkish mode: Turkish only, and Turkish–English side by side.
+  // The side-by-side English–Turkish file is s.pdf; the others sit next to it
+  // with _EN, _TR and _TR-EN added to the name (or are listed in s.pdfs).
+  var ED_IDS = { en: ["en", "en-tr"], tr: ["tr", "tr-en"] };
+  var ED_TAGS = { en: ["EN"], tr: ["TR"], "en-tr": ["EN", "TR"], "tr-en": ["TR", "EN"] };
+  function editionUrl(s, id) {
+    if (s.pdfs && s.pdfs[id]) return s.pdfs[id];
+    if (id === "en-tr") return s.pdf;
+    return s.pdf.replace(/\.pdf$/i, "_" + id.toUpperCase() + ".pdf");
+  }
+  function editions(s) {
+    return ED_IDS[lang].map(function (id) {
+      return { id: id, url: editionUrl(s, id), label: t("ed_" + id), note: t("ed_" + id + "_note"), tags: ED_TAGS[id] };
+    });
+  }
+  function edTags(ed) {
+    return '<span class="ed-tags" aria-hidden="true">' + ed.tags.map(function (x, i) {
+      return (i ? '<span class="ed-tags__sep"></span>' : "") + '<span class="ed-tags__tag">' + x + "</span>";
+    }).join("") + "</span>";
+  }
+
   var readerCleanup = null;
 
-  function renderReader(sr, s, startPage) {
+  function renderReader(sr, s, edId, startPage) {
+    var eds = editions(s);
+    var ed = eds.filter(function (e) { return e.id === edId; })[0] || eds[0];
+    var base = link(sr, s) + "/read/" + ed.id;
+    if (edId !== ed.id && history.replaceState) history.replaceState(null, "", base + (parseInt(startPage, 10) > 1 ? "/" + startPage : ""));
     document.title = "PDF — " + sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     main.innerHTML = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title"), href: link(sr) },
         { text: sessionName(s), href: link(sr, s) }, { text: "PDF" }]) +
       '<header class="reader-head">' +
         '<div><h1>' + esc(L(s, "title")) + "</h1>" +
-        '<p class="reader-head__note" id="reader-note">' + esc(L(s, "pdfNote") || "") + "</p></div>" +
-        '<div class="actions">' +
-          '<div class="modes" role="group" aria-label="' + esc(t("howPages")) + '">' +
-            '<button type="button" data-mode="book" aria-pressed="' + (readerMode === "book") + '">' + esc(t("book")) + "</button>" +
-            '<button type="button" data-mode="scroll" aria-pressed="' + (readerMode === "scroll") + '">' + esc(t("allPages")) + "</button>" +
-          "</div>" +
-          '<a class="button" href="' + esc(s.pdf) + '" download>' + esc(t("download")) + "</a>" +
+        '<p class="reader-head__note" id="reader-note">' + esc(ed.note) + "</p></div>" +
+        '<div class="reader-head__tools">' +
+          '<nav class="ed-switch" aria-label="' + esc(t("chooseEdition")) + '">' +
+          eds.map(function (e) {
+            return '<a href="' + link(sr, s) + "/read/" + e.id + '"' + (e === ed ? ' aria-current="page"' : "") + ">" +
+              edTags(e) + "<span>" + esc(e.label) + "</span></a>";
+          }).join("") + "</nav>" +
+          '<a class="button" href="' + esc(ed.url) + '" download>' + ICON_DOWN + esc(t("download")) + "</a>" +
         "</div>" +
       "</header>" +
       '<div id="reader"><p class="notice">' + esc(t("loadingPdf")) + "</p></div>";
@@ -175,30 +204,17 @@
 
     function remember(page) {
       current = page;
-      var h = link(sr, s) + "/read" + (page > 1 ? "/" + page : "");
+      var h = base + (page > 1 ? "/" + page : "");
       if (history.replaceState) history.replaceState(null, "", h);
     }
 
-    function start(doc) {
-      if (readerCleanup) { readerCleanup(); readerCleanup = null; }
-      if (current > doc.numPages) current = doc.numPages;
-      readerCleanup = readerMode === "book" ? bookView(doc, reader, current, remember) : scrollView(doc, reader, current, remember);
-    }
-
-    loadPdf(s.pdf).then(function (doc) {
+    loadPdf(ed.url).then(function (doc) {
       if (!document.body.contains(reader)) return;
       var note = document.getElementById("reader-note");
-      if (note) note.textContent = (L(s, "pdfNote") ? L(s, "pdfNote") + ". " : "") + t("nPages", { n: doc.numPages });
-      start(doc);
-      Array.prototype.forEach.call(main.querySelectorAll(".modes button"), function (b) {
-        b.addEventListener("click", function () {
-          readerMode = b.getAttribute("data-mode");
-          try { localStorage.setItem("readerMode", readerMode); } catch (e) {}
-          Array.prototype.forEach.call(main.querySelectorAll(".modes button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-          start(doc);
-        });
-      });
-    }).catch(function () { pdfFailed(reader, s); });
+      if (note) note.textContent = ed.note + ". " + t("nPages", { n: doc.numPages });
+      if (current > doc.numPages) current = doc.numPages;
+      readerCleanup = scrollView(doc, reader, current, remember);
+    }).catch(function () { pdfFailed(reader, ed.url); });
   }
 
   // ----- all pages, one under another -----
@@ -235,262 +251,6 @@
       }
     });
     return function () { if (observer) observer.disconnect(); };
-  }
-
-  // ----- book: pages turn like a real book -----
-  function bookView(doc, reader, startPage, remember) {
-    var N = doc.numPages;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    reader.innerHTML =
-      '<div class="book-wrap" id="book-wrap">' +
-        '<div class="book" id="book" tabindex="0" aria-label="' + esc(t("bookLabel")) + '">' +
-          '<div class="book__stage" id="book-stage">' +
-            '<div class="book__slot book__slot--left" id="slot-left"></div>' +
-            '<div class="book__slot book__slot--right" id="slot-right"></div>' +
-          "</div>" +
-        "</div>" +
-        '<div class="book-controls">' +
-          '<button type="button" class="turn" id="turn-prev" aria-label="' + esc(t("prevPage")) + '">' +
-            '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-          '<div class="book-controls__middle"><span id="book-status" aria-live="polite"></span>' +
-            '<input type="range" id="book-range" min="1" max="' + N + '" value="1" aria-label="' + esc(t("goToPage")) + '"></div>' +
-          '<button type="button" class="turn" id="turn-next" aria-label="' + esc(t("nextPage")) + '">' +
-            '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-          '<button type="button" class="button button--small" id="book-full">' +
-            '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            "<span>" + esc(t("fullScreen")) + "</span></button>" +
-        "</div>" +
-      "</div>";
-
-    var wrap = document.getElementById("book-wrap");
-    var book = document.getElementById("book");
-    var stage = document.getElementById("book-stage");
-    var left = document.getElementById("slot-left");
-    var right = document.getElementById("slot-right");
-    var status = document.getElementById("book-status");
-    var range = document.getElementById("book-range");
-    var ratio = 792 / 612;
-    var spread = true;      // two pages side by side, or one page on small screens
-    var pageW = 400, pageH = 520;
-    var pos = startPage;    // the page shown (single) or the right-hand page of the spread
-    var busy = false;
-    var cache = {};         // page number -> promise of a drawn canvas
-    var order = [];
-
-    // which pages are visible for a given page number
-    function view(p) {
-      if (!spread) return { l: null, r: p, key: p };
-      if (p === 1) return { l: null, r: 1, key: 1 };
-      var l = p % 2 === 0 ? p : p - 1;
-      return { l: l, r: l + 1 <= N ? l + 1 : null, key: l };
-    }
-    function nextOf(v) {
-      if (!spread) return v.r < N ? view(v.r + 1) : null;
-      var p = v.r ? v.r + 1 : (v.l ? v.l + 2 : 2);
-      if (v.r === null) return null;
-      return p <= N ? view(p) : null;
-    }
-    function prevOf(v) {
-      if (!spread) return v.r > 1 ? view(v.r - 1) : null;
-      if (v.l === null) return null;
-      return v.l - 1 >= 1 ? view(v.l - 1) : null;
-    }
-
-    function size() {
-      var full = wrap.classList.contains("is-full");
-      var w = full ? wrap.clientWidth - 16 : wrap.clientWidth;
-      var room = window.innerHeight - (full ? 96 : 120);
-      spread = w >= 860;
-      if (spread) pageW = Math.min((w - 16) / 2, room / ratio);
-      else pageW = w;   // phones: full width; turn the phone sideways for bigger text
-      pageW = Math.floor(Math.max(200, pageW));
-      pageH = Math.floor(pageW * ratio);
-      stage.style.width = (spread ? pageW * 2 : pageW) + "px";
-      stage.style.height = pageH + "px";
-      book.classList.toggle("book--single", !spread);
-    }
-
-    function page(n) {
-      if (!n) return Promise.resolve(null);
-      if (!cache[n]) {
-        cache[n] = doc.getPage(n).then(function (pg) {
-          var base = pg.getViewport({ scale: 1 });
-          ratio = base.height / base.width;
-          var px = Math.min(Math.max(pageW, 500) * Math.min(window.devicePixelRatio || 1, 2) * 1.25, 2200);
-          var vp = pg.getViewport({ scale: px / base.width });
-          var c = document.createElement("canvas");
-          c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
-          return pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise.then(function () { return c; });
-        });
-        order.push(n);
-        while (order.length > 10) {
-          var old = order.shift();
-          if (Math.abs(old - pos) > 3) delete cache[old]; else order.push(old);
-          if (order.length > 14) break;
-        }
-      }
-      return cache[n];
-    }
-    function copy(c) {
-      var k = document.createElement("canvas");
-      k.width = c.width; k.height = c.height;
-      k.getContext("2d").drawImage(c, 0, 0);
-      return k;
-    }
-    function fill(slot, canvas, blank) {
-      slot.innerHTML = "";
-      slot.classList.toggle("is-empty", !canvas && !blank);
-      if (canvas) slot.appendChild(copy(canvas));
-    }
-    function label(v) {
-      status.textContent = v.l && v.r ? t("pagesOf", { a: v.l, b: v.r, n: N }) : t("pageOf", { p: v.r || v.l, n: N });
-      range.value = v.r || v.l;
-      document.getElementById("turn-prev").disabled = !prevOf(v);
-      document.getElementById("turn-next").disabled = !nextOf(v);
-    }
-    function preload(v) {
-      var n = nextOf(v), p = prevOf(v);
-      [n, p].forEach(function (x) { if (x) { page(x.l); page(x.r); } });
-    }
-    function show(v) {
-      return Promise.all([page(v.l), page(v.r)]).then(function (c) {
-        if (spread) fill(left, c[0]);
-        fill(right, c[1]);
-        pos = v.r || v.l;
-        label(v);
-        remember(pos);
-        preload(v);
-      });
-    }
-
-    function leaf(side, front, back) {
-      var el = document.createElement("div");
-      el.className = "leaf leaf--" + side;
-      el.innerHTML = '<div class="leaf__face leaf__face--front"></div><div class="leaf__face leaf__face--back"></div>';
-      if (front) el.firstChild.appendChild(copy(front));
-      if (back) el.lastChild.appendChild(copy(back));
-      stage.appendChild(el);
-      return el;
-    }
-    function animate(el, from, to) {
-      return new Promise(function (resolve) {
-        el.style.transform = "rotateY(" + from + "deg)";
-        el.getBoundingClientRect();
-        el.classList.add("is-turning");
-        el.style.transform = "rotateY(" + to + "deg)";
-        var done = false;
-        function end() { if (!done) { done = true; resolve(); } }
-        el.addEventListener("transitionend", end);
-        setTimeout(end, 1000);
-      });
-    }
-
-    function go(dir) {
-      if (busy) return;
-      var v = view(pos);
-      var to = dir > 0 ? nextOf(v) : prevOf(v);
-      if (!to) return;
-      busy = true;
-      Promise.all([page(v.l), page(v.r), page(to.l), page(to.r)]).then(function (c) {
-        var curL = c[0], curR = c[1], newL = c[2], newR = c[3];
-        if (reduce) return show(to);
-        var el;
-        if (spread && dir > 0) {
-          // the right page lifts and turns over to the left
-          fill(right, newR, true);
-          el = leaf("right", curR, newL);
-          return animate(el, 0, -180).then(function () { fill(left, newL); el.remove(); return show(to); });
-        }
-        if (spread && dir < 0) {
-          fill(left, newL, true);
-          el = leaf("left", curL, newR);
-          return animate(el, 0, 180).then(function () { fill(right, newR); el.remove(); return show(to); });
-        }
-        if (dir > 0) {
-          fill(right, newR);
-          el = leaf("single", curR, null);
-          return animate(el, 0, -180).then(function () { el.remove(); return show(to); });
-        }
-        el = leaf("single", newR, null);
-        return animate(el, -180, 0).then(function () { el.remove(); return show(to); });
-      }).then(function () { busy = false; }, function () { busy = false; });
-    }
-
-    function jump(p) {
-      if (busy) return;
-      p = Math.max(1, Math.min(N, p));
-      show(view(p));
-    }
-
-    // input: buttons, keys, clicks on the pages, swipes, the slider
-    document.getElementById("turn-prev").addEventListener("click", function () { go(-1); });
-    document.getElementById("turn-next").addEventListener("click", function () { go(1); });
-    range.addEventListener("change", function () { jump(+range.value); });
-    function onKey(e) {
-      if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown") { go(1); e.preventDefault(); }
-      if (e.key === "ArrowLeft" || e.key === "PageUp") { go(-1); e.preventDefault(); }
-      if (e.key === "Escape" && wrap.classList.contains("is-full") && !document.fullscreenElement) setFull(false);
-    }
-    document.addEventListener("keydown", onKey);
-    var downX = null, downY = null;
-    stage.addEventListener("pointerdown", function (e) { downX = e.clientX; downY = e.clientY; });
-    stage.addEventListener("pointerup", function (e) {
-      if (downX === null) return;
-      var dx = e.clientX - downX, dy = e.clientY - downY;
-      downX = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(dx < 0 ? 1 : -1); return; }
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
-        var r = stage.getBoundingClientRect();
-        go(e.clientX - r.left > r.width * (spread ? 0.5 : 0.35) ? 1 : -1);
-      }
-    });
-    var full = document.getElementById("book-full");
-    function setFull(on) {
-      wrap.classList.toggle("is-full", on);
-      document.documentElement.classList.toggle("reading-full", on);
-      full.querySelector("span").textContent = on ? t("close") : t("fullScreen");
-      full.setAttribute("aria-pressed", String(on));
-      if (on && wrap.requestFullscreen && document.fullscreenEnabled && !document.fullscreenElement) {
-        wrap.requestFullscreen().catch(function () {});
-      }
-      if (!on && document.fullscreenElement) document.exitFullscreen().catch(function () {});
-      relayout();
-      if (!on) wrap.scrollIntoView({ block: "start" });
-    }
-    full.addEventListener("click", function () { setFull(!wrap.classList.contains("is-full")); });
-    function relayout() {
-      var was = spread, oldW = pageW;
-      size();
-      if (was !== spread || Math.abs(pageW - oldW) > 120) { cache = {}; order = []; }
-      show(view(pos));
-    }
-    var resizeTimer = null;
-    function onResize() { clearTimeout(resizeTimer); resizeTimer = setTimeout(relayout, 200); }
-    window.addEventListener("resize", onResize);
-    function onFull() {
-      // leaving the browser's full screen (Esc, back button) also closes our full-screen view
-      if (!document.fullscreenElement && wrap.classList.contains("is-full")) setFull(false);
-      else relayout();
-    }
-    document.addEventListener("fullscreenchange", onFull);
-
-    doc.getPage(1).then(function (p) {
-      var b = p.getViewport({ scale: 1 });
-      ratio = b.height / b.width;
-      size();
-      return show(view(pos));
-    }).then(function () {
-      // on wide screens, bring the whole book into view
-      if (spread) wrap.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-    });
-
-    return function () {
-      document.documentElement.classList.remove("reading-full");
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("fullscreenchange", onFull);
-      window.removeEventListener("resize", onResize);
-    };
   }
 
   function crumbs(parts) {
@@ -675,11 +435,20 @@
       '<div class="details"><section><h2>' + esc(t("about")) + "</h2><p>" + esc(L(s, "summary")) + "</p>" + readings(s) +
       (L(sr, "sources") ? '<p class="sources">' + esc(L(sr, "sources")) + "</p>" : "") + "</section>";
     if (s.pdf) {
+      var eds = editions(s);
       html += '<section class="pdf-panel" aria-labelledby="pdf-title">' +
-        '<a class="pdf-panel__cover" href="' + link(sr, s) + '/read" aria-hidden="true" tabindex="-1"><div class="pdf-panel__thumb" id="pdf-thumb"></div></a>' +
-        '<div class="pdf-panel__text"><h2 id="pdf-title">' + esc(t("readPdf")) + "</h2><p>" + esc(L(s, "pdfNote") || "") + "</p>" +
-        '<div class="actions"><a class="button button--solid" href="' + link(sr, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" +
-        '<a class="button" href="' + esc(s.pdf) + '" download>' + esc(t("download")) + "</a></div></div></section>";
+        '<h2 id="pdf-title">' + esc(t("readPdf")) + "</h2>" +
+        '<ul class="editions">' + eds.map(function (e, i) {
+          return '<li class="edition">' +
+            '<a class="edition__cover" href="' + link(sr, s) + "/read/" + e.id + '" aria-hidden="true" tabindex="-1">' +
+              '<div class="pdf-panel__thumb" id="pdf-thumb-' + i + '"></div></a>' +
+            '<div class="edition__text">' + edTags(e) +
+              '<h3><a href="' + link(sr, s) + "/read/" + e.id + '">' + esc(e.label) + "</a></h3>" +
+              '<p>' + esc(e.note) + "</p>" +
+              '<div class="edition__actions"><a class="button button--solid button--small" href="' + link(sr, s) + "/read/" + e.id + '">' + ICON_PAGE + esc(t("read")) + "</a>" +
+              '<a class="button button--small" href="' + esc(e.url) + '" download>' + ICON_DOWN + esc(t("download")) + "</a></div>" +
+            "</div></li>";
+        }).join("") + "</ul></section>";
     }
     main.innerHTML = html + "</div>";
 
@@ -694,12 +463,12 @@
       if (frame) frame.focus();
     });
 
-    var thumb = document.getElementById("pdf-thumb");
-    if (thumb) {
-      loadPdf(s.pdf).then(function (doc) {
-        if (document.body.contains(thumb)) return drawPage(doc, 1, thumb, 700);
-      }).catch(function () { /* the buttons still work without the preview */ });
-    }
+    if (s.pdf) editions(s).forEach(function (e, i) {
+      var thumb = document.getElementById("pdf-thumb-" + i);
+      if (thumb) loadPdf(e.url).then(function (doc) {
+        if (document.body.contains(thumb)) return drawPage(doc, 1, thumb, 500);
+      }).catch(function () { /* the links still work without the preview */ });
+    });
 
     var buttons = main.querySelectorAll(".versions button");
     Array.prototype.forEach.call(buttons, function (b) {
@@ -728,7 +497,11 @@
       else {
         var s = sr.sessions.filter(function (x) { return String(x.number) === parts[1]; })[0];
         if (!s) notFound();
-        else if (parts[2] === "read" && s.pdf) renderReader(sr, s, parts[3]);
+        else if (parts[2] === "read" && s.pdf) {
+          // #/series/n/read[/edition][/page]; older links #/series/n/read/page still work
+          var edId = parts[3] && !/^\d+$/.test(parts[3]) ? parts[3] : null;
+          renderReader(sr, s, edId, edId ? parts[4] : parts[3]);
+        }
         else renderSession(sr, s);
       }
     }

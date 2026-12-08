@@ -1541,7 +1541,7 @@ window.SERIES = [
         pdf: "../pdfs/job/Job_Session1_The_Test_of_a_Blameless_Man.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:36", youtube: "", file: "videos/job/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:36", youtube: "OXLFyGXHsTs", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:58", file: "../assets/job/session1-bible.mp3" },
@@ -1567,7 +1567,7 @@ window.SERIES = [
         pdf: "../pdfs/job/Job_Session2_Affliction_and_Patience.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/job/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:58", youtube: "L41kJF_CUmk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:14", file: "../assets/job/session2-bible.mp3" },
@@ -1593,7 +1593,7 @@ window.SERIES = [
         pdf: "../pdfs/job/Job_Session3_The_Cry_and_the_Answer.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:43", youtube: "", file: "videos/job/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:43", youtube: "fE8BYcDWqps", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:30", file: "../assets/job/session3-bible.mp3" },
@@ -1619,7 +1619,7 @@ window.SERIES = [
         pdf: "../pdfs/job/Job_Session4_Restoration_and_the_Legacy_of_Patience.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:47", youtube: "", file: "videos/job/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:47", youtube: "JrkXgwBszSk", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:32", file: "../assets/job/session4-bible.mp3" },

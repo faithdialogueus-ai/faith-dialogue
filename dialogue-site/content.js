@@ -1508,6 +1508,155 @@ window.SERIES = [
   }
 
   ,{
+    id: "jacob",
+    title: "Jacob in the Bible and the Qur’an",
+    summary: "Jacob, son of Isaac and father of the twelve tribes, honored in both books: the twins and the birthright, the stairway at Bethel, Rachel and Leah, the night he became Israel, and his last testament to his sons, read session by session in the Bible and in the Qur’an. A prequel to our Joseph series.",
+    image: "../assets/jacob/series.jpg",
+    sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+      "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+      "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
+    tr: {
+      title: "Kitab-ı Mukaddes ve Kur’an’da Hz. Yakup",
+      summary: "İshak’ın oğlu, on iki kabilenin babası, iki kitabın da şerefle andığı Yakup: ikizler ve ilk oğulluk hakkı, Beytel’deki merdiven, Rahel ve Lea, İsrail adını aldığı gece ve oğullarına son vasiyeti, oturum oturum Kitab-ı Mukaddes’te ve Kur’an’da okunuyor. Hz. Yusuf serimizin öncesi.",
+      sources: "Kitab-ı Mukaddes: New International Version (NIV); Türkçesi Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
+        "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
+        "Kur’an: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English; Türkçesi Ali Ünal, Kur’ân-ı Kerîm ve Açıklamalı Meali."
+    },
+    sessions: [
+      {
+        number: 1,
+        title: "The Twins and the Birthright",
+        summary: "Isaac prays for Rebekah, and the Lord answers: “Two nations are in your womb … the older will serve the younger.” Jacob is born grasping Esau’s heel, and later buys his famished brother’s birthright for bread and lentil stew. The Qur’an announces Jacob before his birth, giving Sarah “the glad tidings of (the birth of) Isaac and, after Isaac, of (his son) Jacob,” and calls him an additional gift to Abraham, righteous and a leader.",
+        bible: ["Genesis 25:19–34"],
+        quran: ["Hud 11:71–72", "Al-Anbiya’ 21:72–73", "Al-‘Ankabut 29:27"],
+        tr: {
+          title: "İkizler ve İlk Oğulluk Hakkı",
+          summary: "İshak Rebeka için yakarır ve RAB yanıtlar: “Rahminde iki ulus var … Büyüğü küçüğüne hizmet edecek.” Yakup Esav’ın topuğunu tutarak doğar; sonra aç kalan ağabeyinin ilk oğulluk hakkını ekmek ve mercimek çorbası karşılığında alır. Kur’an Yakup’u doğmadan müjdeler: “Biz de O’nu İshak’la ve İshak’ın peşinden Yakup’la müjdeledik.” Onu İbrahim’e fazladan bir ihsan, salih bir kul ve önder olarak anar.",
+          bible: ["Yaratılış 25:19–34"],
+          quran: ["Hûd 11:71–72", "Enbiyâ 21:72–73", "Ankebût 29:27"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jacob/session1-card.jpg",
+        poster: "../assets/jacob/session1-poster.jpg",
+        pdf: "../pdfs/jacob/Jacob_Session1_The_Twins_and_the_Birthright.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:46", youtube: "", file: "videos/jacob/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:28", file: "../assets/jacob/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:42", file: "../assets/jacob/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/jacob/session1-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 2,
+        title: "The Blessing and the Stairway at Bethel",
+        summary: "Disguised as Esau, Jacob receives his blind father’s blessing, and Esau cries, “Bless me—me too, my father!” Fleeing to Haran, Jacob sleeps with a stone for a pillow and dreams of “a stairway resting on the earth, with its top reaching to heaven.” The Qur’an does not tell these scenes, but remembers Abraham, Isaac and Jacob as servants “endowed with power … and insight,” always mindful of the Hereafter, chosen and truly good.",
+        bible: ["Genesis 27:18–38, 41–43", "Genesis 28:10–22"],
+        quran: ["Sad 38:45–47", "Maryam 19:49–50"],
+        tr: {
+          title: "Kutsama ve Beytel’deki Merdiven",
+          summary: "Esav kılığına giren Yakup kör babasının kutsamasını alır; Esav “Beni de kutsa, baba, beni de!” diye haykırır. Harran’a kaçan Yakup başının altında bir taşla uyur ve düşünde “yeryüzüne bir merdiven dikildiğini, başının göklere eriştiğini” görür. Kur’an bu sahneleri anlatmaz, ama İbrahim, İshak ve Yakup’u “güçlü ve basiret sahibi”, Âhiret’i hep gözeten, seçkin ve en hayırlı kullar olarak anar.",
+          bible: ["Yaratılış 27:18–38, 41–43", "Yaratılış 28:10–22"],
+          quran: ["Sâd 38:45–47", "Meryem 19:49–50"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jacob/session2-card.jpg",
+        poster: "../assets/jacob/session2-poster.jpg",
+        pdf: "../pdfs/jacob/Jacob_Session2_The_Blessing_and_the_Stairway_at_Bethel.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:49", youtube: "", file: "videos/jacob/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:11", file: "../assets/jacob/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:16", file: "../assets/jacob/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:59", file: "../assets/jacob/session2-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 3,
+        title: "Laban, Rachel and Leah",
+        summary: "At a well in Haran Jacob meets Rachel, rolls away the stone and waters her flock, then serves Laban seven years for her, “but they seemed like only a few days to him because of his love for her.” On the wedding night Laban gives him Leah instead. The Qur’an tells a strikingly similar scene about Moses at the wells of Midian, who waters two women’s flock and serves their father eight or ten years; it also forbids marrying two sisters together, “except what has happened … in the past.”",
+        bible: ["Genesis 29:1–30", "Genesis 30:22–24"],
+        quran: ["Al-Qasas 28:22–28", "An-Nisa’ 4:23"],
+        tr: {
+          title: "Lavan, Rahel ve Lea",
+          summary: "Harran’da bir kuyunun başında Yakup Rahel’le karşılaşır, taşı yuvarlayıp sürüsünü sular, sonra onun için Lavan’a yedi yıl hizmet eder: “Rahel’i sevdiği için, yedi yıl ona birkaç gün gibi geldi.” Düğün gecesi Lavan ona Lea’yı verir. Kur’an, Medyen kuyularında iki kadının sürüsünü sulayan ve babalarına sekiz ya da on yıl hizmet eden Musa hakkında çarpıcı biçimde benzer bir sahne anlatır; iki kız kardeşle birlikte evlenmeyi de yasaklar: “Ancak daha önce geçen geçmiştir.”",
+          bible: ["Yaratılış 29:1–30", "Yaratılış 30:22–24"],
+          quran: ["Kasas 28:22–28", "Nisâ 4:23"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jacob/session3-card.jpg",
+        poster: "../assets/jacob/session3-poster.jpg",
+        pdf: "../pdfs/jacob/Jacob_Session3_Laban_Rachel_and_Leah.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:51", youtube: "", file: "videos/jacob/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:36", file: "../assets/jacob/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:11", file: "../assets/jacob/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:19", file: "../assets/jacob/session3-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 4,
+        title: "Peniel: Jacob Becomes Israel",
+        summary: "Returning home in fear of Esau, Jacob prays, “I am unworthy of all the kindness and faithfulness you have shown your servant.” Alone by the Jabbok, he wrestles a man till daybreak: “I will not let you go unless you bless me.” He is renamed Israel, and the next morning Esau runs to embrace him. The Qur’an also calls Jacob “Israel” and his descendants “the Children of Israel,” and mentions a food that “Israel … forbade for himself before the Torah was sent down.”",
+        bible: ["Genesis 32:6–12", "Genesis 32:22–32", "Genesis 33:1–11"],
+        quran: ["Al ‘Imran 3:93", "Maryam 19:58"],
+        tr: {
+          title: "Peniel: Yakup İsrail Oluyor",
+          summary: "Esav’dan korkarak evine dönen Yakup dua eder: “Bana gösterdiğin bunca iyiliğe, güvene layık değilim.” Yabbuk kıyısında yalnız kalınca gün ağarıncaya kadar bir adamla güreşir: “Beni kutsamadıkça seni bırakmam.” Adı İsrail olur; ertesi sabah Esav koşup ona sarılır. Kur’an da Yakup’u “İsrail”, soyunu da “İsrail Oğulları” diye anar ve “Tevrat indirilmeden önce İsrail’in (Yakub’un) kendi nefsine haram kıldığı” bir yiyecekten söz eder.",
+          bible: ["Yaratılış 32:6–12", "Yaratılış 32:22–32", "Yaratılış 33:1–11"],
+          quran: ["Âl-i İmrân 3:93", "Meryem 19:58"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jacob/session4-card.jpg",
+        poster: "../assets/jacob/session4-poster.jpg",
+        pdf: "../pdfs/jacob/Jacob_Session4_Peniel_Jacob_Becomes_Israel.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:37", youtube: "", file: "videos/jacob/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:31", file: "../assets/jacob/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:15", file: "../assets/jacob/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:40", file: "../assets/jacob/session4-compare.mp3" }
+        ]
+      }
+      ,{
+        number: 5,
+        title: "The Last Testament",
+        summary: "In Egypt, near death, Jacob makes Joseph swear to bury him with his fathers, blesses Joseph’s sons in the name of “the God who has been my shepherd all my life,” gathers the twelve tribes and is “gathered to his people.” In the Qur’an his last words are a question to his sons: “What will you worship after me?” They answer: “your God and the God of your fathers, Abraham, Ishmael, and Isaac, One God.”",
+        bible: ["Genesis 47:28–31", "Genesis 48:1–4, 15–16, 21", "Genesis 49:1–2, 28–33; 50:1"],
+        quran: ["Al-Baqarah 2:132–134", "Al-Baqarah 2:136, 140"],
+        tr: {
+          title: "Son Vasiyet",
+          summary: "Mısır’da, ölüm döşeğinde Yakup Yusuf’a kendisini atalarının yanına gömeceğine dair ant içirir, Yusuf’un oğullarını “Bugüne dek yaşamım boyunca bana çobanlık eden Tanrı” adına kutsar, on iki oymağı toplar ve son soluğunu vererek “halkına kavuştu.” Kur’an’da son sözleri oğullarına bir sorudur: “Benden sonra neye ibadet edeceksiniz?” Onlar da şöyle cevap verir: “Senin İlâhın ve ataların İbrahim, İsmail ve İshak’ın İlâhı’na, o tek İlâh’a ibadet ederiz.”",
+          bible: ["Yaratılış 47:28–31", "Yaratılış 48:1–4, 15–16, 21", "Yaratılış 49:1–2, 28–33; 50:1"],
+          quran: ["Bakara 2:132–134", "Bakara 2:136, 140"],
+          pdfNote: "İngilizce ve Türkçe, yan yana"
+        },
+        image: "../assets/jacob/session5-card.jpg",
+        poster: "../assets/jacob/session5-poster.jpg",
+        pdf: "../pdfs/jacob/Jacob_Session5_The_Last_Testament.pdf",
+        pdfNote: "English and Turkish, side by side",
+        videos: [
+          { label: "Narrated story", length: "2:36", youtube: "", file: "videos/jacob/session5-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+        ],
+        audio: [
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:34", file: "../assets/jacob/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:32", file: "../assets/jacob/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/jacob/session5-compare.mp3" }
+        ]
+      }
+    ]
+  }
+
+  ,{
     id: "elijah-elisha",
     title: "Elijah and Elisha in the Bible and the Qur’an",
     summary: "Elijah, the prophet of Mount Carmel, and Elisha, who received his cloak, honored in both books: the drought and the widow, the fire on Carmel, the gentle whisper and the chariot of fire, and the legacy Elisha carried on, read session by session in the Bible and in the Qur’an.",
@@ -1645,7 +1794,7 @@ window.SERIES = [
 /* Series are listed in historical order (Adam → Solomon). When you add a new series,
    put its id in the right place in this list; ids not listed go to the end. */
 (function () {
-  var order = ["adam", "noah", "abraham", "joseph", "moses", "david", "solomon", "elijah-elisha", "jonah", "zechariah-john", "jesus"];
+  var order = ["adam", "noah", "abraham", "jacob", "joseph", "moses", "david", "solomon", "elijah-elisha", "jonah", "zechariah-john", "jesus"];
   function rank(s) { var i = order.indexOf(s.id); return i < 0 ? order.length : i; }
   window.SERIES.sort(function (a, b) { return rank(a) - rank(b); });
 })();

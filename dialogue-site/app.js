@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var SITE = window.SITE || { name: "Dialogue", tagline: "" };
+  var SITE = window.SITE || { name: "Faith Dialogue", tagline: "" };
   var SERIES = (window.SERIES || []).map(function (s) {
     var copy = Object.assign({}, s);
     copy.sessions = (s.sessions || []).slice().sort(function (a, b) { return a.number - b.number; });
@@ -738,7 +738,6 @@
   // the parts of the page outside <main>, and the language switch
   function chrome() {
     document.documentElement.lang = lang;
-    document.getElementById("site-name").textContent = L(SITE, "name");
     document.getElementById("site-tagline").textContent = L(SITE, "tagline") || "";
     document.getElementById("footer-text").textContent = L(SITE, "name") + t("footer");
     var skip = document.querySelector(".skip");

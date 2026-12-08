@@ -1813,7 +1813,7 @@ window.SERIES = [
         pdf: "../pdfs/elijah-elisha/ElijahElisha_Session1_The_Drought_and_the_Widow.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:21", youtube: "", file: "videos/elijah-elisha/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:21", youtube: "giJgxR1Y6Ds", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:51", file: "../assets/elijah-elisha/session1-bible.mp3" },
@@ -1839,7 +1839,7 @@ window.SERIES = [
         pdf: "../pdfs/elijah-elisha/ElijahElisha_Session2_Fire_on_Mount_Carmel.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/elijah-elisha/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:58", youtube: "03q9cXtIbGo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:50", file: "../assets/elijah-elisha/session2-bible.mp3" },
@@ -1865,7 +1865,7 @@ window.SERIES = [
         pdf: "../pdfs/elijah-elisha/ElijahElisha_Session3_The_Gentle_Whisper_and_the_Chariot_of_Fire.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:11", youtube: "", file: "videos/elijah-elisha/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:11", youtube: "vYdWt3W-el4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:26", file: "../assets/elijah-elisha/session3-bible.mp3" },
@@ -1891,7 +1891,7 @@ window.SERIES = [
         pdf: "../pdfs/elijah-elisha/ElijahElisha_Session4_Elisha_and_the_Legacy_of_Elijah.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:55", youtube: "", file: "videos/elijah-elisha/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:55", youtube: "BrnWLqO5EME", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:03", file: "../assets/elijah-elisha/session4-bible.mp3" },

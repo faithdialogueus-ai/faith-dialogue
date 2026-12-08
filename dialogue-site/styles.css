@@ -81,8 +81,10 @@ a { color: inherit; }
 
 /* the one orchestrated moment: the two circles draw, then the shared middle lights */
 .mark__ring { stroke-dasharray: 704; stroke-dashoffset: 704; animation: draw 1.4s ease-out forwards; }
-.mark__ring--q { animation-delay: .35s; }
-.mark__lens { opacity: 0; animation: glow 1.2s ease-out 1.5s forwards; }
+.mark__ring--q { animation-delay: 0s; }
+/* mirror the left circle so it draws from its left edge while the right one draws from its right edge */
+.mark__ring--b { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+.mark__lens { opacity: 0; animation: glow 1.2s ease-out 1.3s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes glow { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
@@ -544,14 +546,13 @@ html.reading-full, html.reading-full body { overflow: hidden; }
 /* Only one arrow per card: drop the extra badges on pictures and the PDF cover */
 .latest__img::after, .session__image::after, .pdf-panel__cover::after { content: none; }
 
-/* ---------- "Faith Dialogue" title: white letters with a gold outline (Dec 8 2026) ---------- */
+/* ---------- "Faith Dialogue" title: white letters with a matte gold outline (Dec 8 2026) ---------- */
 .site-name { font-weight: 500; letter-spacing: .025em; }
 body.inner .site-name { margin-right: 1rem; }
 .site-name__faith, .site-name__word {
   color: #fffdf7;
-  -webkit-text-stroke: .05em var(--gilt);
+  -webkit-text-stroke: .05em #c9a65f; /* matte gold, no glow */
   paint-order: stroke fill;
-  text-shadow: 0 0 18px rgba(214, 174, 91, .25);
 }
 @media (max-width: 560px) {
   body:not(.inner) .site-name { font-size: 2.3rem; }

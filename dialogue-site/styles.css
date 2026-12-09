@@ -926,3 +926,26 @@ body.textmode main { max-width: none; padding: 0; }
 .tr-head .tr-tools { padding: .5rem .9rem .6rem; }
 .tr-head .tr-seg { flex: 1; border-radius: 99px; padding: 3px; gap: 3px; }
 .tr-head .tr-seg button { flex: 1; border: 0 !important; border-radius: 99px; padding: .45rem 0; font-size: .92rem; }
+
+/* Reading view bottom player v2: bigger follow switch, speed chips always visible */
+.tr-view { padding-bottom: 11rem; }
+.tr-player { border-radius: 20px; background: linear-gradient(180deg, #27304d, #1e2640); }
+.tr-prog { height: 7px; }
+.tr-prow { gap: .5rem; padding: .65rem .8rem .35rem; }
+.tr-play { width: 3.4rem; height: 3.4rem; box-shadow: 0 4px 14px rgba(214, 174, 91, .3); }
+.tr-play svg { width: 1.6rem; height: 1.6rem; }
+.tr-ic { width: 2.5rem; height: 2.5rem; color: #f5ecd9; }
+.tr-ic svg { width: 1.3rem; height: 1.3rem; }
+.tr-pinfo { margin-left: .4rem; }
+.tr-pinfo b { font-size: 1.08rem; }
+.tr-pinfo span { font-size: .85rem; }
+.tr-prow2 { display: flex; align-items: center; gap: .6rem; padding: .45rem .8rem .75rem; border-top: 1px solid rgba(214, 174, 91, .18); margin-top: .3rem; }
+.tr-follow { gap: .5rem; padding: .3rem .7rem .3rem .35rem; border-radius: 99px; border: 1px solid rgba(214, 174, 91, .35); font: 700 .95rem var(--sans); color: #f5ecd9; }
+.tr-sw { width: 2.9rem; height: 1.7rem; }
+.tr-sw::after { left: 3px; top: 3px; width: calc(1.7rem - 6px); height: calc(1.7rem - 6px); box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.tr-follow input:checked + .tr-sw::after { transform: translateX(1.2rem); }
+.tr-follow:has(input:checked) { border-color: var(--gilt); background: rgba(214, 174, 91, .12); }
+.tr-spds { flex: 1; min-width: 0; display: flex; border: 1px solid rgba(214, 174, 91, .35); border-radius: 99px; padding: 2px; gap: 1px; }
+.tr-spds button { flex: 1; min-width: 0; border: 0; background: none; color: #f5ecd9; font: 700 .78rem var(--sans); padding: .5rem 0; border-radius: 99px; cursor: pointer; white-space: nowrap; letter-spacing: -.01em; }
+.tr-spds button[aria-pressed="true"] { background: var(--gilt); color: #1a1408; }
+.tr-return { bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 8.4rem); }

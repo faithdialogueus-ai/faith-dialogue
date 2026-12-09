@@ -108,10 +108,12 @@
   }
   function actions(series, s) {
     var text = s.pdf && window.TextReader;
-    return '<div class="actions actions--two">' +
-      (hasVideo(s) ? '<a class="button button--solid" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
-      (text ? '<a class="button button--read" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("readListen")) + "</a>" :
+    var pod = window.Podcast && audioTracks(s).length;
+    return '<div class="actions actions--cards">' +
+      (hasVideo(s) ? '<a class="button button--solid actions__wide" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
+      (text ? '<a class="button button--read" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("startReading")) + "</a>" :
         (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "")) +
+      (pod ? '<a class="button button--read" href="' + link(series, s) + '/listen">' + ICON_PHONES + esc(t("justListen")) + "</a>" : "") +
       "</div>";
   }
 

@@ -27,7 +27,7 @@
       footer: " — videos and readings from our study sessions.",
       breadcrumb: "Breadcrumb", session: "Session", sessionN: "Session {n}", seriesSession: "{t}, session {n}",
       sessions: function (n) { return n + (n === 1 ? " session" : " sessions"); },
-      watch: "Watch the video", readPdf: "Read the PDF", download: "Download",
+      watch: "Start watching", readPdf: "Read the PDF", download: "Download",
       bible: "Bible", quran: "Qur’an",
       pdfFailed: 'The PDF could not be shown here. <a href="{u}" target="_blank" rel="noopener">Open the PDF</a> in a new tab instead.',
       loadingPdf: "Loading the PDF…", read: "Read", chooseEdition: "Choose a PDF",
@@ -42,14 +42,14 @@
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
       notFound: "This page does not exist. Choose a series from the home page.",
-      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Start listening", listenFrom: "Or listen, with the text following along:"
+      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Listen & read", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Start listening", listenFrom: "Or listen, with the text following along:"
     },
     tr: {
       skip: "İçeriğe geç", langGroup: "Dil",
       footer: " — çalışma oturumlarımızın videoları ve okumaları.",
       breadcrumb: "Konum", session: "Oturum", sessionN: "{n}. Oturum", seriesSession: "{t}, {n}. oturum",
       sessions: function (n) { return n + " oturum"; },
-      watch: "Videoyu izle", readPdf: "PDF’i oku", download: "İndir",
+      watch: "İzlemeye başla", readPdf: "PDF’i oku", download: "İndir",
       bible: "Kitab-ı Mukaddes", quran: "Kur’an",
       pdfFailed: 'PDF burada gösterilemedi. Bunun yerine <a href="{u}" target="_blank" rel="noopener">PDF’i yeni sekmede açın</a>.',
       loadingPdf: "PDF yükleniyor…", read: "Oku", chooseEdition: "Bir PDF seçin",
@@ -64,7 +64,7 @@
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
-      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", justListen: "Dinlemeye başla", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
+      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Dinle ve oku", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", justListen: "Dinlemeye başla", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
     }
   };
   // a piece of site text, with {name} filled in
@@ -106,11 +106,15 @@
     if (quran && quran.filter(Boolean).length) html += '<div class="quran"><dt>' + t("quran") + "</dt><dd>" + quran.map(esc).join("<br>") + "</dd></div>";
     return html + "</dl>";
   }
+  function watchBadge(s) {
+    return hasVideo(s) ? '<span class="vbadge"><span class="vbadge__dot">' + ICON_PLAY + "</span>" + esc(t("watch")) + "</span>" : "";
+  }
+
   function actions(series, s) {
     var text = s.pdf && window.TextReader;
     var pod = window.Podcast && audioTracks(s).length;
     return '<div class="actions actions--cards">' +
-      (hasVideo(s) ? '<a class="button button--solid actions__wide" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
+      (hasVideo(s) ? '<a class="button button--solid actions__wide" href="' + link(series, s) + '/watch">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
       (pod ? '<a class="button button--read" href="' + link(series, s) + '/listen">' + ICON_PHONES + esc(t("justListen")) + "</a>" : "") +
       (text ? '<a class="button button--read" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("startReading")) + "</a>" :
         (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "")) +
@@ -290,7 +294,7 @@
     if (latest) {
       var s = latest.s, sr = latest.series;
       html += '<section class="latest" aria-labelledby="latest-title">' +
-        (s.image ? '<a class="latest__img" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt=""></a>' : "<div></div>") +
+        (s.image ? '<a class="latest__img" href="' + link(sr, s) + (hasVideo(s) ? "/watch" : "") + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="">' + watchBadge(s) + "</a>" : "<div></div>") +
         "<div>" +
           '<p class="latest__kicker">' + esc(t("newest")) + "</p>" +
           '<h2 id="latest-title"><a href="' + link(sr, s) + '">' + esc(L(s, "title")) + "</a></h2>" +
@@ -324,7 +328,7 @@
       html += '<li class="session">' +
         '<div class="session__num" aria-hidden="true">' + esc(s.number) + "<span>" + esc(t("session")) + "</span></div>" +
         '<div class="session__body">' +
-          (s.image ? '<a class="session__image" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="" loading="lazy"></a>' : "<div></div>") +
+          (s.image ? '<a class="session__image" href="' + link(sr, s) + (hasVideo(s) ? "/watch" : "") + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="" loading="lazy">' + watchBadge(s) + "</a>" : "<div></div>") +
           "<div>" +
             '<h2 class="session__title"><a href="' + link(sr, s) + '">' + esc(sessionName(s)) + ": " + esc(L(s, "title")) + "</a></h2>" +
             '<p class="session__summary">' + esc(L(s, "summary")) + "</p>" +
@@ -346,7 +350,7 @@
       if (s.poster) {
         // show the session cover first; the YouTube player loads when it is clicked
         return '<div class="player__frame"><button type="button" class="player__cover" data-yt="' + esc(v.youtube) + '" data-title="' + esc(L(v, "label")) + '" aria-label="' + esc(t("play")) + '">' +
-          '<img src="' + esc(s.poster) + '" alt=""><span class="player__play">' + ICON_PLAY + "</span></button></div>";
+          '<img src="' + esc(s.poster) + '" alt=""><span class="vbadge vbadge--big"><span class="vbadge__dot">' + ICON_PLAY + "</span>" + esc(t("watch")) + "</span></button></div>";
       }
       return youtubeFrame(v.youtube, L(v, "label"), false);
     }
@@ -435,8 +439,9 @@
     }).filter(Boolean);
     return '<section class="rl" aria-labelledby="rl-title">' +
       '<div class="rl__head"><span class="rl__icon">' + ICON_BOOK + '</span><div><h2 id="rl-title">' + esc(t("readListen")) + "</h2><p>" + esc(t("readTextNote")) + "</p></div></div>" +
-      '<a class="rl__main" href="' + base + '">' + ICON_BOOK + "<span>" + esc(t("startReading")) + "</span></a>" +
+      '<div class="rl__go">' +
       (tracks.length && window.Podcast ? '<a class="rl__pod" href="' + link(sr, s) + '/listen">' + ICON_PHONES + "<span>" + esc(t("justListen")) + "</span></a>" : "") +
+      '<a class="rl__pod" href="' + base + '">' + ICON_BOOK + "<span>" + esc(t("startReading")) + "</span></a></div>" +
       (tracks.length ? '<p class="rl__label">' + esc(t("listenFrom")) + "</p>" + '<div class="rl__tracks">' + tracks.map(function (x) {
         return '<a class="rl__track rl__track--' + x.k + '" href="' + base + "/" + x.k + '"><span class="rl__play">' + ICON_PLAY + "</span>" +
           '<span class="rl__tname">' + esc(L(x.a, "label")) + "</span>" + (x.a.length ? '<span class="rl__len">' + esc(x.a.length) + "</span>" : "") + "</a>";
@@ -554,7 +559,15 @@
           var edId = parts[3] && !/^\d+$/.test(parts[3]) ? parts[3] : null;
           renderReader(sr, s, edId, edId ? parts[4] : parts[3]);
         }
-        else renderSession(sr, s);
+        else {
+          renderSession(sr, s);
+          if (parts[2] === "watch") {
+            var cv = document.querySelector(".player__cover");
+            var pl = document.getElementById("player-slot");
+            if (cv) cv.click();
+            else { var vd = pl && pl.querySelector("video"); if (vd) { var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+          }
+        }
       }
     }
     if (location.hash && !keepPlace) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }

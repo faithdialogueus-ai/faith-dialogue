@@ -872,3 +872,21 @@ body.textmode main { max-width: none; padding: 0; }
 @keyframes pc-eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
 .pc-link { margin-top: 1rem; align-self: flex-start; color: var(--gilt); }
 @media (prefers-reduced-motion: reduce) { .pc.playing .pc-p.on .pc-eq i { animation: none; height: 70%; } }
+
+/* Consistency pass: watch badge on video pictures, listen-first pair, podcast back link */
+.latest__img, .session__image { position: relative; }
+.vbadge { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .55rem;
+  padding: .35rem 1rem .35rem .35rem; border-radius: 999px; background: rgba(14, 19, 33, .82); border: 1px solid var(--gilt);
+  color: var(--papyrus); font: 700 .95rem var(--sans); white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+  transition: background .2s, transform .2s var(--ease); pointer-events: none; }
+.vbadge__dot { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--gilt); color: #1a1408; }
+.vbadge__dot svg { width: 1rem; height: 1rem; margin-left: 2px; }
+.vbadge--big { top: auto; bottom: 1.4rem; font-size: 1.1rem; padding-right: 1.3rem; }
+.vbadge--big .vbadge__dot { width: 2.8rem; height: 2.8rem; }
+.vbadge--big .vbadge__dot svg { width: 1.3rem; height: 1.3rem; }
+.latest__img:hover .vbadge, .session__image:hover .vbadge, .player__cover:hover .vbadge { background: rgba(214, 174, 91, .95); color: #1a1408; transform: translateX(-50%) scale(1.04); }
+.latest__img:hover .vbadge__dot, .session__image:hover .vbadge__dot, .player__cover:hover .vbadge__dot { background: #1a1408; color: var(--gilt); }
+.rl__go { display: grid; gap: .65rem; margin-top: 1.1rem; }
+.rl__go .rl__pod { margin-top: 0; }
+.pc-backlink { display: inline-flex; align-items: center; gap: .35rem; color: var(--gilt); font: 700 .95rem var(--sans); text-decoration: none; padding: .4rem 0; }
+.pc-backlink svg { width: 1.2rem; height: 1.2rem; }

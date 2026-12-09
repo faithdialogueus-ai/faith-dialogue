@@ -106,15 +106,11 @@
     if (quran && quran.filter(Boolean).length) html += '<div class="quran"><dt>' + t("quran") + "</dt><dd>" + quran.map(esc).join("<br>") + "</dd></div>";
     return html + "</dl>";
   }
-  function watchBadge(s) {
-    return hasVideo(s) ? '<span class="vbadge"><span class="vbadge__dot">' + ICON_PLAY + "</span>" + esc(t("watch")) + "</span>" : "";
-  }
-
   function actions(series, s) {
     var text = s.pdf && window.TextReader;
     var pod = window.Podcast && audioTracks(s).length;
     return '<div class="actions actions--cards">' +
-      (hasVideo(s) ? '<a class="button button--solid actions__wide" href="' + link(series, s) + '/watch">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
+      (hasVideo(s) ? '<a class="button button--solid actions__wide" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
       (pod ? '<a class="button button--read" href="' + link(series, s) + '/listen">' + ICON_PHONES + esc(t("justListen")) + "</a>" : "") +
       (text ? '<a class="button button--read" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("startReading")) + "</a>" :
         (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "")) +
@@ -294,7 +290,7 @@
     if (latest) {
       var s = latest.s, sr = latest.series;
       html += '<section class="latest" aria-labelledby="latest-title">' +
-        (s.image ? '<a class="latest__img" href="' + link(sr, s) + (hasVideo(s) ? "/watch" : "") + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="">' + watchBadge(s) + "</a>" : "<div></div>") +
+        (s.image ? '<a class="latest__img" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt=""></a>' : "<div></div>") +
         "<div>" +
           '<p class="latest__kicker">' + esc(t("newest")) + "</p>" +
           '<h2 id="latest-title"><a href="' + link(sr, s) + '">' + esc(L(s, "title")) + "</a></h2>" +
@@ -328,7 +324,7 @@
       html += '<li class="session">' +
         '<div class="session__num" aria-hidden="true">' + esc(s.number) + "<span>" + esc(t("session")) + "</span></div>" +
         '<div class="session__body">' +
-          (s.image ? '<a class="session__image" href="' + link(sr, s) + (hasVideo(s) ? "/watch" : "") + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="" loading="lazy">' + watchBadge(s) + "</a>" : "<div></div>") +
+          (s.image ? '<a class="session__image" href="' + link(sr, s) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(s.image) + '" alt="" loading="lazy"></a>' : "<div></div>") +
           "<div>" +
             '<h2 class="session__title"><a href="' + link(sr, s) + '">' + esc(sessionName(s)) + ": " + esc(L(s, "title")) + "</a></h2>" +
             '<p class="session__summary">' + esc(L(s, "summary")) + "</p>" +

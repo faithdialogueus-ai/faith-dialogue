@@ -11,7 +11,7 @@
 
   var TX = {
     en: {
-      back: "Back to the session", parts: "Parts", b: "Bible", q: "Qur’an", c: "Side by side", s: "Questions",
+      back: "Back to the session", backShort: "Session", display: "Display", textSize: "Text size", page: "Page", dark: "Dark", light: "Light", lang: "Language", parts: "Parts", b: "Bible", q: "Qur’an", c: "Side by side", s: "Questions",
       only1: "English", both: "Both", only2: "Türkçe", follow: "Follow the reader", followShort: "Follow", smaller: "Smaller text", bigger: "Bigger text",
       theme: "Light or dark page", loading: "Loading the text…", failed: "The text could not be loaded.",
       play: "Play", pause: "Pause", prev: "Previous verse", next: "Next verse", speed: "Speed",
@@ -20,7 +20,7 @@
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
     tr: {
-      back: "Oturuma dön", parts: "Bölümler", b: "Kitab-ı Mukaddes", q: "Kur’an", c: "Karşılaştırma", s: "Sorular",
+      back: "Oturuma dön", backShort: "Oturum", display: "Görünüm", textSize: "Yazı boyutu", page: "Sayfa", dark: "Koyu", light: "Açık", lang: "Dil", parts: "Bölümler", b: "Kitab-ı Mukaddes", q: "Kur’an", c: "Karşılaştırma", s: "Sorular",
       only1: "Türkçe", both: "İki dil", only2: "English", follow: "Okuyucuyu takip et", followShort: "Takip", smaller: "Yazıyı küçült", bigger: "Yazıyı büyüt",
       theme: "Açık ya da koyu sayfa", loading: "Metin yükleniyor…", failed: "Metin yüklenemedi.",
       play: "Oynat", pause: "Duraklat", prev: "Önceki ayet", next: "Sonraki ayet", speed: "Hız",
@@ -87,20 +87,24 @@
       '<div class="tr-view" data-show="' + show + '"' + (light ? ' data-theme="light"' : "") + ' style="--tsize:' + size + 'px">' +
         '<div class="tr-head">' +
         '<header class="tr-top">' +
-          '<a class="tr-back" href="' + esc(ctx.backHref) + '" aria-label="' + esc(T.back) + '">' + ICON.back + "</a>" +
+          '<a class="tr-backpill" href="' + esc(ctx.backHref) + '" aria-label="' + esc(T.back) + '">' + ICON.back + "<span>" + esc(T.backShort) + "</span></a>" +
           '<div class="tr-title"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p></div>" +
-          '<button type="button" class="tr-iconbtn" data-act="theme" aria-label="' + esc(T.theme) + '">' + ICON.sun + "</button>" +
+          '<button type="button" class="tr-aa" data-act="menu" aria-expanded="false" aria-label="' + esc(T.display) + '">A<small>a</small></button>' +
+          '<div class="tr-pop" hidden>' +
+            '<p class="tr-pop__l">' + esc(T.textSize) + "</p>" +
+            '<div class="tr-pop__size"><button type="button" data-act="smaller" aria-label="' + esc(T.smaller) + '">A−</button>' +
+              '<span class="tr-pop__prev">Aa</span>' +
+              '<button type="button" data-act="bigger" aria-label="' + esc(T.bigger) + '">A+</button></div>' +
+            '<p class="tr-pop__l">' + esc(T.page) + "</p>" +
+            '<div class="tr-pop__seg"><button type="button" data-act="dark">' + esc(T.dark) + '</button><button type="button" data-act="light">' + ICON.sun + esc(T.light) + "</button></div>" +
+          "</div>" +
         "</header>" +
         '<nav class="tr-tabs" aria-label="' + esc(T.parts) + '"></nav>' +
         '<div class="tr-tools">' +
-          '<div class="tr-seg" role="group">' +
+          '<div class="tr-seg" role="group" aria-label="' + esc(T.lang) + '">' +
             '<button type="button" data-show="one">' + esc(T.only1) + "</button>" +
             '<button type="button" data-show="both">' + esc(T.both) + "</button>" +
             '<button type="button" data-show="other">' + esc(T.only2) + "</button>" +
-          "</div>" +
-          '<div class="tr-size" role="group">' +
-            '<button type="button" data-act="smaller" aria-label="' + esc(T.smaller) + '">A<span>−</span></button>' +
-            '<button type="button" data-act="bigger" aria-label="' + esc(T.bigger) + '">A<span>+</span></button>' +
           "</div>" +
         "</div>" +
         "</div>" +
@@ -132,6 +136,16 @@
     var retBtn = view.querySelector(".tr-return");
     var followBox = player.querySelector(".tr-follow input");
 
+    function markPop() {
+      var d = view.querySelector('.tr-pop [data-act="dark"]'), l = view.querySelector('.tr-pop [data-act="light"]');
+      if (d) { d.setAttribute("aria-pressed", String(!light)); l.setAttribute("aria-pressed", String(light)); }
+      var sm = view.querySelector('.tr-pop [data-act="smaller"]'), bg = view.querySelector('.tr-pop [data-act="bigger"]');
+      if (sm) { sm.disabled = size === SIZES[0]; bg.disabled = size === SIZES[SIZES.length - 1]; }
+    }
+    document.addEventListener("click", function (e) {
+      var pop = view.querySelector(".tr-pop");
+      if (pop && !pop.hidden && !e.target.closest(".tr-pop, .tr-aa")) { pop.hidden = true; view.querySelector(".tr-aa").setAttribute("aria-expanded", "false"); }
+    });
     function mark() {
       Array.prototype.forEach.call(view.querySelectorAll(".tr-seg button"), function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-show") === show));
@@ -386,12 +400,15 @@
       else if (act === "smaller" || act === "bigger") {
         var i = SIZES.indexOf(size) + (act === "bigger" ? 1 : -1);
         size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))];
-        store("textSize", String(size)); view.style.setProperty("--tsize", size + "px");
+        store("textSize", String(size)); view.style.setProperty("--tsize", size + "px"); markPop();
       } else if (act === "hint") {
         hideHint();
-      } else if (act === "theme") {
-        light = !light; store("textTheme", light ? "light" : "dark");
+      } else if (act === "menu") {
+        var pop = view.querySelector(".tr-pop"); pop.hidden = !pop.hidden; b.setAttribute("aria-expanded", String(!pop.hidden)); markPop();
+      } else if (act === "theme" || act === "dark" || act === "light") {
+        light = act === "theme" ? !light : act === "light"; store("textTheme", light ? "light" : "dark");
         if (light) view.setAttribute("data-theme", "light"); else view.removeAttribute("data-theme");
+        markPop();
       } else if (act === "play") {
         if (!audio.paused) { audio.pause(); return; }
         if (current < 0 || audio.currentTime === 0) {

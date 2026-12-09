@@ -118,13 +118,17 @@
           '<div class="tr-prog"><i></i></div>' +
           '<div class="tr-pinfo"><b></b><span></span></div>' +
           '<div class="tr-prow tr-prow--one">' +
+            '<div class="tr-ctl">' +
             '<button type="button" class="tr-ic" data-act="prev" aria-label="' + esc(T.prev) + '">' + ICON.prev + "</button>" +
             '<button type="button" class="tr-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
             '<button type="button" class="tr-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
-            '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.followShort) + "</span></label>" +
+            "</div>" +
+            '<div class="tr-side">' +
+            '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.follow) + "</span></label>" +
             '<div class="tr-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
               return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";
             }).join("") + "</div>" +
+            "</div>" +
           "</div>" +
         "</div>" +
         '<audio preload="none"></audio>' +

@@ -85,6 +85,7 @@
     document.body.classList.add("textmode");
     ctx.main.innerHTML =
       '<div class="tr-view" data-show="' + show + '"' + (light ? ' data-theme="light"' : "") + ' style="--tsize:' + size + 'px">' +
+        '<div class="tr-head">' +
         '<header class="tr-top">' +
           '<a class="tr-back" href="' + esc(ctx.backHref) + '" aria-label="' + esc(T.back) + '">' + ICON.back + "</a>" +
           '<div class="tr-title"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p></div>" +
@@ -101,6 +102,7 @@
             '<button type="button" data-act="smaller" aria-label="' + esc(T.smaller) + '">A<span>−</span></button>' +
             '<button type="button" data-act="bigger" aria-label="' + esc(T.bigger) + '">A<span>+</span></button>' +
           "</div>" +
+        "</div>" +
         "</div>" +
         '<div class="tr-body" lang="' + lang + '"><p class="tr-loading">' + esc(T.loading) + "</p></div>" +
         '<button type="button" class="tr-return" hidden>' + ICON.down + esc(T.backTo) + "</button>" +
@@ -240,8 +242,8 @@
       if (el) { userScrolled(); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offsetTop() + 2, behavior: "smooth" }); }
     });
     function offsetTop() {
-      var top = view.querySelector(".tr-top"), tb = tabs;
-      return (top ? top.offsetHeight : 0) + (tb ? tb.offsetHeight : 0) + 8;
+      var head = view.querySelector(".tr-head");
+      return (head ? head.offsetHeight : 0) + 8;
     }
 
     // ---------- audio + highlight ----------

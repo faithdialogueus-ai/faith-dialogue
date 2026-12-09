@@ -11,7 +11,7 @@
 
   var TX = {
     en: {
-      back: "Back to the session", backShort: "Session", display: "Display", textSize: "Text size", page: "Page", dark: "Dark", light: "Light", lang: "Language", parts: "Parts", b: "Bible", q: "Qur’an", c: "Side by side", s: "Questions",
+      back: "Back to the session", backShort: "Session", full: "Full screen", fullExit: "Exit full screen", display: "Display", textSize: "Text size", page: "Page", dark: "Dark", light: "Light", lang: "Language", parts: "Parts", b: "Bible", q: "Qur’an", c: "Side by side", s: "Questions",
       only1: "English", both: "Both", only2: "Türkçe", follow: "Follow the reader", followShort: "Follow", smaller: "Smaller text", bigger: "Bigger text",
       theme: "Light or dark page", loading: "Loading the text…", failed: "The text could not be loaded.",
       play: "Play", pause: "Pause", prev: "Previous verse", next: "Next verse", speed: "Speed",
@@ -20,7 +20,7 @@
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
     tr: {
-      back: "Oturuma dön", backShort: "Oturum", display: "Görünüm", textSize: "Yazı boyutu", page: "Sayfa", dark: "Koyu", light: "Açık", lang: "Dil", parts: "Bölümler", b: "Kitab-ı Mukaddes", q: "Kur’an", c: "Karşılaştırma", s: "Sorular",
+      back: "Oturuma dön", backShort: "Oturum", full: "Tam ekran", fullExit: "Tam ekrandan çık", display: "Görünüm", textSize: "Yazı boyutu", page: "Sayfa", dark: "Koyu", light: "Açık", lang: "Dil", parts: "Bölümler", b: "Kitab-ı Mukaddes", q: "Kur’an", c: "Karşılaştırma", s: "Sorular",
       only1: "Türkçe", both: "İki dil", only2: "English", follow: "Okuyucuyu takip et", followShort: "Takip", smaller: "Yazıyı küçült", bigger: "Yazıyı büyüt",
       theme: "Açık ya da koyu sayfa", loading: "Metin yükleniyor…", failed: "Metin yüklenemedi.",
       play: "Oynat", pause: "Duraklat", prev: "Önceki ayet", next: "Sonraki ayet", speed: "Hız",
@@ -51,6 +51,8 @@
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5v14l10-7z" fill="currentColor"/></svg>',
     back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    full: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    unfull: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
@@ -89,6 +91,7 @@
         '<header class="tr-top">' +
           '<a class="tr-backpill" href="' + esc(ctx.backHref) + '" aria-label="' + esc(T.back) + '">' + ICON.back + "<span>" + esc(T.backShort) + "</span></a>" +
           '<div class="tr-title"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p></div>" +
+          '<button type="button" class="tr-fs" data-act="full" aria-label="' + esc(T.full) + '">' + ICON.full + "</button>" +
           '<button type="button" class="tr-aa" data-act="menu" aria-expanded="false" aria-label="' + esc(T.display) + '">A<small>a</small></button>' +
           '<div class="tr-pop" hidden>' +
             '<p class="tr-pop__l">' + esc(T.textSize) + "</p>" +
@@ -109,16 +112,15 @@
         "</div>" +
         "</div>" +
         '<div class="tr-body" lang="' + lang + '"><p class="tr-loading">' + esc(T.loading) + "</p></div>" +
+        '<button type="button" class="tr-fsexit" data-act="full" aria-label="' + esc(T.fullExit) + '">' + ICON.unfull + "</button>" +
         '<button type="button" class="tr-return" hidden>' + ICON.down + esc(T.backTo) + "</button>" +
         '<div class="tr-player" hidden>' +
           '<div class="tr-prog"><i></i></div>' +
-          '<div class="tr-prow">' +
+          '<div class="tr-pinfo"><b></b><span></span></div>' +
+          '<div class="tr-prow tr-prow--one">' +
             '<button type="button" class="tr-ic" data-act="prev" aria-label="' + esc(T.prev) + '">' + ICON.prev + "</button>" +
             '<button type="button" class="tr-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
             '<button type="button" class="tr-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
-            '<div class="tr-pinfo"><b></b><span></span></div>' +
-          "</div>" +
-          '<div class="tr-prow2">' +
             '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.followShort) + "</span></label>" +
             '<div class="tr-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
               return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";
@@ -140,6 +142,25 @@
     var retBtn = view.querySelector(".tr-return");
     var followBox = player.querySelector(".tr-follow input");
 
+    function setFull(on) {
+      view.classList.toggle("tr-full", on);
+      document.body.classList.toggle("tr-fullbody", on);
+      var d = document, el = d.documentElement;
+      try {
+        if (on && !d.fullscreenElement && !d.webkitFullscreenElement) {
+          var r = (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+          if (r && r.catch) r.catch(function () {});
+        } else if (!on && (d.fullscreenElement || d.webkitFullscreenElement)) {
+          var x = (d.exitFullscreen || d.webkitExitFullscreen || function () {}).call(d);
+          if (x && x.catch) x.catch(function () {});
+        }
+      } catch (e) {}
+    }
+    function onFsChange() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && view.classList.contains("tr-full")) setFull(false);
+    }
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
     function markPop() {
       var d = view.querySelector('.tr-pop [data-act="dark"]'), l = view.querySelector('.tr-pop [data-act="light"]');
       if (d) { d.setAttribute("aria-pressed", String(!light)); l.setAttribute("aria-pressed", String(light)); }
@@ -410,6 +431,8 @@
         store("textSize", String(size)); view.style.setProperty("--tsize", size + "px"); markPop();
       } else if (act === "hint") {
         hideHint();
+      } else if (act === "full") {
+        setFull(!view.classList.contains("tr-full"));
       } else if (act === "menu") {
         var pop = view.querySelector(".tr-pop"); pop.hidden = !pop.hidden; b.setAttribute("aria-expanded", String(!pop.hidden)); markPop();
       } else if (act === "theme" || act === "dark" || act === "light") {
@@ -453,6 +476,9 @@
       window.removeEventListener("touchmove", userScrolled);
       window.removeEventListener("scroll", onScroll);
       document.body.classList.remove("textmode");
+      if (view.classList.contains("tr-full")) setFull(false);
+      document.removeEventListener("fullscreenchange", onFsChange);
+      document.removeEventListener("webkitfullscreenchange", onFsChange);
     };
   }
 

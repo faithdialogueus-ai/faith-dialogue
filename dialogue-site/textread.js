@@ -220,6 +220,15 @@
         setInfo(null);
       }
       watchParts();
+      if (ctx.start && files[ctx.start]) {
+        var firstIt = items.filter(function (it) { return it.track === ctx.start; })[0];
+        if (firstIt) {
+          var part = { bible: "b", quran: "q", compare: "c" }[ctx.start];
+          var pel = document.getElementById("tr-part-" + part);
+          if (pel) window.scrollTo(0, pel.getBoundingClientRect().top + window.scrollY - offsetTop() + 2);
+          setTrack(ctx.start); audio.currentTime = 0; play();
+        }
+      }
     }
 
     // ---------- tabs follow the scroll ----------

@@ -35,7 +35,7 @@ A GitHub Pages site can be at most 1 GB, so YouTube is the better home for many 
 
 The site has an **English / Türkçe** switch at the top. It remembers the choice, and a visitor whose browser is set to Turkish sees Turkish first.
 
-- To send someone the Turkish version, add `?lang=tr` to the link: `https://faithdialogueus-ai.github.io/faith-dialogue/?lang=tr` (or `?lang=en` for English).
+- To send someone the Turkish version, add `?lang=tr` to the link: `https://faithdialogues.org/?lang=tr` (or `?lang=en` for English).
 - In `content.js`, each item can have a `tr` block with the Turkish version of its fields (`title`, `summary`, `bible`, `quran`, `pdfNote`, video and audio `label`). A field without a Turkish version is shown in English.
 
 ## Add a new session

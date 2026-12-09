@@ -992,3 +992,5 @@ body.textmode main { max-width: none; padding: 0; }
 .tr-prow--one .tr-spds button { font-size: .7rem; padding: .42rem 0; }
 .tr-view { padding-bottom: 10rem; }
 .tr-return { bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 7.6rem); }
+
+.tr-prow--one .tr-follow { align-self: flex-end; }

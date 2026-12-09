@@ -1081,3 +1081,8 @@ body.textmode main { max-width: none; padding: 0; }
   .tr-player.rp .rp-spds button { font-size: .66rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tr-player.rp .rp-play { transition: none; } }
+/* YouTube ready under the cover: taps go straight to it, so it plays with sound */
+.player__frame.yt-ready .player__cover { pointer-events: none; }
+.player__frame.yt-ready:hover .vbadge { background: rgba(214, 174, 91, .95); color: #1a1408; transform: translateX(-50%) scale(1.04); }
+.player__frame.yt-ready:hover .vbadge__dot { background: #1a1408; color: var(--gilt); }
+.player__frame.yt-ready { cursor: pointer; }

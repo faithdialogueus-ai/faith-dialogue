@@ -353,59 +353,68 @@
     return ytApi;
   }
 
-  function startYouTube(cover) {
-    if (cover.classList.contains("is-loading")) return;
-    var frameBox = cover.parentNode, id = cover.getAttribute("data-yt");
-    cover.classList.add("is-loading");
-    cover.setAttribute("aria-busy", "true");
+  function ytVars(autoplay) {
+    // subtitles on by default, in the site language (user's wish)
+    var v = { rel: 0, playsinline: 1, origin: location.origin, hl: lang, cc_load_policy: 1, cc_lang_pref: lang };
+    if (autoplay) v.autoplay = 1;
+    return v;
+  }
+
+  // Load YouTube under the cover as soon as the page opens. Once it is ready the
+  // cover lets taps through, so the visitor's own tap lands on YouTube and the
+  // video starts with sound in one tap (phones too). The cover lifts when it plays.
+  function prepareYouTube(slot) {
+    var cover = slot.querySelector(".player__cover");
+    if (!cover) return;
+    var frameBox = cover.parentNode, id = cover.getAttribute("data-yt"), title = cover.getAttribute("data-title") || "";
     var holder = document.createElement("div");
     holder.className = "player__yt";
     frameBox.insertBefore(holder, cover);
-    var done = false, created = false, timers = [];
+    var st = { player: null, ready: false, want: false, done: false };
+    cover._yt = st;
     function reveal() {
-      if (done) return; done = true;
-      timers.forEach(clearTimeout);
+      if (st.done) return; st.done = true;
+      frameBox.classList.remove("yt-ready");
       if (cover.parentNode) cover.parentNode.removeChild(cover);
-      var f = frameBox.querySelector("iframe"); if (f) f.focus();
     }
-    function plainFrame() { // fallback without the API: the old way
-      if (done) return;
-      if (created || !holder.parentNode) return reveal();
-      holder.outerHTML = youtubeFrame(id, cover.getAttribute("data-title"), true).replace(/^<div class="player__frame">|<\/div>$/g, "");
-      reveal();
-    }
-    timers.push(setTimeout(plainFrame, 8000));
+    st.reveal = reveal;
     loadYouTubeApi().then(function (YT) {
-      var vars = { autoplay: 1, rel: 0, playsinline: 1, origin: location.origin };
-      if (lang !== "en") { vars.hl = lang; vars.cc_load_policy = 1; vars.cc_lang_pref = lang; }
-      var player = new YT.Player(holder, {
-        host: "https://www.youtube-nocookie.com", videoId: id, playerVars: vars,
+      if (!document.body.contains(frameBox)) return;
+      st.player = new YT.Player(holder, {
+        host: "https://www.youtube-nocookie.com", videoId: id, playerVars: ytVars(false),
         events: {
           onReady: function (e) {
             var f = e.target.getIframe && e.target.getIframe();
-            if (f) { f.setAttribute("title", cover.getAttribute("data-title") || ""); f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"); }
-            e.target.playVideo();
-            // a browser that blocks sound-on autoplay (most phones): start muted,
-            // YouTube then shows its own "tap to unmute" button
-            timers.push(setTimeout(function () {
-              if (done) return;
-              try { e.target.mute(); e.target.playVideo(); } catch (err) {}
-              timers.push(setTimeout(reveal, 1500));
-            }, 2500));
+            if (f) { f.setAttribute("title", title); f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"); }
+            st.ready = true;
+            if (st.want) { e.target.playVideo(); setTimeout(reveal, 2500); }
+            else frameBox.classList.add("yt-ready");
           },
-          onStateChange: function (e) { if (e.data === 1) reveal(); },
+          onStateChange: function (e) { if (e.data === 1 || e.data === 3) reveal(); },
           onError: reveal
         }
       });
-      created = true;
-      return player;
-    }).catch(plainFrame);
+    }).catch(function () { st.failed = true; });
+  }
+
+  // A click on the cover before YouTube is ready (or if it failed to load)
+  function startYouTube(cover) {
+    var st = cover._yt;
+    if (st && !st.failed) {
+      if (st.done) return;
+      cover.classList.add("is-loading");
+      if (st.ready && st.player) { st.player.playVideo(); setTimeout(st.reveal, 2500); }
+      else { st.want = true; setTimeout(st.reveal, 8000); }
+      return;
+    }
+    var frameBox = cover.parentNode;
+    frameBox.innerHTML = youtubeFrame(cover.getAttribute("data-yt"), cover.getAttribute("data-title"), true).replace(/^<div class="player__frame">|<\/div>$/g, "");
   }
 
   // ---------- one session ----------
   function youtubeFrame(id, title, autoplay) {
     return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-      '?rel=0' + (lang !== "en" ? "&hl=" + lang + "&cc_load_policy=1&cc_lang_pref=" + lang : "") + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      '?rel=0&hl=' + lang + "&cc_load_policy=1&cc_lang_pref=" + lang + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   }
 
   function playerHTML(s, v) {
@@ -573,6 +582,7 @@
     wireListen(sr, s);
 
     var slot = document.getElementById("player-slot");
+    prepareYouTube(slot);
     slot.addEventListener("click", function (e) {
       var cover = e.target.closest(".player__cover");
       if (!cover) return;
@@ -589,7 +599,9 @@
     var buttons = main.querySelectorAll(".versions button");
     Array.prototype.forEach.call(buttons, function (b) {
       b.addEventListener("click", function () {
-        document.getElementById("player-slot").innerHTML = playerHTML(s, videos[+b.getAttribute("data-i")]);
+        var ps = document.getElementById("player-slot");
+        ps.innerHTML = playerHTML(s, videos[+b.getAttribute("data-i")]);
+        prepareYouTube(ps);
         Array.prototype.forEach.call(buttons, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
       });
     });

@@ -42,7 +42,7 @@
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
       notFound: "This page does not exist. Choose a series from the home page.",
-      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:", startReading: "Start reading", listenFrom: "Or listen, with the text following along:"
+      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Just listen, like a podcast", listenFrom: "Or listen, with the text following along:"
     },
     tr: {
       skip: "İçeriğe geç", langGroup: "Dil",
@@ -64,7 +64,7 @@
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
-      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
+      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", justListen: "Sadece dinle (podcast gibi)", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
     }
   };
   // a piece of site text, with {name} filled in
@@ -83,6 +83,7 @@
 
   var ICON_BOOK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8.2 4.2 5.8 3.8 3 4v11.5c2.8-.2 5.2.2 7 1.5 1.8-1.3 4.2-1.7 7-1.5V4c-2.8-.2-5.2.2-7 1.5zM10 5.5V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 
+  var ICON_PHONES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="4.5" height="7" rx="1.6" fill="currentColor"/><rect x="16.5" y="13" width="4.5" height="7" rx="1.6" fill="currentColor"/></svg>';
   var ICON_DOWN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function esc(s) {
@@ -433,6 +434,7 @@
     return '<section class="rl" aria-labelledby="rl-title">' +
       '<div class="rl__head"><span class="rl__icon">' + ICON_BOOK + '</span><div><h2 id="rl-title">' + esc(t("readListen")) + "</h2><p>" + esc(t("readTextNote")) + "</p></div></div>" +
       '<a class="rl__main" href="' + base + '">' + ICON_BOOK + "<span>" + esc(t("startReading")) + "</span></a>" +
+      (tracks.length && window.Podcast ? '<a class="rl__pod" href="' + link(sr, s) + '/listen">' + ICON_PHONES + "<span>" + esc(t("justListen")) + "</span></a>" : "") +
       (tracks.length ? '<p class="rl__label">' + esc(t("listenFrom")) + "</p>" + '<div class="rl__tracks">' + tracks.map(function (x) {
         return '<a class="rl__track rl__track--' + x.k + '" href="' + base + "/" + x.k + '"><span class="rl__play">' + ICON_PLAY + "</span>" +
           '<span class="rl__tname">' + esc(L(x.a, "label")) + "</span>" + (x.a.length ? '<span class="rl__len">' + esc(x.a.length) + "</span>" : "") + "</a>";
@@ -448,6 +450,17 @@
       main: main, lang: lang, series: sr, session: s,
       sessionTitle: sessionName(s) + " · " + L(s, "title"), seriesTitle: L(sr, "title"),
       backHref: link(sr, s), pdfHref: link(sr, s) + "/read", start: start
+    });
+  }
+
+  function renderPodcast(sr, s) {
+    document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
+    var i = sr.sessions.indexOf(s), nx = sr.sessions[i + 1];
+    readerCleanup = window.Podcast.render({
+      main: main, lang: lang, series: sr, session: s, siteName: L(SITE, "name"),
+      sessionTitle: sessionName(s) + " · " + L(s, "title"), seriesTitle: L(sr, "title"),
+      backHref: link(sr, s), readHref: link(sr, s) + "/text", nextHref: nx ? link(sr, nx) + "/listen" : "",
+      poster: s.poster || s.image || ""
     });
   }
 
@@ -532,6 +545,7 @@
       else {
         var s = sr.sessions.filter(function (x) { return String(x.number) === parts[1]; })[0];
         if (!s) notFound();
+        else if (parts[2] === "listen" && window.Podcast && audioTracks(s).length) renderPodcast(sr, s);
         else if (parts[2] === "text" && s.pdf && window.TextReader) renderText(sr, s, parts[3]);
         else if (parts[2] === "read" && s.pdf) {
           // #/series/n/read[/edition][/page]; older links #/series/n/read/page still work

@@ -519,12 +519,12 @@
       }).join("") + "</div></section>";
   }
 
-  function renderText(sr, s, start) {
+  function renderText(sr, s, start, startAt) {
     document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     readerCleanup = window.TextReader.render({
       main: main, lang: lang, series: sr, session: s,
       sessionTitle: sessionName(s) + " · " + L(s, "title"), seriesTitle: L(sr, "title"),
-      backHref: link(sr, s), pdfHref: link(sr, s) + "/read", start: start
+      backHref: link(sr, s), pdfHref: link(sr, s) + "/read", start: start, startAt: startAt
     });
   }
 
@@ -622,7 +622,7 @@
         var s = sr.sessions.filter(function (x) { return String(x.number) === parts[1]; })[0];
         if (!s) notFound();
         else if (parts[2] === "listen" && window.Podcast && audioTracks(s).length) renderPodcast(sr, s);
-        else if (parts[2] === "text" && s.pdf && window.TextReader) renderText(sr, s, parts[3]);
+        else if (parts[2] === "text" && s.pdf && window.TextReader) renderText(sr, s, parts[3], parts[4]);
         else if (parts[2] === "read" && s.pdf) {
           // #/series/n/read[/edition][/page]; older links #/series/n/read/page still work
           var edId = parts[3] && !/^\d+$/.test(parts[3]) ? parts[3] : null;

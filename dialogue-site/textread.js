@@ -273,6 +273,13 @@
           var part = { bible: "b", quran: "q", compare: "c" }[ctx.start];
           var pel = document.getElementById("tr-part-" + part);
           if (pel) window.scrollTo(0, pel.getBoundingClientRect().top + window.scrollY - offsetTop() + 2);
+          var at = parseFloat(ctx.startAt);
+          if (at > 0) {
+            // coming from the listen screen: resume at the start of the verse being heard
+            var hit = null;
+            items.forEach(function (it) { if (it.track === ctx.start && it.el && it.start <= at + 0.05 && (!hit || it.start >= hit.start)) hit = it; });
+            if (hit) { seekTo(hit); if (hit.el) scrollToItem(hit.el); return; }
+          }
           setTrack(ctx.start); audio.currentTime = 0; play();
         }
       }

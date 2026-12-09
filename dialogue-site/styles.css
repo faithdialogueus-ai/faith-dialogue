@@ -745,3 +745,37 @@ body.textmode main { max-width: none; padding: 0; }
 
 .tr-cmpcard { cursor: pointer; transition: background .3s, box-shadow .3s, opacity .3s; }
 .tr-view .tr-cmpcard.now { background: var(--now); box-shadow: inset 3px 0 0 var(--nowline), 0 0 0 1px var(--nowline); }
+
+/* One Read & listen box on the session page (Dec 2026) */
+.rl { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid var(--gilt); border-radius: 6px; background: linear-gradient(160deg, rgba(214, 174, 91, .12), rgba(28, 35, 56, .6) 60%); }
+.rl__head { display: flex; gap: .9rem; align-items: center; }
+.rl__icon { flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gilt); color: var(--gilt); }
+.rl__icon svg { width: 1.35rem; height: 1.35rem; }
+.rl__head h2 { margin: 0; font-size: var(--step-1); font-weight: 500; }
+.rl__head p { margin: .15rem 0 0; color: var(--sand); font-family: var(--sans); font-size: 1rem; line-height: 1.35; }
+.rl__main {
+  display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1.1rem 0 0; padding: .95rem 1.2rem;
+  border-radius: 999px; background: var(--gilt); color: #1a1408; text-decoration: none; font: 700 1.15rem var(--sans);
+  box-shadow: 0 6px 18px rgba(214, 174, 91, .25); transition: transform .15s var(--ease), box-shadow .2s, background .2s;
+}
+.rl__main svg { width: 1.3rem; height: 1.3rem; }
+.rl__main:hover { background: var(--gilt-hi); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(214, 174, 91, .32); }
+.rl__label { margin: 1.2rem 0 .55rem; color: var(--sand); font-family: var(--sans); font-size: .95rem; }
+.rl__tracks { display: grid; gap: .55rem; }
+.rl__track {
+  display: flex; align-items: center; gap: .85rem; padding: .6rem .9rem .6rem .6rem; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(20, 26, 42, .55); color: var(--papyrus); text-decoration: none;
+  transition: border-color .2s, background .2s, transform .15s var(--ease);
+}
+.rl__track:hover { border-color: var(--gilt); background: rgba(214, 174, 91, .08); transform: translateY(-1px); }
+.rl__play { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--gilt); color: #1a1408; }
+.rl__play svg { width: 1.3rem; height: 1.3rem; margin-left: .15rem; }
+.rl__track--bible .rl__play { background: var(--bible); }
+.rl__track--quran .rl__play { background: var(--quran); }
+.rl__tname { flex: 1; font: 500 1.12rem var(--serif); }
+.rl__len { font: .95rem var(--sans); color: var(--sand); }
+.rl__pdf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); font-family: var(--sans); color: var(--sand); font-size: .95rem; }
+.rl__pdf a { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 99px; color: var(--papyrus); text-decoration: none; font-size: .92rem; }
+.rl__pdf a:hover { border-color: var(--gilt); }
+.rl__pdf svg { width: 1em; height: 1em; }
+@media (prefers-reduced-motion: reduce) { .rl__main, .rl__track { transition: none; } }

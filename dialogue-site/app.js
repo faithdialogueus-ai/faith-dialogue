@@ -41,7 +41,8 @@
       listenTitle: "Listen to the readings", listenNote: "The PDF read aloud in English.", chooseReading: "Choose a reading",
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
-      notFound: "This page does not exist. Choose a series from the home page."
+      notFound: "This page does not exist. Choose a series from the home page.",
+      readText: "Read the text", readTextNote: "Large text for phones. Listen along: the verse being read lights up.", readListen: "Read & listen"
     },
     tr: {
       skip: "İçeriğe geç", langGroup: "Dil",
@@ -62,7 +63,8 @@
       listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", chooseReading: "Bir okuma seçin",
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
-      notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin."
+      notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
+      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle"
     }
   };
   // a piece of site text, with {name} filled in
@@ -78,6 +80,8 @@
 
   var ICON_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>';
   var ICON_PAGE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5z M12 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+  var ICON_BOOK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5C8.2 4.2 5.8 3.8 3 4v11.5c2.8-.2 5.2.2 7 1.5 1.8-1.3 4.2-1.7 7-1.5V4c-2.8-.2-5.2.2-7 1.5zM10 5.5V17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 
   var ICON_DOWN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -104,6 +108,7 @@
   function actions(series, s) {
     return '<div class="actions">' +
       (hasVideo(s) ? '<a class="button button--solid" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
+      (s.pdf && window.TextReader ? '<a class="button" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("readText")) + "</a>" : "") +
       (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "") +
       "</div>";
   }
@@ -417,6 +422,22 @@
     });
   }
 
+  function textCard(sr, s) {
+    if (!s.pdf || !window.TextReader) return "";
+    return '<a class="textcard" href="' + link(sr, s) + '/text">' +
+      '<span class="textcard__icon">' + ICON_BOOK + '</span>' +
+      '<span class="textcard__text"><b>' + esc(t("readListen")) + '</b><span>' + esc(t("readTextNote")) + "</span></span></a>";
+  }
+
+  function renderText(sr, s) {
+    document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
+    readerCleanup = window.TextReader.render({
+      main: main, lang: lang, series: sr, session: s,
+      sessionTitle: sessionName(s) + " · " + L(s, "title"), seriesTitle: L(sr, "title"),
+      backHref: link(sr, s), pdfHref: link(sr, s) + "/read"
+    });
+  }
+
   function renderSession(sr, s) {
     document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     var videos = (s.videos || []).filter(function (v) { return v.youtube || v.file; });
@@ -431,7 +452,7 @@
       });
       html += "</div>";
     }
-    html += "</section>" + listenHTML(s) +
+    html += "</section>" + textCard(sr, s) + listenHTML(s) +
       '<div class="details"><section><h2>' + esc(t("about")) + "</h2><p>" + esc(L(s, "summary")) + "</p>" + readings(s) +
       (L(sr, "sources") ? '<p class="sources">' + esc(L(sr, "sources")) + "</p>" : "") + "</section>";
     if (s.pdf) {
@@ -497,6 +518,7 @@
       else {
         var s = sr.sessions.filter(function (x) { return String(x.number) === parts[1]; })[0];
         if (!s) notFound();
+        else if (parts[2] === "text" && s.pdf && window.TextReader) renderText(sr, s);
         else if (parts[2] === "read" && s.pdf) {
           // #/series/n/read[/edition][/page]; older links #/series/n/read/page still work
           var edId = parts[3] && !/^\d+$/.test(parts[3]) ? parts[3] : null;

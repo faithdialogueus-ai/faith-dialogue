@@ -42,7 +42,7 @@
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
       notFound: "This page does not exist. Choose a series from the home page.",
-      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Just listen, like a podcast", listenFrom: "Or listen, with the text following along:"
+      readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Start listening", listenFrom: "Or listen, with the text following along:"
     },
     tr: {
       skip: "İçeriğe geç", langGroup: "Dil",
@@ -64,7 +64,7 @@
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
-      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", justListen: "Sadece dinle (podcast gibi)", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
+      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:", startReading: "Okumaya başla", justListen: "Dinlemeye başla", listenFrom: "Ya da dinleyin (İngilizce okuma), metin sesle birlikte ilerlesin:"
     }
   };
   // a piece of site text, with {name} filled in

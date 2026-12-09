@@ -717,3 +717,28 @@ body.textmode main { max-width: none; padding: 0; }
 .textbox__pdf a { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 99px; color: var(--papyrus); text-decoration: none; font-size: .92rem; transition: border-color .2s, background .2s; }
 .textbox__pdf a:hover { border-color: var(--gilt); background: rgba(214, 174, 91, .1); }
 .textbox__pdf svg { width: 1em; height: 1em; }
+
+/* Dec 2026: language switch stays at the top; gold rules on both sides of the text */
+.tr-head { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); box-shadow: 0 6px 14px rgba(0, 0, 0, .25); }
+.tr-view[data-theme="light"] .tr-head { box-shadow: 0 6px 14px rgba(80, 60, 20, .08); }
+.tr-head .tr-top, .tr-head .tr-tabs { position: static; }
+.tr-head .tr-top { padding: .5rem 1rem; }
+.tr-head .tr-tabs { padding: .45rem .8rem .3rem; }
+.tr-head .tr-tools { padding: .3rem 1rem .5rem; flex-wrap: nowrap; }
+.tr-head .tr-seg button { padding: .35rem .7rem; }
+.tr-head .tr-size button { padding: .2rem .7rem; }
+.tr-part { scroll-margin-top: 10rem; }
+.tr-body {
+  position: relative; margin: 0 auto; max-width: 46rem; padding: 0 1.15rem;
+  border-left: 1px solid rgba(214, 174, 91, .38); border-right: 1px solid rgba(214, 174, 91, .38);
+  box-shadow: inset 4px 0 0 -3px rgba(214, 174, 91, .2), inset -4px 0 0 -3px rgba(214, 174, 91, .2);
+}
+.tr-body::before, .tr-body::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(214, 174, 91, .2);
+}
+.tr-body::before { left: 4px; }
+.tr-body::after { right: 4px; }
+@media (max-width: 760px) { .tr-body { margin: 0 .45rem; } }
+@media (min-width: 761px) { .tr-body { padding: 0 2.2rem; } }
+.tr-head > .tr-top, .tr-head > .tr-tabs, .tr-head > .tr-tools { max-width: 48rem; margin-left: auto; margin-right: auto; }
+.tr-head > .tr-top { border-bottom: 0; }

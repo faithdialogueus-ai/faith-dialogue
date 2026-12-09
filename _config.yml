@@ -1,7 +1,7 @@
 # GitHub Pages (Jekyll) build settings.
-# The narrated videos are on YouTube; only the Jonah series still plays its
-# mp4 files from the site. Leaving the other mp4s out keeps the Pages
-# artifact under GitHub's 1 GB limit (it was 1.3 GB and deploys timed out).
+# The narrated videos are on YouTube, so the mp4 copies in the repo are left
+# out of the site. That keeps the Pages artifact under GitHub's 1 GB limit
+# (it was 1.3 GB and deploys timed out). Add each new series' folder here.
 exclude:
   - dialogue-site/videos/abraham
   - dialogue-site/videos/adam
@@ -10,6 +10,7 @@ exclude:
   - dialogue-site/videos/jacob
   - dialogue-site/videos/jesus
   - dialogue-site/videos/job
+  - dialogue-site/videos/jonah
   - dialogue-site/videos/joseph
   - dialogue-site/videos/moses
   - dialogue-site/videos/noah

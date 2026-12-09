@@ -317,10 +317,23 @@
     function setInfo(it) {
       player.setAttribute("data-track", track || "");
       infoTrack.textContent = TX[lang].tracks[track] + (lang === "tr" ? " · " + T.readingEn : "");
-      info.textContent = it ? it.label : TX[lang].tracks[track];
+      info.textContent = it ? withBook(it) : TX[lang].tracks[track];
       if (!it && audio.paused && !audio.currentTime) { infoTime.textContent = T.tapShort; infoTime.classList.add("hint"); return; }
       infoTime.classList.remove("hint");
       infoTime.textContent = fmt(audio.currentTime) + (audio.duration ? " / " + fmt(audio.duration) : "");
+    }
+    // "13:17" alone says little: put the book in front ("Mısır’dan Çıkış 13:17")
+    function withBook(it) {
+      if (!it.el || /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(it.label)) return it.label;
+      for (var el = it.el.previousElementSibling, n = 0; el && n < 200; el = el.previousElementSibling, n++) {
+        if (el.classList.contains("tr-src")) {
+          var t = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+          var book = t.split(" · ")[0].trim();
+          return book ? book + " " + it.label : it.label;
+        }
+        if (el.classList.contains("tr-part")) break;
+      }
+      return it.label;
     }
     function trackItems() { return items.filter(function (it) { return it.track === track; }); }
     function find(time) {

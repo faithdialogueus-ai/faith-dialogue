@@ -335,6 +335,73 @@
     main.innerHTML = html + "</ol>";
   }
 
+  // ---------- one click on the cover starts the video ----------
+  // The cover stays up (with a small spinner) until YouTube is really playing,
+  // so the visitor never has to press YouTube's own play button as well.
+  var ytApi = null;
+  function loadYouTubeApi() {
+    if (ytApi) return ytApi;
+    ytApi = new Promise(function (resolve, reject) {
+      if (window.YT && window.YT.Player) return resolve(window.YT);
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) prev(); resolve(window.YT); };
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.onerror = function () { ytApi = null; reject(new Error("YouTube API")); };
+      document.head.appendChild(tag);
+    });
+    return ytApi;
+  }
+
+  function startYouTube(cover) {
+    if (cover.classList.contains("is-loading")) return;
+    var frameBox = cover.parentNode, id = cover.getAttribute("data-yt");
+    cover.classList.add("is-loading");
+    cover.setAttribute("aria-busy", "true");
+    var holder = document.createElement("div");
+    holder.className = "player__yt";
+    frameBox.insertBefore(holder, cover);
+    var done = false, created = false, timers = [];
+    function reveal() {
+      if (done) return; done = true;
+      timers.forEach(clearTimeout);
+      if (cover.parentNode) cover.parentNode.removeChild(cover);
+      var f = frameBox.querySelector("iframe"); if (f) f.focus();
+    }
+    function plainFrame() { // fallback without the API: the old way
+      if (done) return;
+      if (created || !holder.parentNode) return reveal();
+      holder.outerHTML = youtubeFrame(id, cover.getAttribute("data-title"), true).replace(/^<div class="player__frame">|<\/div>$/g, "");
+      reveal();
+    }
+    timers.push(setTimeout(plainFrame, 8000));
+    loadYouTubeApi().then(function (YT) {
+      var vars = { autoplay: 1, rel: 0, playsinline: 1, origin: location.origin };
+      if (lang !== "en") { vars.hl = lang; vars.cc_load_policy = 1; vars.cc_lang_pref = lang; }
+      var player = new YT.Player(holder, {
+        host: "https://www.youtube-nocookie.com", videoId: id, playerVars: vars,
+        events: {
+          onReady: function (e) {
+            var f = e.target.getIframe && e.target.getIframe();
+            if (f) { f.setAttribute("title", cover.getAttribute("data-title") || ""); f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"); }
+            e.target.playVideo();
+            // a browser that blocks sound-on autoplay (most phones): start muted,
+            // YouTube then shows its own "tap to unmute" button
+            timers.push(setTimeout(function () {
+              if (done) return;
+              try { e.target.mute(); e.target.playVideo(); } catch (err) {}
+              timers.push(setTimeout(reveal, 1500));
+            }, 2500));
+          },
+          onStateChange: function (e) { if (e.data === 1) reveal(); },
+          onError: reveal
+        }
+      });
+      created = true;
+      return player;
+    }).catch(plainFrame);
+  }
+
   // ---------- one session ----------
   function youtubeFrame(id, title, autoplay) {
     return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
@@ -509,9 +576,7 @@
     slot.addEventListener("click", function (e) {
       var cover = e.target.closest(".player__cover");
       if (!cover) return;
-      slot.innerHTML = youtubeFrame(cover.getAttribute("data-yt"), cover.getAttribute("data-title"), true);
-      var frame = slot.querySelector("iframe");
-      if (frame) frame.focus();
+      startYouTube(cover);
     });
 
     if (s.pdf && !card) editions(s).forEach(function (e, i) {

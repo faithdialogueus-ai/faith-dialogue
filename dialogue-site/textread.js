@@ -117,8 +117,12 @@
             '<button type="button" class="tr-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
             '<button type="button" class="tr-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
             '<div class="tr-pinfo"><b></b><span></span></div>' +
+          "</div>" +
+          '<div class="tr-prow2">' +
             '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.followShort) + "</span></label>" +
-            '<button type="button" class="tr-spd" data-act="speed" aria-label="' + esc(T.speed) + '">' + rate + "×</button>" +
+            '<div class="tr-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
+              return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";
+            }).join("") + "</div>" +
           "</div>" +
         "</div>" +
         '<audio preload="none"></audio>' +
@@ -395,8 +399,11 @@
     view.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
-      var act = b.getAttribute("data-act"), sh = b.getAttribute("data-show");
-      if (sh) { show = sh; store("textShow", sh); view.setAttribute("data-show", sh); mark(); }
+      var act = b.getAttribute("data-act"), sh = b.getAttribute("data-show"), sp = b.getAttribute("data-speed");
+      if (sp) {
+        rate = +sp; audio.defaultPlaybackRate = rate; audio.playbackRate = rate; store("audioRate", String(rate));
+        Array.prototype.forEach.call(view.querySelectorAll(".tr-spds button"), function (x) { x.setAttribute("aria-pressed", String(+x.getAttribute("data-speed") === rate)); });
+      } else if (sh) { show = sh; store("textShow", sh); view.setAttribute("data-show", sh); mark(); }
       else if (act === "smaller" || act === "bigger") {
         var i = SIZES.indexOf(size) + (act === "bigger" ? 1 : -1);
         size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))];

@@ -540,7 +540,7 @@ body.inner .site-name { margin-right: 1rem; }
 
 /* ---------- Read & listen: phone-friendly text view (textread.js) ---------- */
 .textcard {
-  display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem; margin-top: 0; padding: 1rem 1.25rem;
   border: 1px solid var(--gilt); background: linear-gradient(90deg, rgba(214, 174, 91, .14), rgba(214, 174, 91, .04));
   color: var(--papyrus); text-decoration: none; border-radius: 4px;
   transition: background .2s var(--ease), transform .2s var(--ease);
@@ -708,3 +708,12 @@ body.textmode main { max-width: none; padding: 0; }
 .tr-hint__ic svg { width: 1.2rem; height: 1.2rem; margin-left: .1rem; }
 .tr-hint p { flex: 1; margin: 0; font: 1rem/1.4 var(--sans); color: var(--ink); }
 .tr-hint button { flex: none; background: none; border: 1px solid var(--rule); color: var(--gilt); border-radius: 8px; padding: .35rem .6rem; font: 700 .85rem var(--sans); cursor: pointer; }
+
+/* PDF downloads live inside the Read & listen box (Dec 2026) */
+.textbox { margin-top: 1.5rem; border: 1px solid var(--gilt); border-radius: 4px; background: linear-gradient(90deg, rgba(214, 174, 91, .14), rgba(214, 174, 91, .04)); }
+.textbox .textcard { border: 0; background: none; border-radius: 4px 4px 0 0; }
+.textbox .textcard:hover { background: rgba(214, 174, 91, .1); transform: none; }
+.textbox__pdf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .7rem 1.25rem .9rem; border-top: 1px solid var(--line); font-family: var(--sans); color: var(--sand); font-size: .95rem; }
+.textbox__pdf a { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 99px; color: var(--papyrus); text-decoration: none; font-size: .92rem; transition: border-color .2s, background .2s; }
+.textbox__pdf a:hover { border-color: var(--gilt); background: rgba(214, 174, 91, .1); }
+.textbox__pdf svg { width: 1em; height: 1em; }

@@ -42,7 +42,7 @@
       noAudioPlay: 'Your browser cannot play this audio. <a href="{u}">Download it</a> instead.', speed: "Speed",
       video: "Video", chooseVideo: "Choose a video", about: "About this session",
       notFound: "This page does not exist. Choose a series from the home page.",
-      readText: "Read the text", readTextNote: "Large text for phones. Listen along: the verse being read lights up.", readListen: "Read & listen"
+      readText: "Read the text", readTextNote: "Large text for phones. Listen along: the verse being read lights up.", readListen: "Read & listen", pdfDownload: "Download as PDF:"
     },
     tr: {
       skip: "İçeriğe geç", langGroup: "Dil",
@@ -64,7 +64,7 @@
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
-      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle"
+      readText: "Metni oku", readTextNote: "Telefona uygun büyük yazı. Dinlerken okunan ayet ışıklanır.", readListen: "Oku ve dinle", pdfDownload: "PDF olarak indir:"
     }
   };
   // a piece of site text, with {name} filled in
@@ -424,9 +424,12 @@
 
   function textCard(sr, s) {
     if (!s.pdf || !window.TextReader) return "";
-    return '<a class="textcard" href="' + link(sr, s) + '/text">' +
+    return '<div class="textbox"><a class="textcard" href="' + link(sr, s) + '/text">' +
       '<span class="textcard__icon">' + ICON_BOOK + '</span>' +
-      '<span class="textcard__text"><b>' + esc(t("readListen")) + '</b><span>' + esc(t("readTextNote")) + "</span></span></a>";
+      '<span class="textcard__text"><b>' + esc(t("readListen")) + '</b><span>' + esc(t("readTextNote")) + "</span></span></a>" +
+      '<div class="textbox__pdf">' + esc(t("pdfDownload")) + " " + editions(s).map(function (e) {
+        return '<a href="' + esc(e.url) + '" download>' + ICON_DOWN + esc(e.label) + "</a>";
+      }).join("") + "</div></div>";
   }
 
   function renderText(sr, s) {
@@ -441,6 +444,7 @@
   function renderSession(sr, s) {
     document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     var videos = (s.videos || []).filter(function (v) { return v.youtube || v.file; });
+    var card = textCard(sr, s);
     var html = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title"), href: link(sr) }, { text: sessionName(s) }]) +
       '<div class="page-head"><p class="page-head__num">' + esc(t("seriesSession", { t: L(sr, "title"), n: s.number })) + "</p><h1>" + esc(L(s, "title")) + "</h1></div>" +
       '<section class="player" aria-label="' + esc(t("video")) + '"><div id="player-slot">' + playerHTML(s, videos[0]) + "</div>";
@@ -452,10 +456,10 @@
       });
       html += "</div>";
     }
-    html += "</section>" + textCard(sr, s) + listenHTML(s) +
+    html += "</section>" + card + listenHTML(s) +
       '<div class="details"><section><h2>' + esc(t("about")) + "</h2><p>" + esc(L(s, "summary")) + "</p>" + readings(s) +
       (L(sr, "sources") ? '<p class="sources">' + esc(L(sr, "sources")) + "</p>" : "") + "</section>";
-    if (s.pdf) {
+    if (s.pdf && !card) {
       var eds = editions(s);
       html += '<section class="pdf-panel" aria-labelledby="pdf-title">' +
         '<h2 id="pdf-title">' + esc(t("readPdf")) + "</h2>" +
@@ -484,7 +488,7 @@
       if (frame) frame.focus();
     });
 
-    if (s.pdf) editions(s).forEach(function (e, i) {
+    if (s.pdf && !card) editions(s).forEach(function (e, i) {
       var thumb = document.getElementById("pdf-thumb-" + i);
       if (thumb) loadPdf(e.url).then(function (doc) {
         if (document.body.contains(thumb)) return drawPage(doc, 1, thumb, 500);

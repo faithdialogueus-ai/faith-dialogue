@@ -114,20 +114,23 @@
         '<div class="tr-body" lang="' + lang + '"><p class="tr-loading">' + esc(T.loading) + "</p></div>" +
         '<button type="button" class="tr-fsexit" data-act="full" aria-label="' + esc(T.fullExit) + '">' + ICON.unfull + "</button>" +
         '<button type="button" class="tr-return" hidden>' + ICON.down + esc(T.backTo) + "</button>" +
-        '<div class="tr-player" hidden>' +
-          '<div class="tr-prog"><i></i></div>' +
-          '<div class="tr-pinfo"><b></b><span></span></div>' +
-          '<div class="tr-prow tr-prow--one">' +
-            '<div class="tr-ctl">' +
-            '<button type="button" class="tr-ic" data-act="prev" aria-label="' + esc(T.prev) + '">' + ICON.prev + "</button>" +
-            '<button type="button" class="tr-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
-            '<button type="button" class="tr-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
+        '<div class="tr-player rp" hidden>' +
+          '<div class="rp-head">' +
+            '<div class="rp-now"><span class="rp-kick"><i class="rp-dot"></i><span class="rp-track"></span></span><b class="rp-label"></b></div>' +
+            '<span class="rp-time"></span>' +
+          "</div>" +
+          '<div class="tr-prog rp-prog"><i></i></div>' +
+          '<div class="rp-row">' +
+            '<div class="rp-ctl">' +
+              '<button type="button" class="tr-ic rp-ic" data-act="prev" aria-label="' + esc(T.prev) + '">' + ICON.prev + "</button>" +
+              '<button type="button" class="tr-play rp-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
+              '<button type="button" class="tr-ic rp-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
             "</div>" +
-            '<div class="tr-side">' +
-            '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.follow) + "</span></label>" +
-            '<div class="tr-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
-              return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";
-            }).join("") + "</div>" +
+            '<div class="rp-side">' +
+              '<label class="tr-follow rp-follow"><span class="rp-follow__t">' + esc(T.follow) + '</span><input type="checkbox"' + (follow ? " checked" : "") + '><span class="tr-sw rp-sw" aria-hidden="true"></span></label>' +
+              '<div class="tr-spds rp-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
+                return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + '<span class="rp-x">×</span></button>';
+              }).join("") + "</div>" +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -140,8 +143,9 @@
     var player = view.querySelector(".tr-player");
     var audio = view.querySelector("audio");
     var bar = player.querySelector(".tr-prog i");
-    var info = player.querySelector(".tr-pinfo b");
-    var infoSub = player.querySelector(".tr-pinfo span");
+    var info = player.querySelector(".rp-label");
+    var infoTrack = player.querySelector(".rp-track");
+    var infoTime = player.querySelector(".rp-time");
     var playBtn = player.querySelector(".tr-play");
     var retBtn = view.querySelector(".tr-return");
     var followBox = player.querySelector(".tr-follow input");
@@ -311,10 +315,25 @@
       Array.prototype.forEach.call(body.querySelectorAll(".now, .done"), function (el) { el.classList.remove("now", "done"); });
     }
     function setInfo(it) {
-      info.textContent = it ? it.label : TX[lang].tracks[track];
-      if (!it && audio.paused && !audio.currentTime) { infoSub.textContent = T.tapShort; return; }
-      infoSub.textContent = (lang === "tr" ? T.readingEn + " · " : "") +
-        fmt(audio.currentTime) + (audio.duration ? " / " + fmt(audio.duration) : "");
+      player.setAttribute("data-track", track || "");
+      infoTrack.textContent = TX[lang].tracks[track] + (lang === "tr" ? " · " + T.readingEn : "");
+      info.textContent = it ? withBook(it) : TX[lang].tracks[track];
+      if (!it && audio.paused && !audio.currentTime) { infoTime.textContent = T.tapShort; infoTime.classList.add("hint"); return; }
+      infoTime.classList.remove("hint");
+      infoTime.textContent = fmt(audio.currentTime) + (audio.duration ? " / " + fmt(audio.duration) : "");
+    }
+    // "13:17" alone says little: put the book in front ("Mısır’dan Çıkış 13:17")
+    function withBook(it) {
+      if (!it.el || /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(it.label)) return it.label;
+      for (var el = it.el.previousElementSibling, n = 0; el && n < 200; el = el.previousElementSibling, n++) {
+        if (el.classList.contains("tr-src")) {
+          var t = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+          var book = t.split(" · ")[0].trim();
+          return book ? book + " " + it.label : it.label;
+        }
+        if (el.classList.contains("tr-part")) break;
+      }
+      return it.label;
     }
     function trackItems() { return items.filter(function (it) { return it.track === track; }); }
     function find(time) {

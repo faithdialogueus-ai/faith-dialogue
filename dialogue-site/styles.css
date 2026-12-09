@@ -834,3 +834,9 @@ body.textmode main { max-width: none; padding: 0; }
 .pc-p.on .pc-dot { opacity: 1; box-shadow: 0 0 0 4px rgba(214, 174, 91, .2); }
 .pc-p.on .pc-pl { color: var(--gilt-hi); }
 .pc-next { margin-top: 1.2rem; align-self: flex-end; font: 700 1rem var(--sans); color: var(--gilt); }
+
+/* Cards: Watch on top, Start reading + Start listening below (Dec 2026) */
+.actions--cards { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 28rem; }
+.actions--cards .button { flex: 1 1 9rem; min-width: 0; justify-content: center; padding-top: .7rem; padding-bottom: .7rem; font-size: 1.02rem; white-space: nowrap; }
+.actions--cards .actions__wide { flex-basis: 100%; font-size: 1.08rem; }
+.actions--cards .button svg { width: 1.15em; height: 1.15em; }

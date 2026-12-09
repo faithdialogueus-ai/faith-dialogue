@@ -514,10 +514,6 @@
       '<div class="rl__go">' +
       (tracks.length && window.Podcast ? '<a class="rl__pod" href="' + link(sr, s) + '/listen">' + ICON_PHONES + "<span>" + esc(t("justListen")) + "</span></a>" : "") +
       '<a class="rl__pod" href="' + base + '">' + ICON_BOOK + "<span>" + esc(t("startReading")) + "</span></a></div>" +
-      (tracks.length ? '<p class="rl__label">' + esc(t("listenFrom")) + "</p>" + '<div class="rl__tracks">' + tracks.map(function (x) {
-        return '<a class="rl__track rl__track--' + x.k + '" href="' + base + "/" + x.k + '"><span class="rl__play">' + ICON_PLAY + "</span>" +
-          '<span class="rl__tname">' + esc(L(x.a, "label")) + "</span>" + (x.a.length ? '<span class="rl__len">' + esc(x.a.length) + "</span>" : "") + "</a>";
-      }).join("") + "</div>" : "") +
       '<div class="rl__pdf">' + esc(t("pdfDownload")) + " " + editions(s).map(function (e) {
         return '<a href="' + esc(e.url) + '" download>' + ICON_DOWN + esc(e.label) + "</a>";
       }).join("") + "</div></section>";

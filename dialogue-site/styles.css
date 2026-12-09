@@ -1021,3 +1021,8 @@ body.textmode main { max-width: none; padding: 0; }
 .player__cover.is-loading .vbadge__dot::after { content: ""; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: yt-spin .8s linear infinite; }
 @keyframes yt-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .player__cover.is-loading .vbadge__dot::after { animation-duration: 2s; } }
+/* YouTube ready under the cover: taps go straight to it, so it plays with sound */
+.player__frame.yt-ready .player__cover { pointer-events: none; }
+.player__frame.yt-ready:hover .vbadge { background: rgba(214, 174, 91, .95); color: #1a1408; transform: translateX(-50%) scale(1.04); }
+.player__frame.yt-ready:hover .vbadge__dot { background: #1a1408; color: var(--gilt); }
+.player__frame.yt-ready { cursor: pointer; }

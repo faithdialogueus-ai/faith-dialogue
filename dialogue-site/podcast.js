@@ -61,8 +61,7 @@
     document.body.classList.add("textmode");
     ctx.main.innerHTML =
       '<div class="pc">' +
-        '<header class="pc-top"><a class="tr-back" href="' + esc(ctx.backHref) + '" aria-label="' + esc(T.back) + '">' + ICON.back + "</a>" +
-          '<span class="pc-kicker">' + ICON.headphones + esc(T.listen) + "</span></header>" +
+        '<header class="pc-top"><a class="pc-backlink" href="' + esc(ctx.backHref) + '">' + ICON.back + esc(T.back) + "</a></header>" +
         '<div class="pc-art">' + (ctx.poster ? '<img src="' + esc(ctx.poster) + '" alt="">' : "") + "</div>" +
         '<div class="pc-meta"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p>" +
           (lang === "tr" ? '<p class="pc-note">' + esc(T.english) + " · " + fmt(total) + "</p>" : '<p class="pc-note">' + fmt(total) + "</p>") + "</div>" +

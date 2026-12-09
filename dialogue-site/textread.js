@@ -160,7 +160,7 @@
         if (b.k === "part") {
           curPart = b.p;
           if (TRACK_OF[b.p] && partsSeen.indexOf(b.p) < 0) partsSeen.push(b.p);
-          h += '<section class="tr-part tr-part--' + b.p + '" id="tr-part-' + b.p + '"' + timed(b.t, T.s) + "><h2>" +
+          h += '<section class="tr-part tr-part--' + b.p + '" id="tr-part-' + b.p + '"' + timed(b.t, T[b.p] || T.s) + "><h2>" +
             esc(lang === "tr" ? (b.tr || b.en) : b.en.replace(/^Part [IVX]+ · /, "")) .replace(/^([IVX]+\. Bölüm) · /, "") + "</h2></section>";
         } else if (b.k === "sec") {
           var en = b.en.split(" · "), tr = b.tr.split(" · ");
@@ -177,9 +177,9 @@
             h += '<div class="tr-v tr-v--' + b.p + '"' + timed(r.t, /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(r.n) || !secLabel ? r.n : secLabel + " " + r.n) + '><span class="tr-n">' + esc(r.n) + '<i class="tr-pl" aria-hidden="true">' + ICON.play + "</i></span><div>" + two(r.en, r.tr, "tr-t") + "</div></div>";
           });
         } else if (b.k === "cmp") {
-          h += '<div class="tr-cmp"' + timed(b.t, T.c) + ">";
+          h += '<div class="tr-cmp">';
           b.rows.forEach(function (r) {
-            h += '<article class="tr-card">' + two(r.en[0], r.tr[0], "tr-card__h") +
+            h += '<article class="tr-card tr-cmpcard"' + timed(r.t, lang === "tr" ? r.tr[0] : r.en[0]) + ">" + two(r.en[0], r.tr[0], "tr-card__h") +
               '<div class="tr-card__col tr-card__col--b"><span class="tr-lab">' + esc(TX[lang].b) + "</span>" + two(r.en[1], r.tr[1], "tr-t") + "</div>" +
               '<div class="tr-card__col tr-card__col--q"><span class="tr-lab">' + esc(TX[lang].q) + "</span>" + two(r.en[2], r.tr[2], "tr-t") + "</div></article>";
           });

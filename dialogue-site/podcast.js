@@ -12,14 +12,14 @@
       back: "Back to the session", listen: "Just listen", english: "English reading",
       play: "Play", pause: "Pause", back15: "Back 15 seconds", fwd15: "Forward 15 seconds",
       prev: "Previous part", next: "Next part", speed: "Speed", parts: "Parts", partsHint: "Tap a part to jump to it", nowPlaying: "Now playing", paused: "Paused",
-      nextSession: "Next session", readAlong: "Read along",
+      nextSession: "Next session", readAlong: "Read along", nowPart: "Part", of: "of",
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
     tr: {
       back: "Oturuma dön", listen: "Sadece dinle", english: "İngilizce okuma",
       play: "Oynat", pause: "Duraklat", back15: "15 saniye geri", fwd15: "15 saniye ileri",
       prev: "Önceki bölüm", next: "Sonraki bölüm", speed: "Hız", parts: "Bölümler", partsHint: "Geçmek istediğiniz bölüme dokunun", nowPlaying: "Şimdi çalıyor", paused: "Duraklatıldı",
-      nextSession: "Sonraki oturum", readAlong: "Metinle birlikte oku",
+      nextSession: "Sonraki oturum", readAlong: "Metinle birlikte oku", nowPart: "Bölüm", of: "/",
       tracks: { bible: "Kitab-ı Mukaddes", quran: "Kur’an", compare: "Karşılaştırma ve sorular" }
     }
   };
@@ -65,9 +65,12 @@
         '<div class="pc-art">' + (ctx.poster ? '<img src="' + esc(ctx.poster) + '" alt="">' : "") + "</div>" +
         '<div class="pc-meta"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p>" +
           (lang === "tr" ? '<p class="pc-note">' + esc(T.english) + " · " + fmt(total) + "</p>" : '<p class="pc-note">' + fmt(total) + "</p>") + "</div>" +
-        '<div class="pc-bar"><div class="pc-track"><div class="pc-fill"></div>' +
-          parts.map(function (p, i) { return i ? '<i class="pc-tick" data-tick="' + i + '"></i>' : ""; }).join("") +
-          '</div><div class="pc-times"><span class="pc-cur">0:00</span><span class="pc-part"></span><span class="pc-dur">' + fmt(total) + "</span></div></div>" +
+        '<div class="pc-bar">' +
+          '<div class="pc-now"><span class="pc-now__k">' + esc(T.nowPart) + '</span><span class="pc-part"></span><span class="pc-of"></span></div>' +
+          '<div class="pc-track">' + parts.map(function (p, i) {
+            return '<span class="pc-seg-p" data-seg="' + i + '" style="flex:' + (p.len || 1) + ' 1 0"><i class="pc-seg-f"></i></span>';
+          }).join("") + "</div>" +
+          '<div class="pc-times"><span class="pc-cur">0:00</span><span class="pc-dur">' + fmt(total) + "</span></div></div>" +
         '<div class="pc-ctrl">' +
           '<button type="button" class="pc-sm" data-act="r15" aria-label="' + esc(T.back15) + '">' + ICON.r15 + "</button>" +
           '<button type="button" class="pc-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
@@ -88,13 +91,10 @@
       "</div>";
 
     var view = ctx.main.querySelector(".pc"), audio = view.querySelector("audio");
-    var playBtn = view.querySelector(".pc-play"), fill = view.querySelector(".pc-fill");
+    var playBtn = view.querySelector(".pc-play"), segs = view.querySelectorAll(".pc-seg-p");
     var curEl = view.querySelector(".pc-cur"), partEl = view.querySelector(".pc-part");
     var cur = 0;
     function offset(i) { var n = 0; for (var k = 0; k < i; k++) n += parts[k].len; return n; }
-    Array.prototype.forEach.call(view.querySelectorAll(".pc-tick"), function (el) {
-      if (total) el.style.left = (100 * offset(+el.getAttribute("data-tick")) / total) + "%";
-    });
     function load(i, at, go) {
       cur = i; audio.src = parts[i].file; audio.defaultPlaybackRate = rate; audio.playbackRate = rate;
       var seek = function () { if (at) audio.currentTime = at; if (go) play(); };
@@ -110,10 +110,16 @@
         b.querySelector(".pc-st").textContent = on && audio.src ? (audio.paused ? T.paused : T.nowPlaying) + " · " : "";
       });
       partEl.textContent = parts[cur] ? parts[cur].label : "";
+      view.querySelector(".pc-of").textContent = parts.length > 1 ? (cur + 1) + " " + T.of + " " + parts.length : "";
+      Array.prototype.forEach.call(segs, function (g, i) { g.classList.toggle("on", i === cur); });
+      update();
     }
     function update() {
       var t = offset(cur) + (audio.currentTime || 0);
-      fill.style.width = (total ? 100 * Math.min(1, t / total) : 0) + "%";
+      Array.prototype.forEach.call(segs, function (g, i) {
+        var f = i < cur ? 1 : i > cur ? 0 : (parts[i].len ? Math.min(1, (audio.currentTime || 0) / parts[i].len) : 0);
+        g.firstChild.style.width = (100 * f) + "%";
+      });
       curEl.textContent = fmt(t);
       if ("mediaSession" in navigator && navigator.mediaSession.setPositionState && audio.duration) {
         try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate, position: audio.currentTime }); } catch (e) {}
@@ -150,11 +156,11 @@
     audio.addEventListener("pause", function () { playBtn.innerHTML = ICON.play; playBtn.setAttribute("aria-label", T.play); view.classList.remove("playing"); mark(); });
     audio.addEventListener("ended", function () { if (cur < parts.length - 1) load(cur + 1, 0, true); });
 
-    view.querySelector(".pc-track").addEventListener("click", function (e) {
-      var r = this.getBoundingClientRect(), t = total * (e.clientX - r.left) / r.width;
-      for (var i = parts.length - 1; i >= 0; i--) {
-        if (t >= offset(i)) { if (i === cur && audio.readyState >= 1) audio.currentTime = t - offset(i); else load(i, t - offset(i), !audio.paused); break; }
-      }
+    Array.prototype.forEach.call(segs, function (g, i) {
+      g.addEventListener("click", function (e) {
+        var r = g.getBoundingClientRect(), at = Math.max(0, parts[i].len * (e.clientX - r.left) / r.width);
+        if (i === cur && audio.readyState >= 1) audio.currentTime = at; else load(i, at, !audio.paused);
+      });
     });
     view.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

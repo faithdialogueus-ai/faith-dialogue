@@ -15,7 +15,7 @@
       only1: "English", both: "Both", only2: "Türkçe", follow: "Follow the reader", followShort: "Follow", smaller: "Smaller text", bigger: "Bigger text",
       theme: "Light or dark page", loading: "Loading the text…", failed: "The text could not be loaded.",
       play: "Play", pause: "Pause", prev: "Previous verse", next: "Next verse", speed: "Speed",
-      readingEn: "English reading", backTo: "Back to the verse being read", tapHint: "Tap a verse to hear it.",
+      readingEn: "English reading", backTo: "Back to the verse being read", tapHint: "Tap a verse to hear it.", tapShort: "Tap a verse", hint: "Tap any verse: the reading starts there and the verse lights up as it is read.", hintOk: "Got it",
       question: "Question {n}", pdf: "PDF editions", sources: "Sources",
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
@@ -24,7 +24,7 @@
       only1: "Türkçe", both: "İki dil", only2: "English", follow: "Okuyucuyu takip et", followShort: "Takip", smaller: "Yazıyı küçült", bigger: "Yazıyı büyüt",
       theme: "Açık ya da koyu sayfa", loading: "Metin yükleniyor…", failed: "Metin yüklenemedi.",
       play: "Oynat", pause: "Duraklat", prev: "Önceki ayet", next: "Sonraki ayet", speed: "Hız",
-      readingEn: "İngilizce", backTo: "Okunan ayete dön", tapHint: "Dinlemek için bir ayete dokunun.",
+      readingEn: "İngilizce", backTo: "Okunan ayete dön", tapHint: "Dinlemek için bir ayete dokunun.", tapShort: "Bir ayete dokunun", hint: "Herhangi bir ayete dokunun: okuma oradan başlar, okunan ayet ışıklanır.", hintOk: "Anladım",
       question: "{n}. Soru", pdf: "PDF sürümleri", sources: "Kaynaklar",
       tracks: { bible: "Kitab-ı Mukaddes", quran: "Kur’an", compare: "Karşılaştırma ve sorular" }
     }
@@ -172,7 +172,7 @@
           var hdr = b.hdr || [];
           h += '<p class="tr-src">' + esc(lang === "tr" ? (hdr[2] || "") : (hdr[1] || "")) + '<span class="l2"> · ' + esc(lang === "tr" ? (hdr[1] || "") : (hdr[2] || "")) + "</span></p>";
           b.rows.forEach(function (r) {
-            h += '<div class="tr-v tr-v--' + b.p + '"' + timed(r.t, /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(r.n) || !secLabel ? r.n : secLabel + " " + r.n) + '><span class="tr-n">' + esc(r.n) + "</span><div>" + two(r.en, r.tr, "tr-t") + "</div></div>";
+            h += '<div class="tr-v tr-v--' + b.p + '"' + timed(r.t, /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(r.n) || !secLabel ? r.n : secLabel + " " + r.n) + '><span class="tr-n">' + esc(r.n) + '<i class="tr-pl" aria-hidden="true">' + ICON.play + "</i></span><div>" + two(r.en, r.tr, "tr-t") + "</div></div>";
           });
         } else if (b.k === "cmp") {
           h += '<div class="tr-cmp"' + timed(b.t, T.c) + ">";
@@ -203,6 +203,9 @@
         (doc.sources && doc.sources.length ? "<h4>" + esc(T.sources) + "</h4><p>" + doc.sources.map(function (x) {
           return esc(x.replace(/<\/?i>/g, "")).replace(/&amp;amp;/g, "&amp;");
         }).join("<br>") + "</p>" : "") + "</footer>";
+      if (store("textHint") !== "seen" && items.some(function (it) { return files[it.track]; })) {
+        h = '<div class="tr-hint"><span class="tr-hint__ic">' + ICON.play + "</span><p>" + esc(T.hint) + '</p><button type="button" data-act="hint">' + esc(T.hintOk) + "</button></div>" + h;
+      }
       body.innerHTML = h;
       tabs.innerHTML = partsSeen.map(function (p) {
         return '<a href="#tr-part-' + p + '" data-p="' + p + '" class="tr-tab tr-tab--' + p + '">' + esc(T[p]) + "</a>";
@@ -255,6 +258,7 @@
     }
     function setInfo(it) {
       info.textContent = it ? it.label : TX[lang].tracks[track];
+      if (!it && audio.paused && !audio.currentTime) { infoSub.textContent = T.tapShort; return; }
       infoSub.textContent = (lang === "tr" ? T.readingEn + " · " : "") +
         fmt(audio.currentTime) + (audio.duration ? " / " + fmt(audio.duration) : "");
     }
@@ -332,7 +336,12 @@
       } catch (e) {}
     }
     function play() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    function hideHint() {
+      store("textHint", "seen");
+      var el = body.querySelector(".tr-hint"); if (el) el.parentNode.removeChild(el);
+    }
     function seekTo(it) {
+      hideHint();
       if (!it || !files[it.track]) return;
       setTrack(it.track);
       var go = function () { audio.currentTime = it.start + 0.01; following = true; retBtn.hidden = true; play(); highlight(true); };
@@ -367,6 +376,8 @@
         var i = SIZES.indexOf(size) + (act === "bigger" ? 1 : -1);
         size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))];
         store("textSize", String(size)); view.style.setProperty("--tsize", size + "px");
+      } else if (act === "hint") {
+        hideHint();
       } else if (act === "theme") {
         light = !light; store("textTheme", light ? "light" : "dark");
         if (light) view.setAttribute("data-theme", "light"); else view.removeAttribute("data-theme");

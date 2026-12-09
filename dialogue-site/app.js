@@ -354,8 +354,8 @@
   }
 
   function ytVars(autoplay) {
-    // English subtitles on by default, whatever the site language (user's wish)
-    var v = { rel: 0, playsinline: 1, origin: location.origin, hl: lang, cc_load_policy: 1, cc_lang_pref: "en" };
+    // subtitles on by default, in the site language (user's wish)
+    var v = { rel: 0, playsinline: 1, origin: location.origin, hl: lang, cc_load_policy: 1, cc_lang_pref: lang };
     if (autoplay) v.autoplay = 1;
     return v;
   }
@@ -414,7 +414,7 @@
   // ---------- one session ----------
   function youtubeFrame(id, title, autoplay) {
     return '<div class="player__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
-      '?rel=0&hl=' + lang + "&cc_load_policy=1&cc_lang_pref=en" + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+      '?rel=0&hl=' + lang + "&cc_load_policy=1&cc_lang_pref=" + lang + (autoplay ? "&autoplay=1" : "") + '" title="' + esc(title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
   }
 
   function playerHTML(s, v) {

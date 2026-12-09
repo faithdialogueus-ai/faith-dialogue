@@ -184,6 +184,12 @@
         try { localStorage.setItem("audioRate", String(rate)); } catch (err) {}
       }
     });
+    // "Read along" picks up where the listener is: same part, the verse being heard
+    var readLink = view.querySelector(".pc-link");
+    if (readLink) readLink.addEventListener("click", function () {
+      if (!audio.src || !parts[cur] || !(audio.currentTime > 0)) return;
+      readLink.setAttribute("href", ctx.readHref + "/" + parts[cur].k + "/" + audio.currentTime.toFixed(1));
+    });
     mark();
 
     return function cleanup() {

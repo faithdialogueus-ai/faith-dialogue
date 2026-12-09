@@ -129,7 +129,7 @@
             '<div class="rp-side">' +
               '<label class="tr-follow rp-follow"><span class="rp-follow__t">' + esc(T.follow) + '</span><input type="checkbox"' + (follow ? " checked" : "") + '><span class="tr-sw rp-sw" aria-hidden="true"></span></label>' +
               '<div class="tr-spds rp-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
-                return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";
+                return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + '<span class="rp-x">×</span></button>';
               }).join("") + "</div>" +
             "</div>" +
           "</div>" +

@@ -1066,8 +1066,16 @@ body.textmode main { max-width: none; padding: 0; }
 .tr-player.rp .rp-spds button[aria-pressed="true"] { background: var(--gilt); color: #1a1408; box-shadow: 0 2px 8px rgba(214, 174, 91, .3); }
 .tr-view.has-player { padding-bottom: 11rem; }
 .tr-return { bottom: calc(max(.7rem, env(safe-area-inset-bottom)) + 9.4rem); }
-@media (max-width: 380px) {
-  .rp-ctl { flex-basis: 38%; }
+@media (max-width: 480px) {
+  .tr-player.rp { left: .5rem; right: .5rem; padding: .75rem .8rem .8rem; }
+  .rp-row { gap: .7rem; }
+  .rp-ctl { flex-basis: 36%; }
+  .tr-player.rp .rp-play { width: 3.6rem; height: 3.6rem; }
+  .tr-player.rp .rp-ic { width: 2.2rem; height: 2.2rem; }
+  .tr-player.rp .rp-spds button { font-size: .74rem; letter-spacing: -.02em; }
+  .rp-x { display: none; }
+}
+@media (max-width: 360px) {
   .tr-player.rp .rp-play { width: 3.5rem; height: 3.5rem; }
   .tr-player.rp .rp-ic { width: 2.2rem; height: 2.2rem; }
   .tr-player.rp .rp-spds button { font-size: .66rem; }

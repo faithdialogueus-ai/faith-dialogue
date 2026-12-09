@@ -11,14 +11,14 @@
     en: {
       back: "Back to the session", listen: "Just listen", english: "English reading",
       play: "Play", pause: "Pause", back15: "Back 15 seconds", fwd15: "Forward 15 seconds",
-      prev: "Previous part", next: "Next part", speed: "Speed", parts: "Parts",
+      prev: "Previous part", next: "Next part", speed: "Speed", parts: "Parts", partsHint: "Tap a part to jump to it", nowPlaying: "Now playing", paused: "Paused",
       nextSession: "Next session", readAlong: "Read along",
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
     tr: {
       back: "Oturuma dön", listen: "Sadece dinle", english: "İngilizce okuma",
       play: "Oynat", pause: "Duraklat", back15: "15 saniye geri", fwd15: "15 saniye ileri",
-      prev: "Önceki bölüm", next: "Sonraki bölüm", speed: "Hız", parts: "Bölümler",
+      prev: "Önceki bölüm", next: "Sonraki bölüm", speed: "Hız", parts: "Bölümler", partsHint: "Geçmek istediğiniz bölüme dokunun", nowPlaying: "Şimdi çalıyor", paused: "Duraklatıldı",
       nextSession: "Sonraki oturum", readAlong: "Metinle birlikte oku",
       tracks: { bible: "Kitab-ı Mukaddes", quran: "Kur’an", compare: "Karşılaştırma ve sorular" }
     }
@@ -74,11 +74,16 @@
           '<button type="button" class="pc-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
           '<button type="button" class="pc-sm" data-act="f15" aria-label="' + esc(T.fwd15) + '">' + ICON.f15 + "</button>" +
         "</div>" +
-        '<div class="pc-row"><button type="button" class="pc-spd" data-act="speed" aria-label="' + esc(T.speed) + '">' + rate + "×</button>" +
-          '<a class="pc-link" href="' + esc(ctx.readHref) + '">' + esc(T.readAlong) + "</a></div>" +
+        '<div class="pc-speeds" role="group" aria-label="' + esc(T.speed) + '"><span class="pc-sl">' + esc(T.speed) + '</span><div class="pc-seg">' +
+          SPEEDS.map(function (v) { return '<button type="button" data-speed="' + v + '" class="pc-sp' + (v === rate ? " on" : "") + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>"; }).join("") +
+        "</div></div>" +
+        '<h2 class="pc-h">' + esc(T.parts) + '<span>' + esc(T.partsHint) + "</span></h2>" +
         '<ol class="pc-parts" aria-label="' + esc(T.parts) + '">' + parts.map(function (p, i) {
-          return '<li><button type="button" data-part="' + i + '" class="pc-p pc-p--' + p.k + '"><span class="pc-dot"></span><span class="pc-pl">' + esc(p.label) + '</span><span class="pc-pt">' + fmt(p.len) + "</span></button></li>";
+          return '<li><button type="button" data-part="' + i + '" class="pc-p pc-p--' + p.k + '"><span class="pc-num">' + (i + 1) + '</span>' +
+            '<span class="pc-pl">' + esc(p.label) + '<small><span class="pc-st"></span>' + fmt(p.len) + "</small></span>" +
+            '<span class="pc-go">' + ICON.play + '<span class="pc-eq"><i></i><i></i><i></i></span></span></button></li>';
         }).join("") + "</ol>" +
+        '<a class="pc-link" href="' + esc(ctx.readHref) + '">' + esc(T.readAlong) + " →</a>" +
         (ctx.nextHref ? '<a class="pc-next" href="' + esc(ctx.nextHref) + '">' + esc(T.nextSession) + " →</a>" : "") +
         '<audio preload="none"></audio>' +
       "</div>";
@@ -101,7 +106,9 @@
     function play() { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
     function mark() {
       Array.prototype.forEach.call(view.querySelectorAll(".pc-p"), function (b) {
-        b.classList.toggle("on", +b.getAttribute("data-part") === cur);
+        var on = +b.getAttribute("data-part") === cur;
+        b.classList.toggle("on", on);
+        b.querySelector(".pc-st").textContent = on && audio.src ? (audio.paused ? T.paused : T.nowPlaying) + " · " : "";
       });
       partEl.textContent = parts[cur] ? parts[cur].label : "";
     }
@@ -140,8 +147,8 @@
       } catch (e) {}
     }
     audio.addEventListener("timeupdate", update);
-    audio.addEventListener("play", function () { playBtn.innerHTML = ICON.pause; playBtn.setAttribute("aria-label", T.pause); view.classList.add("playing"); meta(); });
-    audio.addEventListener("pause", function () { playBtn.innerHTML = ICON.play; playBtn.setAttribute("aria-label", T.play); view.classList.remove("playing"); });
+    audio.addEventListener("play", function () { playBtn.innerHTML = ICON.pause; playBtn.setAttribute("aria-label", T.pause); view.classList.add("playing"); meta(); mark(); });
+    audio.addEventListener("pause", function () { playBtn.innerHTML = ICON.play; playBtn.setAttribute("aria-label", T.play); view.classList.remove("playing"); mark(); });
     audio.addEventListener("ended", function () { if (cur < parts.length - 1) load(cur + 1, 0, true); });
 
     view.querySelector(".pc-track").addEventListener("click", function (e) {
@@ -152,8 +159,17 @@
     });
     view.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      var act = b.getAttribute("data-act"), part = b.getAttribute("data-part");
-      if (part != null) { load(+part, 0, true); return; }
+      var act = b.getAttribute("data-act"), part = b.getAttribute("data-part"), sp = b.getAttribute("data-speed");
+      if (part != null) {
+        if (+part === cur && audio.src) { if (audio.paused) play(); else audio.pause(); } else load(+part, 0, true);
+        return;
+      }
+      if (sp != null) {
+        rate = +sp; audio.defaultPlaybackRate = rate; audio.playbackRate = rate;
+        Array.prototype.forEach.call(view.querySelectorAll(".pc-sp"), function (x) { var o = +x.getAttribute("data-speed") === rate; x.classList.toggle("on", o); x.setAttribute("aria-pressed", String(o)); });
+        try { localStorage.setItem("audioRate", String(rate)); } catch (err) {}
+        return;
+      }
       if (act === "play") { if (audio.paused) { if (!audio.src) load(cur, 0, true); else play(); } else audio.pause(); }
       else if (act === "r15") jump(-15);
       else if (act === "f15") jump(15);

@@ -967,3 +967,14 @@ body.textmode main { max-width: none; padding: 0; }
 .tr-prow--one .tr-sw::after { width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); }
 .tr-prow--one .tr-follow input:checked + .tr-sw::after { transform: translateX(1.1rem); }
 .tr-return { bottom: calc(max(.8rem, env(safe-area-inset-bottom)) + 6.2rem); }
+
+/* Reading view full screen / focus mode */
+.tr-fs { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 99px; border: 1px solid var(--rule); background: none; color: var(--gilt); cursor: pointer; display: grid; place-items: center; }
+.tr-fs svg { width: 1.15rem; height: 1.15rem; }
+.tr-fsexit { display: none; position: fixed; top: max(.6rem, env(safe-area-inset-top)); right: .7rem; z-index: 7; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 1px solid var(--gilt); background: rgba(20, 26, 42, .85); color: var(--gilt); cursor: pointer; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.tr-view[data-theme="light"] .tr-fsexit { background: rgba(255, 250, 240, .92); }
+.tr-fsexit svg { width: 1.2rem; height: 1.2rem; }
+.tr-full .tr-head { display: none; }
+.tr-full .tr-fsexit { display: grid; }
+.tr-full .tr-body { padding-top: 1.2rem; }

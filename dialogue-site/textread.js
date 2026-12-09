@@ -112,13 +112,11 @@
         '<button type="button" class="tr-return" hidden>' + ICON.down + esc(T.backTo) + "</button>" +
         '<div class="tr-player" hidden>' +
           '<div class="tr-prog"><i></i></div>' +
-          '<div class="tr-prow">' +
+          '<div class="tr-pinfo"><b></b><span></span></div>' +
+          '<div class="tr-prow tr-prow--one">' +
             '<button type="button" class="tr-ic" data-act="prev" aria-label="' + esc(T.prev) + '">' + ICON.prev + "</button>" +
             '<button type="button" class="tr-play" data-act="play" aria-label="' + esc(T.play) + '">' + ICON.play + "</button>" +
             '<button type="button" class="tr-ic" data-act="next" aria-label="' + esc(T.next) + '">' + ICON.next + "</button>" +
-            '<div class="tr-pinfo"><b></b><span></span></div>' +
-          "</div>" +
-          '<div class="tr-prow2">' +
             '<label class="tr-follow" title="' + esc(T.follow) + '"><input type="checkbox" aria-label="' + esc(T.follow) + '"' + (follow ? " checked" : "") + '><span class="tr-sw" aria-hidden="true"></span><span class="tr-follow__t" aria-hidden="true">' + esc(T.followShort) + "</span></label>" +
             '<div class="tr-spds" role="group" aria-label="' + esc(T.speed) + '">' + SPEEDS.map(function (v) {
               return '<button type="button" data-speed="' + v + '" aria-pressed="' + (v === rate) + '">' + v + "×</button>";

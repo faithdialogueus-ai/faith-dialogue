@@ -1418,7 +1418,7 @@ window.SERIES = [
         pdf: "../pdfs/jonah/Jonah_Session1_The_Flight_and_the_Storm.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "3:16", youtube: "", file: "videos/jonah/session1-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "3:16", youtube: "cTFo9l2FVko", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:44", file: "../assets/jonah/session1-bible.mp3" },
@@ -1444,7 +1444,7 @@ window.SERIES = [
         pdf: "../pdfs/jonah/Jonah_Session2_Prayer_in_the_Belly_of_the_Fish.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:41", youtube: "", file: "videos/jonah/session2-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:41", youtube: "VLQug1t4ElM", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:37", file: "../assets/jonah/session2-bible.mp3" },
@@ -1470,7 +1470,7 @@ window.SERIES = [
         pdf: "../pdfs/jonah/Jonah_Session3_The_Repentance_of_Nineveh.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:29", youtube: "", file: "videos/jonah/session3-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:29", youtube: "oQhcksp1ZeE", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "1:45", file: "../assets/jonah/session3-bible.mp3" },
@@ -1496,7 +1496,7 @@ window.SERIES = [
         pdf: "../pdfs/jonah/Jonah_Session4_The_Plant_Mercy_and_the_Sign_of_Jonah.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "2:58", youtube: "", file: "videos/jonah/session4-narrated.mp4", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "2:58", youtube: "CZjYDsJHP2Y", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:40", file: "../assets/jonah/session4-bible.mp3" },

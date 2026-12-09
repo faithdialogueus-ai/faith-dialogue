@@ -106,10 +106,11 @@
     return html + "</dl>";
   }
   function actions(series, s) {
-    return '<div class="actions">' +
+    var text = s.pdf && window.TextReader;
+    return '<div class="actions actions--two">' +
       (hasVideo(s) ? '<a class="button button--solid" href="' + link(series, s) + '">' + ICON_PLAY + esc(t("watch")) + "</a>" : "") +
-      (s.pdf && window.TextReader ? '<a class="button" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("readText")) + "</a>" : "") +
-      (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "") +
+      (text ? '<a class="button button--read" href="' + link(series, s) + '/text">' + ICON_BOOK + esc(t("readListen")) + "</a>" :
+        (s.pdf ? '<a class="button" href="' + link(series, s) + '/read">' + ICON_PAGE + esc(t("readPdf")) + "</a>" : "")) +
       "</div>";
   }
 

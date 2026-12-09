@@ -779,3 +779,10 @@ body.textmode main { max-width: none; padding: 0; }
 .rl__pdf a:hover { border-color: var(--gilt); }
 .rl__pdf svg { width: 1em; height: 1em; }
 @media (prefers-reduced-motion: reduce) { .rl__main, .rl__track { transition: none; } }
+
+/* Session cards + newest session: Watch / Read & listen side by side (Dec 2026) */
+.actions--two { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 26rem; }
+.actions--two .button { flex: 1 1 8.5rem; min-width: 0; }
+.actions--two .button { justify-content: center; padding-top: .7rem; padding-bottom: .7rem; font-size: 1.05rem; }
+.button--read { border-color: var(--gilt); color: var(--papyrus); background: rgba(214, 174, 91, .1); }
+.button--read:hover { background: rgba(214, 174, 91, .18); }

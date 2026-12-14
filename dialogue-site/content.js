@@ -212,12 +212,12 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:32", youtube: "XMVhhXjI6e0", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "7:00", youtube: "a7bkREe752s", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "9:33", file: "../assets/moses/session6-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:54", file: "../assets/moses/session6-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:34", file: "../assets/moses/session6-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:54", file: "../assets/moses/session6-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "5:41", file: "../assets/moses/session6-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:42", file: "../assets/moses/session6-compare.mp3" }
         ]
       }
       /* Next session — remove the comment marks and fill in:

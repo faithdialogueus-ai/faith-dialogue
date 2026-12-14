@@ -4,7 +4,9 @@
   highlighted and the page follows it.
 
   Text + timings: read/<series>-<n>.json (made from the PDF sources; the "t"
-  fields are [track, start, end] in seconds inside that track's mp3).
+  fields are [track, start, end] in seconds inside that track's mp3). Where a
+  session also has Turkish readings (audio items with fileTr), the Turkish page
+  plays those and follows the "tt" timings instead.
 */
 (function () {
   "use strict";
@@ -73,9 +75,10 @@
     var s = ctx.session;
     var url = "read/" + ctx.series.id + "-" + s.number + ".json";
     var files = {};
+    var trAudio = lang === "tr" && (s.audio || []).some(function (a) { return a.fileTr; });
     (s.audio || []).forEach(function (a) {
       var m = /-(bible|quran|compare)\.mp3$/.exec(a.file || "");
-      if (m) files[m[1]] = a.file;
+      if (m) files[m[1]] = trAudio && a.fileTr ? a.fileTr : a.file;
     });
 
     var show = store("textShow") || "both";           // one | both | other
@@ -201,7 +204,14 @@
       return ' data-i="' + (items.length - 1) + '"';
     }
 
+    function useTr(o) {   // Turkish readings: their timings are kept in "tt"
+      if (Array.isArray(o)) { o.forEach(useTr); return; }
+      if (!o || typeof o !== "object") return;
+      if (o.tt) o.t = o.tt;
+      Object.keys(o).forEach(function (k) { if (k !== "t" && k !== "tt") useTr(o[k]); });
+    }
     function build(doc) {
+      if (trAudio) { doc = JSON.parse(JSON.stringify(doc)); useTr(doc.blocks); }
       var h = "", partsSeen = [], secLabel = "", curPart = "x";
       doc.blocks.forEach(function (b) {
         if (b.k === "part") {
@@ -323,7 +333,7 @@
     }
     function setInfo(it) {
       player.setAttribute("data-track", track || "");
-      infoTrack.textContent = TX[lang].tracks[track] + (lang === "tr" ? " · " + T.readingEn : "");
+      infoTrack.textContent = TX[lang].tracks[track] + (lang === "tr" && !trAudio ? " · " + T.readingEn : "");
       info.textContent = it ? withBook(it) : TX[lang].tracks[track];
       if (!it && audio.paused && !audio.currentTime) { infoTime.textContent = T.tapShort; infoTime.classList.add("hint"); return; }
       infoTime.classList.remove("hint");

@@ -60,7 +60,7 @@
       noSessions: "Bu seride henüz oturum yok.",
       play: "Videoyu oynat", noVideoPlay: 'Tarayıcınız bu videoyu oynatamıyor. Bunun yerine <a href="{u}">indirin</a>.',
       videoNotReady: "Bu oturumun videosu henüz hazır değil.",
-      listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", chooseReading: "Bir okuma seçin",
+      listenTitle: "Okumaları dinleyin", listenNote: "PDF’teki metinlerin İngilizce sesli okuması.", listenNoteTr: "PDF’teki metinlerin Türkçe sesli okuması.", chooseReading: "Bir okuma seçin",
       noAudioPlay: 'Tarayıcınız bu sesi çalamıyor. Bunun yerine <a href="{u}">indirin</a>.', speed: "Hız",
       video: "Video", chooseVideo: "Bir video seçin", about: "Bu oturum hakkında",
       notFound: "Bu sayfa yok. Ana sayfadan bir seri seçin.",
@@ -439,7 +439,12 @@
   var audioRate = (function () { try { var r = parseFloat(localStorage.getItem("audioRate")); return SPEEDS.indexOf(r) >= 0 ? r : 1; } catch (e) { return 1; } })();
 
   function audioTracks(s) {
-    return (s.audio || []).filter(function (a) { return a.file; });
+    return (s.audio || []).filter(function (a) { return a.file; }).map(function (a) {
+      // the Turkish page plays the Turkish readings where they exist (fileTr, lengthTr)
+      if (lang !== "tr" || !a.fileTr) return a;
+      var b = {}; for (var k in a) b[k] = a[k];
+      b.file = a.fileTr; b.length = a.lengthTr || a.length; return b;
+    });
   }
 
   function listenHTML(s) {
@@ -447,7 +452,7 @@
     if (!tracks.length) return "";
     var h = '<section class="listen" aria-labelledby="listen-title">' +
       '<div class="listen__head"><h2 id="listen-title">' + esc(t("listenTitle")) + "</h2>" +
-      "<p>" + esc(L(s, "audioNote") || t("listenNote")) + "</p></div>" +
+      "<p>" + esc(L(s, "audioNote") || t(lang === "tr" && tracks.some(function (a) { return a.fileTr; }) ? "listenNoteTr" : "listenNote")) + "</p></div>" +
       '<div class="versions listen__tracks" role="group" aria-label="' + esc(t("chooseReading")) + '">';
     tracks.forEach(function (a, i) {
       h += '<button type="button" data-a="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(L(a, "label")) +
@@ -542,6 +547,8 @@
   function renderSession(sr, s) {
     document.title = sessionName(s) + ": " + L(s, "title") + " — " + L(SITE, "name");
     var videos = (s.videos || []).filter(function (v) { return v.youtube || v.file; });
+    // a video narrated in the page language (lang: "tr") comes first
+    videos = videos.filter(function (v) { return v.lang === lang; }).concat(videos.filter(function (v) { return v.lang !== lang; }));
     var card = textCard(sr, s);
     var html = crumbs([{ text: L(SITE, "name"), href: "#/" }, { text: L(sr, "title"), href: link(sr) }, { text: sessionName(s) }]) +
       '<div class="page-head"><p class="page-head__num">' + esc(t("seriesSession", { t: L(sr, "title"), n: s.number })) + "</p><h1>" + esc(L(s, "title")) + "</h1></div>" +

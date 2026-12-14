@@ -182,12 +182,13 @@ window.SERIES = [
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:40", youtube: "GEGWA1AiN8Q", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "10:40", youtube: "GEGWA1AiN8Q", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
+          { label: "Narrated story (Turkish narration)", length: "10:53", youtube: "4gom0cRqvis", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "10:54", file: "../assets/moses/session5-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "7:19", file: "../assets/moses/session5-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:08", file: "../assets/moses/session5-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "10:54", file: "../assets/moses/session5-bible.mp3", lengthTr: "11:42", fileTr: "../assets/moses/tr/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "7:19", file: "../assets/moses/session5-quran.mp3", lengthTr: "9:02", fileTr: "../assets/moses/tr/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:08", file: "../assets/moses/session5-compare.mp3", lengthTr: "5:52", fileTr: "../assets/moses/tr/session5-compare.mp3" }
         ]
       }
       ,{

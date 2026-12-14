@@ -16,7 +16,7 @@
       tracks: { bible: "Bible", quran: "Qur’an", compare: "Side by side & questions" }
     },
     tr: {
-      back: "Oturuma dön", listen: "Sadece dinle", english: "İngilizce okuma",
+      back: "Oturuma dön", listen: "Sadece dinle", english: "İngilizce okuma", turkish: "Türkçe okuma",
       play: "Oynat", pause: "Duraklat", back15: "15 saniye geri", fwd15: "15 saniye ileri",
       prev: "Önceki bölüm", next: "Sonraki bölüm", speed: "Hız", parts: "Bölümler", partsHint: "Geçmek istediğiniz bölüme dokunun", nowPlaying: "Şimdi çalıyor", paused: "Duraklatıldı",
       nextSession: "Sonraki oturum", readAlong: "Metinle birlikte oku", nowPart: "Bölüm", of: "/",
@@ -51,9 +51,12 @@
   function render(ctx) {
     var lang = ctx.lang === "tr" ? "tr" : "en", T = TX[lang], s = ctx.session;
     var parts = [];
+    // the Turkish page plays the Turkish readings where they exist (fileTr, lengthTr)
+    var trAudio = lang === "tr" && (s.audio || []).some(function (a) { return a.fileTr; });
     (s.audio || []).forEach(function (a) {
       var m = /-(bible|quran|compare)\.mp3$/.exec(a.file || "");
-      if (m) parts.push({ k: m[1], file: a.file, len: parseLen(a.length), label: T.tracks[m[1]] });
+      var tr = trAudio && a.fileTr;
+      if (m) parts.push({ k: m[1], file: tr ? a.fileTr : a.file, len: parseLen(tr ? a.lengthTr : a.length), label: T.tracks[m[1]] });
     });
     var rate = 1; try { var r = parseFloat(localStorage.getItem("audioRate")); if (SPEEDS.indexOf(r) >= 0) rate = r; } catch (e) {}
     var total = parts.reduce(function (n, p) { return n + p.len; }, 0);
@@ -64,7 +67,7 @@
         '<header class="pc-top"><a class="pc-backlink" href="' + esc(ctx.backHref) + '">' + ICON.back + esc(T.back) + "</a></header>" +
         '<div class="pc-art">' + (ctx.poster ? '<img src="' + esc(ctx.poster) + '" alt="">' : "") + "</div>" +
         '<div class="pc-meta"><h1>' + esc(ctx.sessionTitle) + "</h1><p>" + esc(ctx.seriesTitle) + "</p>" +
-          (lang === "tr" ? '<p class="pc-note">' + esc(T.english) + " · " + fmt(total) + "</p>" : '<p class="pc-note">' + fmt(total) + "</p>") + "</div>" +
+          (lang === "tr" ? '<p class="pc-note">' + esc(trAudio ? T.turkish : T.english) + " · " + fmt(total) + "</p>" : '<p class="pc-note">' + fmt(total) + "</p>") + "</div>" +
         '<div class="pc-bar">' +
           '<div class="pc-now"><span class="pc-now__k">' + esc(T.nowPart) + '</span><span class="pc-part"></span><span class="pc-of"></span></div>' +
           '<div class="pc-track">' + parts.map(function (p, i) {

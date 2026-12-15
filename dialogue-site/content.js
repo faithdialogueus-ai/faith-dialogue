@@ -1545,9 +1545,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:46", youtube: "RYEgiiiC71I", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:28", file: "../assets/jacob/session1-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:42", file: "../assets/jacob/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/jacob/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:16", file: "../assets/jacob/session1-bible.mp3", lengthTr: "2:24", fileTr: "../assets/jacob/tr/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:31", file: "../assets/jacob/session1-quran.mp3", lengthTr: "1:43", fileTr: "../assets/jacob/tr/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:46", file: "../assets/jacob/session1-compare.mp3", lengthTr: "5:41", fileTr: "../assets/jacob/tr/session1-compare.mp3" }
         ]
       }
       ,{
@@ -1571,9 +1571,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:49", youtube: "KgEfEXCZSn0", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:11", file: "../assets/jacob/session2-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:16", file: "../assets/jacob/session2-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:59", file: "../assets/jacob/session2-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:33", file: "../assets/jacob/session2-bible.mp3", lengthTr: "5:55", fileTr: "../assets/jacob/tr/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:08", file: "../assets/jacob/session2-quran.mp3", lengthTr: "1:18", fileTr: "../assets/jacob/tr/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:52", file: "../assets/jacob/session2-compare.mp3", lengthTr: "5:38", fileTr: "../assets/jacob/tr/session2-compare.mp3" }
         ]
       }
       ,{
@@ -1597,9 +1597,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:51", youtube: "ZlR6j_RWurU", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:36", file: "../assets/jacob/session3-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:11", file: "../assets/jacob/session3-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:19", file: "../assets/jacob/session3-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:11", file: "../assets/jacob/session3-bible.mp3", lengthTr: "4:16", fileTr: "../assets/jacob/tr/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:33", file: "../assets/jacob/session3-quran.mp3", lengthTr: "3:16", fileTr: "../assets/jacob/tr/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:28", file: "../assets/jacob/session3-compare.mp3", lengthTr: "6:16", fileTr: "../assets/jacob/tr/session3-compare.mp3" }
         ]
       }
       ,{
@@ -1623,9 +1623,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:37", youtube: "dmnvn6JEBuo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:31", file: "../assets/jacob/session4-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:15", file: "../assets/jacob/session4-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:40", file: "../assets/jacob/session4-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:05", file: "../assets/jacob/session4-bible.mp3", lengthTr: "4:18", fileTr: "../assets/jacob/tr/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:04", file: "../assets/jacob/session4-quran.mp3", lengthTr: "1:13", fileTr: "../assets/jacob/tr/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:40", file: "../assets/jacob/session4-compare.mp3", lengthTr: "5:12", fileTr: "../assets/jacob/tr/session4-compare.mp3" }
         ]
       }
       ,{
@@ -1649,9 +1649,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:36", youtube: "VeWNUeSsIE8", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:34", file: "../assets/jacob/session5-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:32", file: "../assets/jacob/session5-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/jacob/session5-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:10", file: "../assets/jacob/session5-bible.mp3", lengthTr: "3:20", fileTr: "../assets/jacob/tr/session5-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:12", file: "../assets/jacob/session5-quran.mp3", lengthTr: "3:03", fileTr: "../assets/jacob/tr/session5-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:15", file: "../assets/jacob/session5-compare.mp3", lengthTr: "5:48", fileTr: "../assets/jacob/tr/session5-compare.mp3" }
         ]
       }
     ]

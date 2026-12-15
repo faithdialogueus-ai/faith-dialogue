@@ -24,7 +24,7 @@
 window.SITE = {
   name: "Faith Dialogues",
   // The session shown as "Newest session" on the home page. Remove this line to show the last session added.
-  latest: { series: "moses", session: 5 },
+  latest: { series: "moses", session: 6 },
   tagline: "Christians and Muslims reading the Bible and the Qur’an side by side. Each session has a video and a PDF of the readings.",
   tr: {
     tagline: "Hristiyanlar ve Müslümanlar, Kitab-ı Mukaddes’i ve Kur’an’ı yan yana okuyor. Her oturumun bir videosu ve okumaların bir PDF’i var."

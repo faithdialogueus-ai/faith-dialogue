@@ -1696,7 +1696,7 @@ window.SERIES = [
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:26", file: "../assets/job/session1-bible.mp3", lengthTr: "3:38", fileTr: "../assets/job/tr/session1-bible.mp3" },
           { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:33", file: "../assets/job/session1-quran.mp3", lengthTr: "3:09", fileTr: "../assets/job/tr/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:39", file: "../assets/job/session1-compare.mp3", lengthTr: "4:59", fileTr: "../assets/job/tr/session1-compare.mp3" }
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:38", file: "../assets/job/session1-compare.mp3", lengthTr: "5:01", fileTr: "../assets/job/tr/session1-compare.mp3" }
         ]
       }
       ,{

@@ -1299,9 +1299,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:52", youtube: "_OWE94kf_uo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:21", file: "../assets/zechariah-john/session1-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "4:14", file: "../assets/zechariah-john/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:33", file: "../assets/zechariah-john/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "2:56", file: "../assets/zechariah-john/session1-bible.mp3", lengthTr: "3:04", fileTr: "../assets/zechariah-john/tr/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:45", file: "../assets/zechariah-john/session1-quran.mp3", lengthTr: "4:42", fileTr: "../assets/zechariah-john/tr/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:41", file: "../assets/zechariah-john/session1-compare.mp3", lengthTr: "6:05", fileTr: "../assets/zechariah-john/tr/session1-compare.mp3" }
         ]
       }
       ,{
@@ -1325,9 +1325,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:59", youtube: "seeLlX7g0mo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:30", file: "../assets/zechariah-john/session2-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:37", file: "../assets/zechariah-john/session2-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:20", file: "../assets/zechariah-john/session2-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:08", file: "../assets/zechariah-john/session2-bible.mp3", lengthTr: "3:36", fileTr: "../assets/zechariah-john/tr/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:24", file: "../assets/zechariah-john/session2-quran.mp3", lengthTr: "3:11", fileTr: "../assets/zechariah-john/tr/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:22", file: "../assets/zechariah-john/session2-compare.mp3", lengthTr: "5:58", fileTr: "../assets/zechariah-john/tr/session2-compare.mp3" }
         ]
       }
       ,{
@@ -1351,9 +1351,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:33", youtube: "No_OoX2o5Io", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:42", file: "../assets/zechariah-john/session3-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:33", file: "../assets/zechariah-john/session3-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:31", file: "../assets/zechariah-john/session3-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:52", file: "../assets/zechariah-john/session3-bible.mp3", lengthTr: "7:08", fileTr: "../assets/zechariah-john/tr/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:16", file: "../assets/zechariah-john/session3-quran.mp3", lengthTr: "2:45", fileTr: "../assets/zechariah-john/tr/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:09", file: "../assets/zechariah-john/session3-compare.mp3", lengthTr: "5:39", fileTr: "../assets/zechariah-john/tr/session3-compare.mp3" }
         ]
       }
       ,{
@@ -1377,9 +1377,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:08", youtube: "hfRYUQT72Wc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:44", file: "../assets/zechariah-john/session4-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:46", file: "../assets/zechariah-john/session4-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:11", file: "../assets/zechariah-john/session4-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:24", file: "../assets/zechariah-john/session4-bible.mp3", lengthTr: "4:00", fileTr: "../assets/zechariah-john/tr/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:32", file: "../assets/zechariah-john/session4-quran.mp3", lengthTr: "2:10", fileTr: "../assets/zechariah-john/tr/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:43", file: "../assets/zechariah-john/session4-compare.mp3", lengthTr: "5:15", fileTr: "../assets/zechariah-john/tr/session4-compare.mp3" }
         ]
       }
     ]

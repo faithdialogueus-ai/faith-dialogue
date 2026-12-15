@@ -975,9 +975,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:37", youtube: "4NR91I9CiyQ", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:05", file: "../assets/david/session1-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:12", file: "../assets/david/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:50", file: "../assets/david/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:16", file: "../assets/david/session1-bible.mp3", lengthTr: "7:09", fileTr: "../assets/david/tr/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:45", file: "../assets/david/session1-quran.mp3", lengthTr: "4:05", fileTr: "../assets/david/tr/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:15", file: "../assets/david/session1-compare.mp3", lengthTr: "4:30", fileTr: "../assets/david/tr/session1-compare.mp3" }
         ]
       }
       ,{
@@ -1001,9 +1001,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:18", youtube: "3fjmuLrgqFY", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:17", file: "../assets/david/session2-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "3:12", file: "../assets/david/session2-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:35", file: "../assets/david/session2-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:05", file: "../assets/david/session2-bible.mp3", lengthTr: "3:15", fileTr: "../assets/david/tr/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:50", file: "../assets/david/session2-quran.mp3", lengthTr: "3:52", fileTr: "../assets/david/tr/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:03", file: "../assets/david/session2-compare.mp3", lengthTr: "4:23", fileTr: "../assets/david/tr/session2-compare.mp3" }
         ]
       }
       ,{
@@ -1027,9 +1027,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:37", youtube: "_2dR_Gz3UWc", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:24", file: "../assets/david/session3-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:58", file: "../assets/david/session3-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:54", file: "../assets/david/session3-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:56", file: "../assets/david/session3-bible.mp3", lengthTr: "5:14", fileTr: "../assets/david/tr/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:44", file: "../assets/david/session3-quran.mp3", lengthTr: "2:12", fileTr: "../assets/david/tr/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:23", file: "../assets/david/session3-compare.mp3", lengthTr: "4:46", fileTr: "../assets/david/tr/session3-compare.mp3" }
         ]
       }
       ,{
@@ -1053,9 +1053,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:27", youtube: "RX-HpzyB8ak", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:17", file: "../assets/david/session4-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:23", file: "../assets/david/session4-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:46", file: "../assets/david/session4-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "3:52", file: "../assets/david/session4-bible.mp3", lengthTr: "4:21", fileTr: "../assets/david/tr/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "2:05", file: "../assets/david/session4-quran.mp3", lengthTr: "3:12", fileTr: "../assets/david/tr/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:50", file: "../assets/david/session4-compare.mp3", lengthTr: "4:07", fileTr: "../assets/david/tr/session4-compare.mp3" }
         ]
       }
     ]

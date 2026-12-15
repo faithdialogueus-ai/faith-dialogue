@@ -1817,9 +1817,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:21", youtube: "giJgxR1Y6Ds", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:51", file: "../assets/elijah-elisha/session1-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "0:59", file: "../assets/elijah-elisha/session1-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "2:49", file: "../assets/elijah-elisha/session1-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "4:19", file: "../assets/elijah-elisha/session1-bible.mp3", lengthTr: "4:26", fileTr: "../assets/elijah-elisha/tr/session1-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "0:54", file: "../assets/elijah-elisha/session1-quran.mp3", lengthTr: "1:09", fileTr: "../assets/elijah-elisha/tr/session1-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:32", file: "../assets/elijah-elisha/session1-compare.mp3", lengthTr: "3:50", fileTr: "../assets/elijah-elisha/tr/session1-compare.mp3" }
         ]
       }
       ,{
@@ -1843,9 +1843,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:58", youtube: "03q9cXtIbGo", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:50", file: "../assets/elijah-elisha/session2-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:27", file: "../assets/elijah-elisha/session2-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:53", file: "../assets/elijah-elisha/session2-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:16", file: "../assets/elijah-elisha/session2-bible.mp3", lengthTr: "5:59", fileTr: "../assets/elijah-elisha/tr/session2-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:17", file: "../assets/elijah-elisha/session2-quran.mp3", lengthTr: "1:25", fileTr: "../assets/elijah-elisha/tr/session2-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "5:10", file: "../assets/elijah-elisha/session2-compare.mp3", lengthTr: "5:40", fileTr: "../assets/elijah-elisha/tr/session2-compare.mp3" }
         ]
       }
       ,{
@@ -1869,9 +1869,9 @@ window.SERIES = [
           { label: "Narrated story", length: "3:11", youtube: "vYdWt3W-el4", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "7:26", file: "../assets/elijah-elisha/session3-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:41", file: "../assets/elijah-elisha/session3-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "3:53", file: "../assets/elijah-elisha/session3-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:43", file: "../assets/elijah-elisha/session3-bible.mp3", lengthTr: "7:10", fileTr: "../assets/elijah-elisha/tr/session3-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:29", file: "../assets/elijah-elisha/session3-quran.mp3", lengthTr: "1:59", fileTr: "../assets/elijah-elisha/tr/session3-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:54", file: "../assets/elijah-elisha/session3-compare.mp3", lengthTr: "5:13", fileTr: "../assets/elijah-elisha/tr/session3-compare.mp3" }
         ]
       }
       ,{
@@ -1895,9 +1895,9 @@ window.SERIES = [
           { label: "Narrated story", length: "2:55", youtube: "BrnWLqO5EME", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
-          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:03", file: "../assets/elijah-elisha/session4-bible.mp3" },
-          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:57", file: "../assets/elijah-elisha/session4-quran.mp3" },
-          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:02", file: "../assets/elijah-elisha/session4-compare.mp3" }
+          { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "5:16", file: "../assets/elijah-elisha/session4-bible.mp3", lengthTr: "6:04", fileTr: "../assets/elijah-elisha/tr/session4-bible.mp3" },
+          { label: "Qur’an", tr: { label: "Kur’an" }, length: "1:41", file: "../assets/elijah-elisha/session4-quran.mp3", lengthTr: "2:28", fileTr: "../assets/elijah-elisha/tr/session4-quran.mp3" },
+          { label: "Side by side & questions", tr: { label: "Karşılaştırma ve sorular" }, length: "4:36", file: "../assets/elijah-elisha/session4-compare.mp3", lengthTr: "5:11", fileTr: "../assets/elijah-elisha/tr/session4-compare.mp3" }
         ]
       }
     ]

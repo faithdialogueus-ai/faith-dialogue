@@ -208,8 +208,8 @@ window.SERIES = [
           quran: ["A’râf 7:142–145, 171", "Meryem 19:51–52", "Nisâ 4:164", "Bakara 2:63", "En’âm 6:151–153"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/moses/session6-card.jpg",
-        poster: "../assets/moses/session6-poster.jpg",
+        image: "../assets/moses/session6-card-v2.jpg",
+        poster: "../assets/moses/session6-poster-v2.jpg",
         pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
@@ -676,8 +676,8 @@ window.SERIES = [
           quran: ["Yûsuf 12:94–111", "Mü’min 40:34", "En’âm 6:84"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/joseph/session6-card.jpg",
-        poster: "../assets/joseph/session6-poster.jpg",
+        image: "../assets/joseph/session6-card-v2.jpg",
+        poster: "../assets/joseph/session6-poster-v2.jpg",
         pdf: "../pdfs/joseph/Joseph_Session6_Reunion_and_Legacy.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
@@ -1220,8 +1220,8 @@ window.SERIES = [
           quran: ["Nisâ 4:157–158", "Âl-i İmrân 3:54–55", "Meryem 19:33"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/jesus/session6-card.jpg",
-        poster: "../assets/jesus/session6-poster.jpg",
+        image: "../assets/jesus/session6-card-v2.jpg",
+        poster: "../assets/jesus/session6-poster-v2.jpg",
         pdf: "../pdfs/jesus/Jesus_Session6_The_Cross_the_Ascension_and_the_Resurrection.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [

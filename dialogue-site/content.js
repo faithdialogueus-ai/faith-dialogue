@@ -208,12 +208,12 @@ window.SERIES = [
           quran: ["A’râf 7:142–145, 171", "Meryem 19:51–52", "Nisâ 4:164", "Bakara 2:63", "En’âm 6:151–153"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/moses/session6-card.jpg",
-        poster: "../assets/moses/session6-poster.jpg",
+        image: "../assets/moses/session6-card-v2.jpg",
+        poster: "../assets/moses/session6-poster-v2.jpg",
         pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "7:00", youtube: "a7bkREe752s", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "6:54", youtube: "ofERr5j6Q4Y", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:54", file: "../assets/moses/session6-bible.mp3", lengthTr: "8:51", fileTr: "../assets/moses/tr/session6-bible.mp3" },

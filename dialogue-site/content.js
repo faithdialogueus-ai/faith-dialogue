@@ -177,13 +177,13 @@ window.SERIES = [
           quran: ["Şuarâ 26:52–68", "Duhân 44:23–31", "Tâ-Hâ 20:77–79", "Yunus 10:88–92", "A’râf 7:136–137", "Bakara 2:49–50", "Zuhruf 43:55–56"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/moses/session5-card.jpg",
-        poster: "../assets/moses/session5-poster.jpg",
+        image: "../assets/moses/session5-card-v2.jpg",
+        poster: "../assets/moses/session5-poster-v2.jpg",
         pdf: "../assets/moses/Moses_Session5_Crossing_the_Sea.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "10:40", youtube: "GEGWA1AiN8Q", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
-          { label: "Narrated story (Turkish narration)", length: "10:53", youtube: "4gom0cRqvis", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
+          { label: "Narrated story", length: "4:45", youtube: "D2UJxftrECQ", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
+          { label: "Narrated story (Turkish narration)", length: "5:04", youtube: "IEdRyz8cE2Y", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "10:54", file: "../assets/moses/session5-bible.mp3", lengthTr: "11:26", fileTr: "../assets/moses/tr/session5-bible.mp3" },

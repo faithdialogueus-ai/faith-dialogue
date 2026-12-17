@@ -214,7 +214,7 @@ window.SERIES = [
         pdfNote: "English and Turkish, side by side",
         videos: [
           { label: "Narrated story", length: "6:54", youtube: "ofERr5j6Q4Y", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
-          { label: "Narrated story (Turkish narration)", length: "7:39", youtube: "UAvNSQFKNrI", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
+          { label: "Narrated story (Turkish narration)", length: "7:37", youtube: "1zgJN8OwItk", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "8:54", file: "../assets/moses/session6-bible.mp3", lengthTr: "8:51", fileTr: "../assets/moses/tr/session6-bible.mp3" },

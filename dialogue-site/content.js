@@ -213,7 +213,7 @@ window.SERIES = [
         pdf: "../pdfs/moses/Moses_Session6_Sinai_and_the_Tablets.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "6:54", youtube: "ofERr5j6Q4Y", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
+          { label: "Narrated story", length: "6:54", youtube: "CzsekrwZlno", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } },
           { label: "Narrated story (Turkish narration)", length: "7:37", youtube: "1zgJN8OwItk", file: "", lang: "tr", tr: { label: "Anlatımlı hikâye (Türkçe)" } }
         ],
         audio: [

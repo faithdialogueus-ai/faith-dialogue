@@ -968,8 +968,8 @@ window.SERIES = [
           quran: ["Bakara 2:246–251"],
           pdfNote: "İngilizce ve Türkçe, yan yana"
         },
-        image: "../assets/david/session1-card.jpg",
-        poster: "../assets/david/session1-poster.jpg",
+        image: "../assets/david/session1-card-v2.jpg",
+        poster: "../assets/david/session1-poster-v2.jpg",
         pdf: "../pdfs/david/David_Session1_The_Shepherd_and_the_Giant.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [

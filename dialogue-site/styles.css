@@ -84,12 +84,16 @@ a { color: inherit; }
 .mark__ring--q { animation-delay: 0s; }
 /* mirror the left circle so it draws from its left edge while the right one draws from its right edge */
 .mark__ring--b { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
-.mark__lens { opacity: 0; animation: glow 1.2s ease-out 1.3s forwards; }
+.mark__lens { opacity: 0; animation: glow .4s ease-out 1.3s forwards; }
+/* the shared middle fills with gold from its edges inward */
+.mark__hole { transform-box: fill-box; transform-origin: center; animation: fill-in 1.4s ease-in-out 1.3s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes glow { to { opacity: 1; } }
+@keyframes fill-in { to { transform: scale(0); } }
 @media (prefers-reduced-motion: reduce) {
   .mark__ring { animation: none; stroke-dashoffset: 0; }
   .mark__lens { animation: none; opacity: 1; }
+  .mark__hole { animation: none; transform: scale(0); }
 }
 
 /* English / Türkçe */

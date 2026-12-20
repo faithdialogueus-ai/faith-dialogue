@@ -973,7 +973,7 @@ window.SERIES = [
         pdf: "../pdfs/david/David_Session1_The_Shepherd_and_the_Giant.pdf",
         pdfNote: "English and Turkish, side by side",
         videos: [
-          { label: "Narrated story", length: "6:00", youtube: "qHdn-KjQu1Q", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
+          { label: "Narrated story", length: "6:00", youtube: "tj0QeLhlrOg", file: "", tr: { label: "Anlatımlı hikâye (İngilizce, Türkçe altyazılı)" } }
         ],
         audio: [
           { label: "Bible", tr: { label: "Kitab-ı Mukaddes" }, length: "6:16", file: "../assets/david/session1-bible.mp3", lengthTr: "7:09", fileTr: "../assets/david/tr/session1-bible.mp3" },

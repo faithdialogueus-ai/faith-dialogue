@@ -36,7 +36,7 @@ window.SERIES = [
     id: "moses",
     title: "Moses in the Bible and the Qur’an",
     summary: "The life of Moses, read session by session in Exodus and in the Qur’an.",
-    image: "assets/moses/series.jpg",
+    image: "assets/moses/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008 (Session 4 uses a working translation). " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -244,7 +244,7 @@ window.SERIES = [
     id: "noah",
     title: "Noah in the Bible and the Qur’an",
     summary: "The story of Noah, read session by session in Genesis and in the Qur’an.",
-    image: "../assets/noah/series.jpg",
+    image: "../assets/noah/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -373,7 +373,7 @@ window.SERIES = [
     id: "abraham",
     title: "Abraham in the Bible and the Qur’an",
     summary: "The story of Abraham, the friend of God, read session by session in Genesis and in the Qur’an.",
-    image: "../assets/abraham/series.jpg",
+    image: "../assets/abraham/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -522,7 +522,7 @@ window.SERIES = [
     id: "joseph",
     title: "Joseph in the Bible and the Qur’an",
     summary: "The story of Joseph, read session by session in Genesis and in Surah Yusuf.",
-    image: "../assets/joseph/series.jpg",
+    image: "../assets/joseph/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -697,7 +697,7 @@ window.SERIES = [
     id: "adam",
     title: "Adam in the Bible and the Qur’an",
     summary: "The story of Adam, the first human being, read session by session in Genesis and in the Qur’an.",
-    image: "../assets/adam/series.jpg",
+    image: "../assets/adam/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -820,7 +820,7 @@ window.SERIES = [
     id: "solomon",
     title: "Solomon in the Bible and the Qur’an",
     summary: "The story of Solomon, son of David, king and prophet, read session by session in the First Book of Kings and in the Qur’an.",
-    image: "../assets/solomon/series.jpg",
+    image: "../assets/solomon/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -943,7 +943,7 @@ window.SERIES = [
     id: "david",
     title: "David in the Bible and the Qur’an",
     summary: "The story of David, the shepherd who became king, singer of the Psalms and a servant who turned to God, read session by session in the Bible and in the Qur’an.",
-    image: "../assets/david/series.jpg",
+    image: "../assets/david/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1066,7 +1066,7 @@ window.SERIES = [
     id: "jesus",
     title: "Jesus in the Bible and the Qur’an",
     summary: "Jesus, the Messiah, son of Mary, honored in both books: his family, birth, miracles, teaching, who he is, the end of his earthly life and his return, read session by session in the Gospels and in the Qur’an.",
-    image: "../assets/jesus/series.jpg",
+    image: "../assets/jesus/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1267,7 +1267,7 @@ window.SERIES = [
     id: "zechariah-john",
     title: "Zechariah and John in the Bible and the Qur’an",
     summary: "The old priest Zechariah and his son John the Baptist (Yahya), honored in both books: a prayer answered in old age, a name chosen by God, a voice in the wilderness who points to Jesus, and a prophet who died for the truth.",
-    image: "../assets/zechariah-john/series.jpg",
+    image: "../assets/zechariah-john/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1390,7 +1390,7 @@ window.SERIES = [
     id: "jonah",
     title: "Jonah in the Bible and the Qur’an",
     summary: "Jonah, the prophet of the great fish, honored in both books: his flight and the storm, his prayer from the darkness, the repentance of Nineveh, and God’s mercy wider than a prophet’s anger, read session by session in the Bible and in the Qur’an.",
-    image: "../assets/jonah/series.jpg",
+    image: "../assets/jonah/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1513,7 +1513,7 @@ window.SERIES = [
     id: "jacob",
     title: "Jacob in the Bible and the Qur’an",
     summary: "Jacob, son of Isaac and father of the twelve tribes, honored in both books: the twins and the birthright, the stairway at Bethel, Rachel and Leah, the night he became Israel, and his last testament to his sons, read session by session in the Bible and in the Qur’an. A prequel to our Joseph series.",
-    image: "../assets/jacob/series.jpg",
+    image: "../assets/jacob/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1662,7 +1662,7 @@ window.SERIES = [
     id: "job",
     title: "Job in the Bible and the Qur’an",
     summary: "Job, the great example of patience, honored in both books: a blameless man tested by loss and sickness, his cry from the ashes, God’s answer, and the mercy that restored him, read session by session in the Bible and in the Qur’an.",
-    image: "../assets/job/series.jpg",
+    image: "../assets/job/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",
@@ -1785,7 +1785,7 @@ window.SERIES = [
     id: "elijah-elisha",
     title: "Elijah and Elisha in the Bible and the Qur’an",
     summary: "Elijah, the prophet of Mount Carmel, and Elisha, who received his cloak, honored in both books: the drought and the widow, the fire on Carmel, the gentle whisper and the chariot of fire, and the legacy Elisha carried on, read session by session in the Bible and in the Qur’an.",
-    image: "../assets/elijah-elisha/series.jpg",
+    image: "../assets/elijah-elisha/series-v2.jpg",
     sources: "Bible quotations: New International Version (NIV); Turkish: Kutsal Kitap, Yeni Çeviri © The Bible Society in Turkey (Kitab-ı Mukaddes Şirketi) & " +
       "The Translation Trust / Yeni Yaşam Yayınları, 2001, 2008. " +
       "Qur’an quotations: Ali Ünal, The Qur’an with Annotated Interpretation in Modern English.",

@@ -23,7 +23,7 @@
 
   var TEXT = {
     en: {
-      skip: "Skip to content", langGroup: "Language",
+      skip: "Skip to content", langGroup: "Language", menu: "Main menu",
       footer: " — videos and readings from our study sessions.",
       breadcrumb: "Breadcrumb", session: "Session", sessionN: "Session {n}", seriesSession: "{t}, session {n}",
       sessions: function (n) { return n + (n === 1 ? " session" : " sessions"); },
@@ -45,7 +45,7 @@
       readText: "Read the text", readTextNote: "Large text, made for phones. While you listen, the verse being read lights up.", readListen: "Listen & read", pdfDownload: "Download as PDF:", startReading: "Start reading", justListen: "Start listening", listenFrom: "Or listen, with the text following along:"
     },
     tr: {
-      skip: "İçeriğe geç", langGroup: "Dil",
+      skip: "İçeriğe geç", langGroup: "Dil", menu: "Ana menü",
       footer: " — çalışma oturumlarımızın videoları ve okumaları.",
       breadcrumb: "Konum", session: "Oturum", sessionN: "{n}. Oturum", seriesSession: "{t}, {n}. oturum",
       sessions: function (n) { return n + " oturum"; },
@@ -306,7 +306,7 @@
         '<span class="series-item__count">' + count(sr.sessions.length) + "</span>" +
         "</li>";
     });
-    main.innerHTML = html + "</ul>";
+    main.innerHTML = html + "</ul>" + (window.ScriptureTools ? ScriptureTools.home(lang) : "");
   }
 
   // ---------- one series ----------
@@ -620,7 +620,11 @@
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
     document.body.classList.toggle("inner", parts.length > 0);
     if (readerCleanup) { readerCleanup(); readerCleanup = null; }
+    markMenu(parts[0]);
     if (!parts.length) renderHome();
+    else if (window.ScriptureTools && ScriptureTools.has(parts)) {
+      readerCleanup = ScriptureTools.render({ main: main, lang: lang, parts: parts, siteName: L(SITE, "name"), crumbs: crumbs });
+    }
     else {
       var sr = SERIES.filter(function (x) { return x.id === parts[0]; })[0];
       if (!sr) notFound();
@@ -649,6 +653,14 @@
     if (location.hash && !keepPlace) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
 
+  // the menu under the site name: Series, Explore, Ask AI (the last two are in tools.js)
+  function markMenu(first) {
+    var on = first === "explore" || first === "ask" ? first : "series";
+    Array.prototype.forEach.call(document.querySelectorAll("#site-nav a"), function (a) {
+      if (a.getAttribute("data-nav") === on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+
   // the parts of the page outside <main>, and the language switch
   function chrome() {
     document.documentElement.lang = lang;
@@ -656,6 +668,15 @@
     document.getElementById("footer-text").textContent = L(SITE, "name") + t("footer");
     var skip = document.querySelector(".skip");
     if (skip) skip.textContent = t("skip");
+    var nav = document.getElementById("site-nav");
+    if (nav && window.ScriptureTools) {
+      nav.hidden = false;
+      nav.setAttribute("aria-label", t("menu"));
+      Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) {
+        var k = a.getAttribute("data-nav");
+        a.textContent = k === "series" ? t("seriesTitle") : ScriptureTools.name(k, lang);
+      });
+    }
     var group = document.getElementById("lang-switch");
     if (group) {
       group.setAttribute("aria-label", t("langGroup"));

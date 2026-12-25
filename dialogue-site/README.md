@@ -8,6 +8,7 @@ A website for the dialogue group. The site holds several **series** (for example
 |---|---|
 | `content.js` | **Everything you edit:** the site name, the series, and the sessions. |
 | `index.html`, `styles.css`, `app.js` | The website itself. No need to change these. |
+| `tools.js`, `tools.css` | The scripture tools: Verses, Word-by-Word, Hadith, and the three AI companions. |
 | `pdfs/<series>/` | The PDFs of each series (for example `pdfs/moses/`). |
 | `videos/<series>/` | Video files (optional — YouTube can be used instead). |
 | `assets/<series>/` | Pictures: one for the series, one per session (1280×720). |
@@ -37,6 +38,17 @@ The site has an **English / Türkçe** switch at the top. It remembers the choic
 
 - To send someone the Turkish version, add `?lang=tr` to the link: `https://faithdialogues.org/?lang=tr` (or `?lang=en` for English).
 - In `content.js`, each item can have a `tr` block with the Turkish version of its fields (`title`, `summary`, `bible`, `quran`, `pdfNote`, video and audio `label`). A field without a Turkish version is shown in English.
+
+## The scripture tools (Explore and Ask AI)
+
+Addresses: `/#/explore/verses`, `/#/explore/wbw`, `/#/explore/hadith`, `/#/ask/muslim`, `/#/ask/bible`, `/#/ask/dialogue`. A series cannot use `explore` or `ask` as its `id`.
+
+- The verses, hadiths and AI answers come from a separate, private app (HudAI, running at `seekersoflight.fly.dev`). If it is down, the tools show a message and the rest of the site keeps working.
+- The browser asks this site for `/api/…`, and `functions/api/[[path]].js` in the main folder passes it on. This is a Cloudflare Pages function, so the tools work only where the site is hosted on Cloudflare Pages, not on GitHub Pages.
+- All English and Turkish texts of the tools are at the top of `tools.js`.
+- Turkish and Urdu hadiths are switched off, because their numbering does not match the Arabic. When HudAI's data is corrected, add `"tr"` and `"ur"` to `HADITH_LANGS` in `tools.js`.
+
+To preview the site with the tools, run `npx wrangler pages dev .` in the main folder and visit `http://localhost:8788`.
 
 ## Add a new session
 

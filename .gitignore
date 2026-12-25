@@ -1,0 +1,5 @@
+.DS_Store
+.wrangler/
+
+# The scripture tools' backend is a separate, private repository (it holds keys)
+HudAI/
